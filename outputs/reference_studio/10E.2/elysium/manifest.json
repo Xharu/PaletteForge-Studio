@@ -1,0 +1,272 @@
+{
+  "artwork_id": 106088,
+  "variant": "ELYSIUM",
+  "generation_mode": "strict",
+  "strict_five_colors": true,
+  "asset_version": "1.0",
+  "palette_hex": [
+    "#858381",
+    "#6A6C6A",
+    "#B1AEAA",
+    "#212120",
+    "#454745"
+  ],
+  "auxiliary_colors": [],
+  "functional_roles": {
+    "surface": "#212120",
+    "surface_alt": "#B1AEAA",
+    "primary": "#B1AEAA",
+    "text_on_surface": "#B1AEAA",
+    "text_on_surface_alt": "#212120",
+    "text_on_primary": "#212120"
+  },
+  "files": [
+    {
+      "filename": "card.png",
+      "width": 512,
+      "height": 768,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "filename": "loading.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "filename": "components.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "components": [
+        {
+          "name": "button_normal",
+          "kind": "button",
+          "x": 125,
+          "y": 30,
+          "width": 346,
+          "height": 87
+        },
+        {
+          "name": "button_focused",
+          "kind": "button",
+          "x": 553,
+          "y": 30,
+          "width": 346,
+          "height": 87
+        },
+        {
+          "name": "panel_primary",
+          "kind": "panel",
+          "x": 161,
+          "y": 147,
+          "width": 702,
+          "height": 296
+        },
+        {
+          "name": "stat_bar_primary",
+          "kind": "bar",
+          "x": 45,
+          "y": 485,
+          "width": 445,
+          "height": 97
+        },
+        {
+          "name": "stat_bar_secondary",
+          "kind": "bar",
+          "x": 534,
+          "y": 485,
+          "width": 445,
+          "height": 97
+        },
+        {
+          "name": "badge_pill",
+          "kind": "badge",
+          "x": 358,
+          "y": 614,
+          "width": 308,
+          "height": 82
+        },
+        {
+          "name": "icon_seed",
+          "kind": "icon",
+          "x": 44,
+          "y": 774,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_moon",
+          "kind": "icon",
+          "x": 284,
+          "y": 774,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_bloom",
+          "kind": "icon",
+          "x": 524,
+          "y": 774,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_veil",
+          "kind": "icon",
+          "x": 764,
+          "y": 774,
+          "width": 210,
+          "height": 197
+        }
+      ]
+    }
+  ],
+  "contrast_summary": {
+    "elements_audited": 18,
+    "min_ratio": 7.2938,
+    "all_pass_4_5": true
+  },
+  "contrast_audit": [
+    {
+      "element": "series",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "item",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "class",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "rating",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "universe",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "headline",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "status",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "progress",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "button_normal",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "button_focused",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "panel_primary",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_primary",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_secondary",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "badge_pill",
+      "bg_hex": "#B1AEAA",
+      "fg_hex": "#212120",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_seed",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_moon",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_bloom",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_veil",
+      "bg_hex": "#212120",
+      "fg_hex": "#B1AEAA",
+      "ratio": 7.2938,
+      "passes_aa": true
+    }
+  ],
+  "credits": {
+    "id": 106088,
+    "accession_number": "1924.195",
+    "title": "Early Morning After a Storm at Sea",
+    "artist": "Winslow Homer (American, 1836–1910)",
+    "creation_date_earliest": 1900,
+    "department": "American Painting and Sculpture",
+    "culture": "United States",
+    "license": "CC0",
+    "source": "Cleveland Museum of Art Open Access"
+  }
+}

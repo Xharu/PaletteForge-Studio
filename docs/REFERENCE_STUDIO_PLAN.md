@@ -15,11 +15,11 @@ La base estable es `b2b9b84` en `main`, alineada con `origin/main` y con el cier
 - Streamlit consume FastAPI por HTTP. Next.js sirve su colección curada con datos y archivos propios de `web/`.
 - Pillow, NumPy y scikit-learn ya están fijados en `requirements.txt`. La primera ejecución usa esas dependencias y los códecs de Pillow. Las pruebas de Windows y las comprobaciones de Linux se registran por separado.
 
-## Hitos sujetos a autorización posterior
+## Hitos de la ampliación
 
 | Hito | Criterio de salida |
 | --- | --- |
-| 10E.2 | SYNAPSE y ELYSIUM diferenciados con una misma paleta de comparación, obras CC0 reales del catálogo y todos los productos gráficos y de impresión. |
+| 10E.2 | Implementado localmente. SYNAPSE y ELYSIUM tienen conjuntos completos, obras CC0 del catálogo y comparación común. Pendiente aprobación visual. Véase [la guía de arte](ART_DIRECTION_GUIDE.md). |
 | 10E.3 | Contexto de generación para CMA y referencia con efectos verificables de estilo, composición, influencia y semilla. |
 | 10E.4 | FastAPI sin persistencia y módulo Reference Studio con aislamiento de sesión, integración en los módulos existentes y trazabilidad de exportaciones. |
 | 10E.5 | Cinco colecciones curadas y CTA que conduce a Reference Studio mediante la navegación disponible. |

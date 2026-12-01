@@ -9,10 +9,10 @@ from typing import Any, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
+from app.art_directions import ArtDirectionKey
 from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio
 from app.render import (
     ContrastEntry,
-    StyleVariant,
     _rgb_tuple,
     fit_font_size,
     get_font,
@@ -635,9 +635,13 @@ def render_print_poster(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     artwork_image: Image.Image,
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
 ) -> tuple[Image.Image, list[ContrastEntry]]:
     """Render a 2480x3508 A4 300 DPI editorial poster differentiated by variant."""
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_print import render_direction_poster
+
+        return render_direction_poster(artwork, palette_entry, artwork_image, variant, PRINT_SIZE)
     if variant == "ATLAS":
         return _render_atlas_print(artwork, palette_entry, artwork_image)
     if variant == "ORBIT":

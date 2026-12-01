@@ -10,9 +10,9 @@ from typing import Any, Literal, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
+from app.art_directions import ArtDirectionKey, StyleVariant
 from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio, evaluate_palette_contrast
 
-StyleVariant = Literal["NOCTURNE", "ATLAS", "ORBIT"]
 ScreenKind = Literal["title", "hud"]
 GenerationMode = Literal["strict", "flexible"]
 
@@ -270,6 +270,10 @@ def get_font(
         ("cinzel", False): ["Cinzel-Regular.ttf", "Cinzel-Medium.ttf", "Cinzel[wght].ttf", "Cinzel.ttf"],
         ("cormorant", True): ["CormorantGaramond-Bold.ttf", "CormorantGaramond-SemiBold.ttf", "CormorantGaramond.ttf"],
         ("cormorant", False): ["CormorantGaramond-Regular.ttf", "CormorantGaramond-Medium.ttf", "CormorantGaramond.ttf"],
+        ("cormorant_editorial", True): ["CormorantGaramond[wght].ttf"],
+        ("cormorant_editorial", False): ["CormorantGaramond[wght].ttf"],
+        ("cormorant_italic", True): ["CormorantGaramond-Italic[wght].ttf"],
+        ("cormorant_italic", False): ["CormorantGaramond-Italic[wght].ttf"],
         ("space_grotesk", True): ["SpaceGrotesk-Bold.ttf", "SpaceGrotesk-SemiBold.ttf", "SpaceGrotesk[wght].ttf"],
         ("space_grotesk", False): ["SpaceGrotesk-Regular.ttf", "SpaceGrotesk-Medium.ttf", "SpaceGrotesk[wght].ttf"],
         ("ibm_plex_mono", True): ["IBMPlexMono-Bold.ttf", "IBMPlexMono-SemiBold.ttf", "IBMPlexMono.ttf"],
@@ -994,11 +998,15 @@ def _variant_copy(variant: StyleVariant, artwork: dict[str, Any]) -> dict[str, A
 def render_title_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 title screen with variant-distinct composition."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_render import render_direction_title
+
+        return render_direction_title(variant, roles)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -1259,11 +1267,15 @@ def render_title_screen(
 def render_hud_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 HUD screen keeping center clear."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_render import render_direction_hud
+
+        return render_direction_hud(variant, roles)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -1521,8 +1533,13 @@ def render_basic_poster(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     artwork_image: Image.Image,
+    variant: ArtDirectionKey = "NOCTURNE",
 ) -> tuple[Image.Image, list[ContrastEntry]]:
     """Render a 1240x1754 chromatic poster showing full uncropped artwork & credits."""
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_print import render_direction_poster
+
+        return render_direction_poster(artwork, palette_entry, artwork_image, variant, POSTER_SIZE)
     canvas = Image.new("RGB", POSTER_SIZE, POSTER_BG)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []

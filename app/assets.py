@@ -11,6 +11,7 @@ from typing import Any, Literal, Sequence
 
 from PIL import Image, ImageDraw
 
+from app.art_directions import ArtDirectionKey
 from app.contrast import MIN_TEXT_CONTRAST, evaluate_palette_contrast
 from app.render import (
     SCREEN_SIZE,
@@ -92,11 +93,15 @@ def _loading_copy(variant: StyleVariant) -> dict[str, Any]:
 def render_inventory_card(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 512x768 RGBA inventory card with real transparency."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_render import render_direction_card
+
+        return render_direction_card(variant, roles, CARD_SIZE)
     canvas = Image.new("RGBA", CARD_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -242,11 +247,15 @@ def render_inventory_card(
 def render_loading_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 static 72% mockup loading screen."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_render import render_direction_loading
+
+        return render_direction_loading(variant, roles)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -350,11 +359,15 @@ def render_loading_screen(
 def render_components_atlas(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles, list[dict[str, Any]]]:
     """Render a 1024x1024 RGBA UI component atlas with >=16px separation and declared bboxes."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    if variant in ("SYNAPSE", "ELYSIUM"):
+        from app.direction_render import render_direction_atlas
+
+        return render_direction_atlas(variant, roles, ATLAS_SIZE)
     canvas = Image.new("RGBA", ATLAS_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -607,7 +620,7 @@ def build_credits_metadata(artwork: dict[str, Any]) -> dict[str, Any]:
 def build_asset_kit_bundle(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
-    variant: StyleVariant = "NOCTURNE",
+    variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
 ) -> dict[str, Any]:
     """Render all 3 kit assets in memory, verify palette & contrast, and pack deterministic ZIP."""

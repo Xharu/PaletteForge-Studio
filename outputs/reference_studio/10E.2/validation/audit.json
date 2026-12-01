@@ -1,0 +1,2111 @@
+{
+  "collections": {
+    "SYNAPSE": {
+      "credits": {
+        "id": 149112,
+        "accession_number": "1977.43",
+        "title": "Church Street El",
+        "artist": "Charles Sheeler (American, 1883–1965)",
+        "creation_date_earliest": 1920,
+        "department": "American Painting and Sculpture",
+        "culture": "United States",
+        "license": "CC0",
+        "source": "Cleveland Museum of Art Open Access"
+      },
+      "source_url": "https://openaccess-cdn.clevelandart.org/1977.43/1977.43_web.jpg",
+      "palette": [
+        {
+          "hex": "#211C1D",
+          "rgb": [
+            33,
+            28,
+            29
+          ],
+          "share": 0.29602273
+        },
+        {
+          "hex": "#503830",
+          "rgb": [
+            80,
+            56,
+            48
+          ],
+          "share": 0.20473485
+        },
+        {
+          "hex": "#CD9A7F",
+          "rgb": [
+            205,
+            154,
+            127
+          ],
+          "share": 0.19450758
+        },
+        {
+          "hex": "#816559",
+          "rgb": [
+            129,
+            101,
+            89
+          ],
+          "share": 0.15795455
+        },
+        {
+          "hex": "#DDC5AB",
+          "rgb": [
+            221,
+            197,
+            171
+          ],
+          "share": 0.1467803
+        }
+      ],
+      "roles": {
+        "dark": "#211C1D",
+        "light": "#DDC5AB",
+        "accent": "#503830"
+      },
+      "max_palette_contrast": 10.1313,
+      "files": {
+        "title": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "hud": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "card": {
+          "size": [
+            512,
+            768
+          ],
+          "mode": "RGBA",
+          "format": "PNG",
+          "dpi": null,
+          "alpha_extrema": [
+            0,
+            255
+          ]
+        },
+        "loading": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "components": {
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "format": "PNG",
+          "dpi": null,
+          "alpha_extrema": [
+            0,
+            255
+          ]
+        },
+        "poster": {
+          "size": [
+            1240,
+            1754
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "print-a4": {
+          "size": [
+            2480,
+            3508
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": [
+            299.9994,
+            299.9994
+          ]
+        }
+      },
+      "title": {
+        "min_ratio": 6.4885,
+        "pairs": [
+          {
+            "element": "district",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "title",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "tagline",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_0",
+            "bg_hex": "#DDC5AB",
+            "fg_hex": "#211C1D",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_1",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_2",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "status",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          }
+        ]
+      },
+      "hud": {
+        "min_ratio": 6.4885,
+        "pairs": [
+          {
+            "element": "uplink",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_0",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_1",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "zone",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "routing",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "latency",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "diagnostic",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_0",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_1",
+            "bg_hex": "#DDC5AB",
+            "fg_hex": "#211C1D",
+            "ratio": 10.1313,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_2",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_3",
+            "bg_hex": "#503830",
+            "fg_hex": "#DDC5AB",
+            "ratio": 6.4885,
+            "passes_aa": true
+          },
+          {
+            "element": "connection",
+            "bg_hex": "#211C1D",
+            "fg_hex": "#DDC5AB",
+            "ratio": 10.1313,
+            "passes_aa": true
+          }
+        ]
+      },
+      "poster": {
+        "min_ratio": 15.9323,
+        "pairs": [
+          {
+            "element": "direction",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "artwork",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "artist",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "accession",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "credit",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "edition",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          }
+        ]
+      },
+      "print": {
+        "min_ratio": 15.9323,
+        "pairs": [
+          {
+            "element": "direction",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "artwork",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "artist",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "accession",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_0",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_1",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_2",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_3",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "share_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "role_4",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "credit",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          },
+          {
+            "element": "edition",
+            "bg_hex": "#141418",
+            "fg_hex": "#F5EEE2",
+            "ratio": 15.9323,
+            "passes_aa": true
+          }
+        ]
+      },
+      "kit_contrast": {
+        "elements_audited": 21,
+        "min_ratio": 6.4885,
+        "all_pass_4_5": true
+      }
+    },
+    "ELYSIUM": {
+      "credits": {
+        "id": 106088,
+        "accession_number": "1924.195",
+        "title": "Early Morning After a Storm at Sea",
+        "artist": "Winslow Homer (American, 1836–1910)",
+        "creation_date_earliest": 1900,
+        "department": "American Painting and Sculpture",
+        "culture": "United States",
+        "license": "CC0",
+        "source": "Cleveland Museum of Art Open Access"
+      },
+      "source_url": "https://openaccess-cdn.clevelandart.org/1924.195/1924.195_web.jpg",
+      "palette": [
+        {
+          "hex": "#858381",
+          "rgb": [
+            133,
+            131,
+            129
+          ],
+          "share": 0.31848958
+        },
+        {
+          "hex": "#6A6C6A",
+          "rgb": [
+            106,
+            108,
+            106
+          ],
+          "share": 0.22057292
+        },
+        {
+          "hex": "#B1AEAA",
+          "rgb": [
+            177,
+            174,
+            170
+          ],
+          "share": 0.20182292
+        },
+        {
+          "hex": "#212120",
+          "rgb": [
+            33,
+            33,
+            32
+          ],
+          "share": 0.15208333
+        },
+        {
+          "hex": "#454745",
+          "rgb": [
+            69,
+            71,
+            69
+          ],
+          "share": 0.10703125
+        }
+      ],
+      "roles": {
+        "dark": "#212120",
+        "light": "#B1AEAA",
+        "accent": "#858381"
+      },
+      "max_palette_contrast": 7.2938,
+      "files": {
+        "title": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "hud": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "card": {
+          "size": [
+            512,
+            768
+          ],
+          "mode": "RGBA",
+          "format": "PNG",
+          "dpi": null,
+          "alpha_extrema": [
+            0,
+            255
+          ]
+        },
+        "loading": {
+          "size": [
+            1920,
+            1080
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "components": {
+          "size": [
+            1024,
+            1024
+          ],
+          "mode": "RGBA",
+          "format": "PNG",
+          "dpi": null,
+          "alpha_extrema": [
+            0,
+            255
+          ]
+        },
+        "poster": {
+          "size": [
+            1240,
+            1754
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": null
+        },
+        "print-a4": {
+          "size": [
+            2480,
+            3508
+          ],
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": [
+            299.9994,
+            299.9994
+          ]
+        }
+      },
+      "title": {
+        "min_ratio": 7.2938,
+        "pairs": [
+          {
+            "element": "kicker",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "title",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_0",
+            "bg_hex": "#B1AEAA",
+            "fg_hex": "#212120",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_1",
+            "bg_hex": "#B1AEAA",
+            "fg_hex": "#212120",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_2",
+            "bg_hex": "#B1AEAA",
+            "fg_hex": "#212120",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "hint",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          }
+        ]
+      },
+      "hud": {
+        "min_ratio": 7.2938,
+        "pairs": [
+          {
+            "element": "zone",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "objective",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "value_0",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_0",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "value_1",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_1",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "value_2",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_2",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          },
+          {
+            "element": "memory",
+            "bg_hex": "#212120",
+            "fg_hex": "#B1AEAA",
+            "ratio": 7.2938,
+            "passes_aa": true
+          }
+        ]
+      },
+      "poster": {
+        "min_ratio": 13.1404,
+        "pairs": [
+          {
+            "element": "direction",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "artwork",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "artist",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "accession",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "credit",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "edition",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          }
+        ]
+      },
+      "print": {
+        "min_ratio": 13.1404,
+        "pairs": [
+          {
+            "element": "direction",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "artwork",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "artist",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "accession",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_0",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_1",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_2",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_3",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "swatch_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "share_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "role_4",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "credit",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          },
+          {
+            "element": "edition",
+            "bg_hex": "#F4F0E1",
+            "fg_hex": "#24272B",
+            "ratio": 13.1404,
+            "passes_aa": true
+          }
+        ]
+      },
+      "kit_contrast": {
+        "elements_audited": 18,
+        "min_ratio": 7.2938,
+        "all_pass_4_5": true
+      }
+    }
+  },
+  "comparison": {
+    "artwork_id": 141168,
+    "palette": [
+      {
+        "hex": "#313935",
+        "rgb": [
+          49,
+          57,
+          53
+        ],
+        "share": 0.33530702
+      },
+      {
+        "hex": "#445047",
+        "rgb": [
+          68,
+          80,
+          71
+        ],
+        "share": 0.19254386
+      },
+      {
+        "hex": "#D1DACF",
+        "rgb": [
+          209,
+          218,
+          207
+        ],
+        "share": 0.18179825
+      },
+      {
+        "hex": "#A5C1C1",
+        "rgb": [
+          165,
+          193,
+          193
+        ],
+        "share": 0.17280702
+      },
+      {
+        "hex": "#677362",
+        "rgb": [
+          103,
+          115,
+          98
+        ],
+        "share": 0.11754386
+      }
+    ],
+    "mode": "strict",
+    "title": {
+      "NOCTURNE": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "title_main_heading",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_subtitle_0",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_footer_hint",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ATLAS": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "title_kicker",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          },
+          {
+            "element": "title_main_heading",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_subtitle_0",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_footer_hint",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ORBIT": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "title_kicker",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          },
+          {
+            "element": "title_main_heading",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_subtitle_0",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_0_idx",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_1_idx",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_2_idx",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_button_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "title_footer_hint",
+            "bg_hex": "#313935",
+            "fg_hex": "#A5C1C1",
+            "ratio": 6.2232,
+            "passes_aa": true
+          }
+        ]
+      },
+      "SYNAPSE": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "district",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "tagline",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "status",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ELYSIUM": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "kicker",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "title",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "subtitle",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "menu_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hint",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          }
+        ]
+      }
+    },
+    "hud": {
+      "NOCTURNE": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "hud_status_header",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_level_badge",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_minimap_title",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_0",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_1",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_2",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_3",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_3",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_zone_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_objective_text",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_footer_status",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ATLAS": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "hud_compass_tape",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_status_header",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_level_badge",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_minimap_title",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_0",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_1",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_2",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_3",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_3",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_zone_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_objective_text",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_footer_status",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ORBIT": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "hud_status_header",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_level_badge",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_hp_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_bar_energy_value",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_minimap_title",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_0",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_0",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_1",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_2",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_key_3",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_slot_label_3",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_zone_label",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_objective_text",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "hud_footer_status",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          }
+        ]
+      },
+      "SYNAPSE": {
+        "min_ratio": 5.8934,
+        "pairs": [
+          {
+            "element": "uplink",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_0",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_1",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "zone",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "routing",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "latency",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "diagnostic",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_0",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_1",
+            "bg_hex": "#D1DACF",
+            "fg_hex": "#313935",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_2",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "slot_3",
+            "bg_hex": "#445047",
+            "fg_hex": "#D1DACF",
+            "ratio": 5.8934,
+            "passes_aa": true
+          },
+          {
+            "element": "connection",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          }
+        ]
+      },
+      "ELYSIUM": {
+        "min_ratio": 8.2844,
+        "pairs": [
+          {
+            "element": "zone",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "objective",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "value_0",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_0",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "value_1",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_1",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "value_2",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "meter_2",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          },
+          {
+            "element": "memory",
+            "bg_hex": "#313935",
+            "fg_hex": "#D1DACF",
+            "ratio": 8.2844,
+            "passes_aa": true
+          }
+        ]
+      }
+    }
+  }
+}

@@ -35,3 +35,20 @@ Son mediciones puntuales con entradas sintéticas. La configuración de concurre
 ## Compatibilidad de despliegue
 
 `requirements-api.txt` ya fija Pillow, NumPy, SciPy y scikit-learn. El motor usa esas dependencias, bytes en memoria y código portable. La comprobación de Linux fue estática porque WSL carece de una instalación disponible en este equipo. Quedan por verificar los códecs del build Linux y la memoria con el servidor y los modelos cargados. El manifiesto API todavía requiere revisar multipart al diseñar el transporte de 10E.4.
+
+## 10E.2 — Cinco direcciones
+
+- Antes, 103 pruebas aprobadas en 18,17 s. Después, **110 aprobadas en 27,16 s**, incluidas siete nuevas. Se mantuvo la advertencia de Starlette sobre TestClient.
+- Se compararon 24 huellas SHA-256 de pantallas, pósteres, PNG de kits y ZIP de NOCTURNE, ATLAS y ORBIT con los mismos renders del commit `69ace07` en el mismo entorno. Las 24 coincidieron.
+- Strict dio un mínimo de texto de **6,4885:1** para SYNAPSE y **7,2938:1** para ELYSIUM en Title, HUD y kit. Los pósteres alcanzaron mínimos de **15,9323:1** y **13,1404:1** con sus fondos editoriales. El validador comprobó el respaldo del glifo y su preservación al terminar cada nuevo render.
+- Para Flexible se usó CMA 122351, con máximo interno de **4,3832:1**. Strict lo rechazó. Flexible registró `#FFFFFF` auxiliar para texto y obtuvo un mínimo de **4,9907:1** en ambos temas. Las superficies y ornamentos usaron colores de la paleta.
+- El inventario PNG confirmó 1920 × 1080 en Title, HUD y carga, 512 × 768 en carta, 1024 × 1024 en atlas, 1240 × 1754 en póster y 2480 × 3508 en A4. Pillow leyó 299,9994 DPI en ambas impresiones. Las cartas y atlas conservaron RGBA con alfa binario y los ZIP pasaron verificación de integridad y reproducibilidad.
+- Los diez originales de comparación conservaron CMA 141168, Strict y 1920 × 1080. Al comparar las parejas de imágenes reducidas a 192 × 108, la fracción mínima de píxeles distintos fue 53,05 % en Title y 28,18 % en HUD. Es una comprobación del render, con revisión perceptual pendiente.
+
+```powershell
+.venv/Scripts/python.exe -m scripts.generate_art_directions
+$p = Join-Path $env:TEMP ('pf-10e2-full-' + [guid]::NewGuid())
+.venv/Scripts/python.exe -m pytest tests/ -q -p no:cacheprovider --basetemp $p --tb=short
+```
+
+La guía enumera la evidencia que debe revisar el propietario. Los 33 archivos generados están bajo `outputs/reference_studio/10E.2/`. La revisión se limita al motor local y sus salidas de Windows. [Guía de arte y vínculos a la evidencia](ART_DIRECTION_GUIDE.md).

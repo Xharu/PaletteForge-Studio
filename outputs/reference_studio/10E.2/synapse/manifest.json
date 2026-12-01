@@ -1,0 +1,293 @@
+{
+  "artwork_id": 149112,
+  "variant": "SYNAPSE",
+  "generation_mode": "strict",
+  "strict_five_colors": true,
+  "asset_version": "1.0",
+  "palette_hex": [
+    "#211C1D",
+    "#503830",
+    "#CD9A7F",
+    "#816559",
+    "#DDC5AB"
+  ],
+  "auxiliary_colors": [],
+  "functional_roles": {
+    "surface": "#211C1D",
+    "surface_alt": "#503830",
+    "primary": "#DDC5AB",
+    "text_on_surface": "#DDC5AB",
+    "text_on_surface_alt": "#DDC5AB",
+    "text_on_primary": "#211C1D"
+  },
+  "files": [
+    {
+      "filename": "card.png",
+      "width": 512,
+      "height": 768,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "filename": "loading.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "filename": "components.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "components": [
+        {
+          "name": "button_normal",
+          "kind": "button",
+          "x": 28,
+          "y": 30,
+          "width": 457,
+          "height": 81
+        },
+        {
+          "name": "button_focused",
+          "kind": "button",
+          "x": 533,
+          "y": 50,
+          "width": 461,
+          "height": 81
+        },
+        {
+          "name": "panel_primary",
+          "kind": "panel",
+          "x": 28,
+          "y": 163,
+          "width": 467,
+          "height": 296
+        },
+        {
+          "name": "stat_bar_primary",
+          "kind": "bar",
+          "x": 533,
+          "y": 167,
+          "width": 461,
+          "height": 93
+        },
+        {
+          "name": "stat_bar_secondary",
+          "kind": "bar",
+          "x": 574,
+          "y": 283,
+          "width": 420,
+          "height": 93
+        },
+        {
+          "name": "badge_pill",
+          "kind": "badge",
+          "x": 599,
+          "y": 403,
+          "width": 395,
+          "height": 79
+        },
+        {
+          "name": "icon_relay",
+          "kind": "icon",
+          "x": 44,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_filter",
+          "kind": "icon",
+          "x": 284,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_spool",
+          "kind": "icon",
+          "x": 524,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_bypass",
+          "kind": "icon",
+          "x": 764,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        }
+      ]
+    }
+  ],
+  "contrast_summary": {
+    "elements_audited": 21,
+    "min_ratio": 6.4885,
+    "all_pass_4_5": true
+  },
+  "contrast_audit": [
+    {
+      "element": "series",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "item",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "class",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "rating",
+      "bg_hex": "#DDC5AB",
+      "fg_hex": "#211C1D",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "inventory",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "universe",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "headline",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "status",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "sequence",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "progress",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "footer",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "button_normal",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "button_focused",
+      "bg_hex": "#DDC5AB",
+      "fg_hex": "#211C1D",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "panel_primary",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_primary",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_secondary",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "badge_pill",
+      "bg_hex": "#503830",
+      "fg_hex": "#DDC5AB",
+      "ratio": 6.4885,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_relay",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_filter",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_spool",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_bypass",
+      "bg_hex": "#211C1D",
+      "fg_hex": "#DDC5AB",
+      "ratio": 10.1313,
+      "passes_aa": true
+    }
+  ],
+  "credits": {
+    "id": 149112,
+    "accession_number": "1977.43",
+    "title": "Church Street El",
+    "artist": "Charles Sheeler (American, 1883–1965)",
+    "creation_date_earliest": 1920,
+    "department": "American Painting and Sculpture",
+    "culture": "United States",
+    "license": "CC0",
+    "source": "Cleveland Museum of Art Open Access"
+  }
+}

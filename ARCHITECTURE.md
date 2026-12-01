@@ -36,12 +36,15 @@ web/ (Next.js / Vercel) --> portada y recursos curados
 | app/models_service.py | carga de artefactos confiables locales, orden de features, predicción y clases |
 | app/repository.py | índices de obras y paletas en memoria, filtrado y paginación |
 | app/render.py | poster, title y HUD; primitivas, fuentes, medición, ajuste, PNG |
+| app/art_directions.py | registro interno de cinco direcciones, separado de las paletas y de la enumeración pública |
+| app/direction_render.py, app/direction_print.py | composiciones procedurales y editoriales de SYNAPSE y ELYSIUM |
 | app/assets.py | cartas, loading, componentes transparentes, manifiesto, ZIP; impresión |
 | app/main.py | lifespan, rutas, manejadores, docs; sin ML ni I/O remoto en request |
 | scripts/collect.py | paginación, validación, descarga, créditos y caché |
 | scripts/extract.py | procesamiento por lotes y reporte de fallos, persistencia de features |
 | scripts/train.py | partición, CV, selección, gráficos y metadata |
 | scripts/generate_gallery.py | generar outputs para tres obras válidas |
+| scripts/generate_art_directions.py | exportar recursos de 10E.2 y láminas de paleta común en un directorio independiente |
 | scripts/hydrate_cache.py | rehidratar solo imágenes faltantes desde metadatos verificados |
 | notebooks/01_recoleccion.ipynb | ejecutar funciones A y mostrar resultados, muestras y créditos |
 | notebooks/02_paletas.ipynb | B: visualización, shares, roles y limitación |
