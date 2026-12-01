@@ -19,3 +19,12 @@ evidencias/*.png
 .streamlit/secrets.toml
 *.pem
 *.key
+
+# Next.js / Vercel frontend (web/package-lock.json is preserved)
+web/node_modules/
+web/.next/
+web/out/
+web/.vercel/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

@@ -8,7 +8,9 @@
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
 - `08_print` (2026-12-01): completada (`65 passed` previo a Cloud).
-- `10C.1_creative_accessibility` (2026-12-01, rama `feature/creative-accessibility`):
-  - Archivos: `app/schemas.py`, `app/repository.py`, `app/render.py`, `app/assets.py`, `app/main.py`, `studio/client.py`, `studio/presentation.py`, `studio/styles.py`, `studio/app.py`, `DATA_CONTRACTS.md`, `tests/test_creative_accessibility.py`, `tests/test_studio.py`, `tests/test_api.py`.
-  - Funcionalidades: índice WCAG precalculado en repositorio, filtro global `accessibility=all|compatible|flexible` previo a paginación, selector global `Strict — Academic Mode` (predeterminado) vs `Flexible — Creative Mode` con respaldo `#000000`/`#FFFFFF` solo para legibilidad textual, `mode=strict|flexible` retrocompatible en API/cliente/caché/manifiestos, corrección CSS de botones `:disabled` y avisos informativos.
-  - Pruebas en sesión: `24 passed in 10.02s` (sin `TestClient`); `py_compile` OK.
+- `10C.1_creative_accessibility` (2026-12-01): completada.
+- `10D.1_vercel_website_foundation` (2026-12-01): completada (`lint`, `typecheck`, `next build --webpack` OK).
+- `10D.2_cinematic_landing` (2026-12-01, rama `feature/vercel-website`):
+  - Secciones en `web/src/components/sections/`: `HeroSection`, `MetricsStrip`, `ArtToExperienceSection`, `CreativeCollectionsSection`, `PrintCollectionSection`, `TechnologySection`, `CreativeAccessibilitySection`, `FinalCtaSection`.
+  - Recursos añadidos en `web/public/images/`: posters A4 300 DPI (`print-112626-nocturne.png`, `print-141168-atlas.png`, `print-135420-orbit.png`).
+  - Validación en sesión: `npm.cmd run lint` -> exit 0; `npm.cmd run typecheck` -> exit 0; `npx.cmd next build --webpack` -> exit 0 (`Route /: Static`). Pendiente inspección visual local en `localhost:3000`.

@@ -1,0 +1,23 @@
+import { ArtToExperienceSection } from "@/components/sections/ArtToExperienceSection";
+import { CreativeAccessibilitySection } from "@/components/sections/CreativeAccessibilitySection";
+import { CreativeCollectionsSection } from "@/components/sections/CreativeCollectionsSection";
+import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { MetricsStrip } from "@/components/sections/MetricsStrip";
+import { PrintCollectionSection } from "@/components/sections/PrintCollectionSection";
+import { TechnologySection } from "@/components/sections/TechnologySection";
+
+export default function HomePage() {
+  return (
+    <main className="flex-1">
+      <HeroSection />
+      <MetricsStrip />
+      <ArtToExperienceSection />
+      <CreativeCollectionsSection />
+      <PrintCollectionSection />
+      <TechnologySection />
+      <CreativeAccessibilitySection />
+      <FinalCtaSection />
+    </main>
+  );
+}
