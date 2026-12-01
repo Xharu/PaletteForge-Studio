@@ -1,6 +1,6 @@
 # Palette Forge Studio — Official Website (`web/`)
 
-Infraestructura y landing page oficial de **Palette Forge Studio**, construida como proyecto autónomo Next.js (App Router, TypeScript estricto, Tailwind CSS) listo para desplegarse en Vercel con **Root Directory = `web`**.
+Sitio oficial de **Palette Forge Studio**, publicado en Vercel como proyecto autónomo Next.js (App Router, TypeScript estricto y Tailwind CSS). [Frontend de producción](https://palette-forge-studio.vercel.app/).
 
 ## Fase 10D.1 — Frontend Foundation (Completada)
 - Next.js `16.4.6`, React `19.3.0`, TypeScript `^5` (`strict: true`), Tailwind CSS `4.3.3`, ESLint `^9`.
@@ -53,30 +53,49 @@ Validación de 10D.3 en Windows con Node.js 26.14.0. Pasaron las siete pruebas o
 - El Hero carga su pintura con prioridad alta y tamaños acordes a las columnas. Las imágenes de secciones inferiores se cargan de forma diferida y las ampliaciones se insertan al abrir el diálogo. Los PNG de pantallas estrictas se sirven directamente. Las descargas enlazan a los archivos originales.
 - `next/font/local` sirve las mismas familias en WOFF2. Cormorant Garamond y Space Grotesk se precargan. Los archivos originales y las licencias OFL están en `public/fonts/`.
 
-### Configuración prevista para Vercel
+## Fase 10D.5 — Despliegue en Vercel
+
+### Configuración aplicada
 
 | Ajuste | Valor |
 | --- | --- |
+| Plan | Hobby |
+| Proyecto | `palette-forge-studio` |
+| Rama de producción | `main` |
 | Framework | Next.js |
 | Root Directory | `web` |
-| Node.js | `24.x` LTS |
 | Install Command | `npm ci` |
 | Build Command | `npm run build` |
 | Output Directory | Valor predeterminado de Next.js |
 
 El lockfile contiene las dependencias y los binarios opcionales para Linux. El build funciona desde `web/` con Node y los recursos locales. La suite de tests se ejecuta desde el repositorio completo porque compara las paletas con el dataset fuente. [Versiones de Node.js admitidas por Vercel](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
 
-| Variable pública | Uso |
+### Variables públicas
+
+| Variable pública | Valor en producción |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Origen HTTPS del dominio definitivo. Configurarlo para Production antes de compilar. |
-| `NEXT_PUBLIC_STUDIO_URL` | Enlace a Launch Studio. Por defecto `https://paletteforge-studio.streamlit.app/`. |
-| `NEXT_PUBLIC_API_URL` | Base de la API publicada. Por defecto `https://paletteforge-api.onrender.com`. |
-| `NEXT_PUBLIC_SWAGGER_URL` | Enlace a Swagger Docs. Por defecto `https://paletteforge-api.onrender.com/docs`. |
-| `NEXT_PUBLIC_GITHUB_URL` | Enlace al repositorio. Por defecto `https://github.com/Xharu/PaletteForge-Studio`. |
+| `NEXT_PUBLIC_SITE_URL` | `https://palette-forge-studio.vercel.app` |
+| `NEXT_PUBLIC_STUDIO_URL` | `https://paletteforge-studio.streamlit.app/` |
+| `NEXT_PUBLIC_API_URL` | `https://paletteforge-api.onrender.com` |
+| `NEXT_PUBLIC_SWAGGER_URL` | `https://paletteforge-api.onrender.com/docs` |
+| `NEXT_PUBLIC_GITHUB_URL` | `https://github.com/Xharu/PaletteForge-Studio` |
+
+### Procedimiento
+
+1. Importar el repositorio en Vercel y aplicar la configuración de la tabla. [Repositorio de Palette Forge Studio](https://github.com/Xharu/PaletteForge-Studio).
+2. Guardar las variables de la tabla en el entorno **Production**.
+3. Ejecutar el despliegue de producción en Vercel. Volver a desplegar tras cambiar una variable para incorporarla a la compilación.
+4. Abrir la portada y verificar que robots apunta al sitemap oficial y que este contiene la URL canónica. [Portada](https://palette-forge-studio.vercel.app/) · [robots.txt](https://palette-forge-studio.vercel.app/robots.txt) · [sitemap.xml](https://palette-forge-studio.vercel.app/sitemap.xml).
 
 Con `NEXT_PUBLIC_SITE_URL`, el build activa la indexación y emite URL canónica, Open Graph y tarjeta grande de X con URLs absolutas, `robots.txt` con referencia al sitemap y `sitemap.xml` con la portada. Con la variable ausente, la portada usa `noindex`, el sitemap queda vacío y se omiten las URLs absolutas y la referencia al sitemap. El favicon y la imagen social siguen disponibles localmente.
 
-### Validación local
+### Validación de producción
+
+- El propietario confirmó que la página pública funciona. Informó un primer despliegue exitoso en 35 segundos y un segundo despliegue tras configurar `NEXT_PUBLIC_SITE_URL`.
+- Una comprobación directa con `curl.exe` devolvió HTTP 200 en la portada, `robots.txt` y `sitemap.xml`. Robots contiene `User-Agent: *`, `Allow: /` y la referencia al sitemap oficial. El sitemap contiene `https://palette-forge-studio.vercel.app/`.
+- Evaluación complementaria pendiente en producción con Lighthouse y lector de pantalla. Revisar la advertencia de deprecación de ESLint en una tarea de mantenimiento futura.
+
+## Validación local
 
 ```powershell
 cd web
@@ -89,7 +108,7 @@ npm.cmd run start -- --hostname 127.0.0.1 --port 3000
 
 Para probar los metadatos absolutos en local, asigna un origen HTTPS de prueba a `$env:NEXT_PUBLIC_SITE_URL` antes de `npm.cmd run build`. Inspecciona el HTML de la portada, `/robots.txt`, `/sitemap.xml` y `/palette-forge-social.jpg` servidos por el build local.
 
-### Resultados de 10D.4
+## Resultados de 10D.4
 
 - Windows, Node.js 26.14.0 y Next.js 16.4.6. `npm.cmd test` pasó 9/9, incluidas las siete pruebas existentes. `npm.cmd run lint`, `npm.cmd run typecheck` y `npm.cmd run build` salieron con código 0. Turbopack prerenderizó la portada, el icono, robots y sitemap. Node emitió el aviso de formato de módulo ya presente en 10D.3.
 - Chrome 158 sin interfaz a 1920, 1440, 1024, 768, 390 y 320 px. Los anchos de documento coincidieron con el área disponible. Las cajas de las 17 imágenes preservaron proporciones y los controles comprobados tuvieron un mínimo de 28 px. El texto al 200 % con viewport de 640 px replegó el contenido y mantuvo los controles visibles. Se recorrieron 44 destinos con Tab en escritorio y 39 en móvil, todos con indicador de foco.
@@ -99,7 +118,7 @@ Para probar los metadatos absolutos en local, asigna un origen HTTPS de prueba a
 
 En tres navegaciones locales por tamaño, con caché HTTP del navegador desactivada, la carga inicial de fuentes pasó de 1 039 209 a 648 320 bytes, con seis precargas antes y dos después. JavaScript comprimido pasó de 149 835 a 150 447 bytes en siete archivos. El LCP del build final correspondió a la pintura del Hero en las seis navegaciones y se observó entre 116 y 368 ms a 1440 px y entre 148 y 176 ms a 390 px. El CLS máximo observado fue 0,00633. Estas observaciones corresponden a Chrome en loopback sin limitación de CPU o red.
 
-### Auditoría Lighthouse pendiente
+## Auditoría Lighthouse pendiente
 
 Las comprobaciones automatizadas usaron Chrome headless, Resource Timing, Performance Observer y axe-core. Lighthouse CLI estaba ausente del entorno y la auditoría quedó pendiente en DevTools.
 

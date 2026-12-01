@@ -1,6 +1,17 @@
 # Arquitectura / v0.1
 ## Objetivo y alcance
-Monolito modular local, con pipeline offline de datos + ML y servicio de lectura/predicción/render. FastAPI es el único backend; Streamlit consume HTTP, nunca importa las funciones de render ni lee joblib. Los cinco endpoints obligatorios permanecen estables. Creative Studio: kit de assets (6), interfaz Streamlit (8), poster de impresión (10). No SQL, frontend Node, Docker, GPU o IA generativa en runtime. No se persiste información de usuarios.
+El núcleo es un monolito modular con un pipeline offline de datos y ML y un servicio FastAPI de lectura, predicción y renderizado. Creative Studio consume la API por HTTPS para explorar obras, generar kits de assets y preparar pósteres de impresión. El sitio oficial es un proyecto Next.js autónomo en `web/`, con una portada prerenderizada, datos curados y recursos locales. Los cinco endpoints obligatorios permanecen estables. El núcleo opera sin SQL, Docker, GPU ni IA generativa en runtime. No se persiste información de usuarios.
+
+## Infraestructura publicada
+
+| Componente | Función y destino |
+| --- | --- |
+| Next.js en Vercel | Portada y exhibición interactiva con recursos propios de `web/`. Enlaza a Creative Studio, Swagger y GitHub. [Frontend oficial](https://palette-forge-studio.vercel.app/) |
+| Streamlit Cloud | Creative Studio consume FastAPI por HTTPS para las operaciones sobre el catálogo. [Creative Studio](https://paletteforge-studio.streamlit.app/) |
+| FastAPI en Render | Carga datos y modelos al iniciar y ofrece JSON, PNG, ZIP y predicciones. [API REST](https://paletteforge-api.onrender.com) · [Swagger UI](https://paletteforge-api.onrender.com/docs) |
+| GitHub | Código fuente y rama `main` de producción del proyecto Vercel. [Repositorio](https://github.com/Xharu/PaletteForge-Studio) |
+
+Vercel compila desde `web/` con `npm ci` y `npm run build`. La exhibición curada se compila y funciona con sus recursos locales. La configuración y la validación pública están en [web/README.md](web/README.md).
 
 ## Mapa
 ```text
@@ -11,6 +22,8 @@ FastAPI lifespan --> datos y modelos locales --> JSON / PNG / predicciones
                     app/render.py + app/assets.py --> componentes Pillow
 Streamlit -------- HTTP a FastAPI --> galería / análisis / Creative Studio / descargas
 scripts/generate_gallery.py --> outputs/posters, themes, opcionales
+web/ (Next.js / Vercel) --> portada y recursos curados
+                       --> enlaces a Creative Studio, Swagger y GitHub
 ```
 ## Responsabilidades de archivos (destino)
 | Archivo | Responsabilidad |
@@ -33,6 +46,7 @@ scripts/generate_gallery.py --> outputs/posters, themes, opcionales
 | notebooks/02_paletas.ipynb | B: visualización, shares, roles y limitación |
 | notebooks/03_modelos.ipynb | C: tabla, CV, gráficos, casos de error |
 | studio/app.py | explorador, inspector, vistas PNG, exportación por HTTP |
+| web/ | sitio oficial Next.js, exhibición curada, descargas locales y metadatos |
 | tests/ | pruebas unitarias y contractuales, fixtures pequeñas sintéticas etiquetadas |
 
 ## Ciclo de ejecución

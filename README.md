@@ -1,6 +1,16 @@
 # Palette Forge Studio
 
-*From museum to game-ready color.* Servicio local en FastAPI que convierte pinturas CC0 del *Cleveland Museum of Art* en paletas de 5 colores (K-means), posters cromáticos, pantallas temáticas de juego (`title` y `hud`) con contraste WCAG `>= 4.5:1` y predicciones experimentales de año y departamento mediante ML.
+*From museum to game-ready color.* Palette Forge Studio convierte pinturas CC0 del *Cleveland Museum of Art* en paletas de 5 colores (K-means), posters cromáticos, pantallas temáticas de juego (`title` y `hud`) con contraste WCAG `>= 4.5:1` y predicciones experimentales de año y departamento mediante ML.
+
+## Enlaces de producción
+
+- [Frontend oficial en Vercel](https://palette-forge-studio.vercel.app/)
+- [Creative Studio en Streamlit Cloud](https://paletteforge-studio.streamlit.app/)
+- [API REST en Render](https://paletteforge-api.onrender.com)
+- [Swagger UI](https://paletteforge-api.onrender.com/docs)
+- [Repositorio en GitHub](https://github.com/Xharu/PaletteForge-Studio)
+
+El frontend oficial presenta las colecciones curadas. Creative Studio usa la API REST para explorar el catálogo y generar recursos. La configuración de Vercel está en [web/README.md](web/README.md).
 
 ## Requisitos del entorno
 

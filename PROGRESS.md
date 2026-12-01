@@ -1,9 +1,10 @@
 # Estado de desarrollo
-- Estado: Fases 00–08 completadas y verificadas (`65 passed` previo a despliegue Cloud). Frontend web en `feature/vercel-website` con Quality & Accessibility verificada localmente.
-- Última fase trabajada: `10D.4_quality_accessibility`.
-- Último resultado verificado en sesión: pruebas web 9/9, lint, TypeScript, build estático con Turbopack y comprobaciones en Chrome.
-- Decisiones iniciales: arquitectura modular local + despliegue Cloud (`Render` + `Streamlit Cloud`); opcionales 6, 8 y 10; 400 obras CC0 (240 compatibles estrictas / 160 requieren modo flexible).
-- Pendientes: configurar el origen definitivo, ejecutar Lighthouse y revisar con lector de pantalla. Próximo prompt: `10D.5`, cuando se solicite.
+- Estado: Fases 00–08 completadas y verificadas (`65 passed` previo al despliegue cloud). Frontend oficial publicado desde `main`.
+- Última fase trabajada: `10D.5`, cierre funcional del despliegue.
+- Último resultado verificado: HTTP 200 en la portada, robots y sitemap de producción, con referencia y URL canónica correctas.
+- Infraestructura: Next.js en Vercel, FastAPI en Render y Creative Studio en Streamlit Cloud. Opcionales 6, 8 y 10. El catálogo contiene 400 obras CC0 (240 compatibles estrictas y 160 requieren modo flexible).
+- Evaluación complementaria pendiente: Lighthouse y revisión con lector de pantalla. Mantenimiento futuro: advertencia de deprecación de ESLint.
+- Próximo prompt: `prompts/09_delivery.md`, pendiente.
 
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
@@ -24,3 +25,11 @@
   - Favicon PF, tarjeta Open Graph 1200 × 630 con NOCTURNE, metadatos en español, URL canónica configurable, robots y sitemap. WOFF2 local y prioridad del Hero. Datos y exportaciones conservan precisión y los PNG y ZIP originales se mantienen byte a byte.
   - Chrome verificó reflujo a 1920, 1440, 1024, 768, 390 y 320 px, texto al 200 %, teclado, foco, portapapeles, cuatro descargas y cinco diálogos. axe-core 4.14.1 sin infracciones en tres estados comprobados. Chrome local observó LCP de 116–368 ms a 1440 px y 148–176 ms a 390 px, con CLS máximo de 0,00633.
   - Desde `web/`: `npm.cmd test` → 9/9, `npm.cmd run lint`, `npm.cmd run typecheck` y `npm.cmd run build` → exit 0. Configuración Vercel documentada en `web/README.md`.
+- `10D.5` (2026-12-01): completada funcionalmente. El propietario confirmó la página pública, el primer despliegue en 35 segundos y el segundo con `NEXT_PUBLIC_SITE_URL`. Las consultas HTTPS con `curl.exe` verificaron las tres rutas y el origen de producción.
+
+## Pendientes de la fase 09
+
+- Ejecutar pytest final y pruebas funcionales de API y Streamlit. Cotejar IDs y CC0, 38 features, resultados de seis modelos y CV, salidas de notebooks, PNG y contraste. Validar el README desde una copia limpia con rehidratación de caché.
+- Verificar o completar S01–S12 y SO1–SO3, con capturas reales y legibles. Revisar la tabla de modelos y gráficos para S10–S11.
+- Preparar el informe de 1–2 páginas con las 11 respuestas, métricas verificadas, casos de error, justificación artística, declaración de IA y originalidad y bitácora real del estudiante.
+- Preparar y verificar el ZIP con extracción limpia, inventario y exclusiones. Usar `apellido_nombre_PaletteForge.zip` cuando la entrega esté completa.
