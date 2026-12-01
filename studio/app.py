@@ -49,6 +49,11 @@ MODULES: tuple[str, ...] = (
 )
 
 
+def _enable_flexible_mode() -> None:
+    st.session_state["generation_mode"] = "flexible"
+    st.session_state["sidebar_mode_select"] = "flexible"
+
+
 def _init_session_state() -> None:
     defaults: dict[str, Any] = {
         "api_url": DEFAULT_API_URL,
@@ -192,7 +197,6 @@ def _render_sidebar() -> str:
         mode = st.selectbox(
             "Modo de generación",
             GENERATION_MODES,
-            index=GENERATION_MODES.index(st.session_state["generation_mode"]),
             format_func=lambda m: MODE_LABELS[m],
             key="sidebar_mode_select",
         )
@@ -568,9 +572,7 @@ def _render_game_themes() -> None:
             f"La paleta de esta obra alcanza un contraste máximo de {max_ratio:.2f}:1 (< 4.5:1) y no es compatible "
             "con la generación estricta de 5 colores. Puedes activar **Flexible — Creative Mode** o elegir otra obra en Art Gallery."
         )
-        if st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_themes"):
-            st.session_state["generation_mode"] = "flexible"
-            st.rerun()
+        st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_themes", on_click=_enable_flexible_mode)
     elif not accessible and mode == "flexible":
         st.info(
             f"Modo flexible activo (contraste original {max_ratio:.2f}:1): se conservan los 5 colores de la obra "
@@ -670,9 +672,7 @@ def _render_game_asset_kit() -> None:
             f"Exportación estricta deshabilitada: ningún par de los 5 colores alcanza 4.5:1 (máximo {max_ratio:.2f}:1). "
             "Activa **Flexible — Creative Mode** para habilitar texto auxiliar accesible o selecciona otra obra."
         )
-        if st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_kit"):
-            st.session_state["generation_mode"] = "flexible"
-            st.rerun()
+        st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_kit", on_click=_enable_flexible_mode)
     elif not accessible and mode == "flexible":
         st.info(
             f"Modo flexible activo (contraste original {max_ratio:.2f}:1): el manifiesto del ZIP registrará "
