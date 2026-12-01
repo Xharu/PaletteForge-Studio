@@ -4,7 +4,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
-cache/
 data/cache/
 .env
 .env.*
@@ -13,11 +12,10 @@ data/cache/
 .DS_Store
 Thumbs.db
 # Artefactos binarios no se suben a Git; sí se incluyen en el ZIP final según rúbrica.
-models/*.joblib
-outputs/**/*.png
-outputs/**/*.zip
 evidencias/*.png
 .pytest_tmp/
 .pytest_tmp*/
 
-.pytest_tmp*/
+.streamlit/secrets.toml
+*.pem
+*.key
