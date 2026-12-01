@@ -1,0 +1,19 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+cache/
+data/cache/
+.env
+.env.*
+*.tmp
+*.part
+.DS_Store
+Thumbs.db
+# Artefactos binarios no se suben a Git; sí se incluyen en el ZIP final según rúbrica.
+models/*.joblib
+outputs/**/*.png
+outputs/**/*.zip
+evidencias/*.png

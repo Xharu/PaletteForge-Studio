@@ -1,0 +1,5 @@
+Trabaja solo esta fase. Aplica AGENTS.md y lee PROGRESS.md; consulta únicamente los apartados indicados. No ejecutes fases siguientes. Al cerrar, actualiza TASKS.md solo con pruebas reales, PROGRESS.md y, si corresponde, docs/DECISIONS.md. Devuelve resumen de cambios, comandos, resultados, bloqueos y próximo prompt.
+
+# Fase 08 — Creative Studio 10, poster de impresión (5 pts)
+Lee REQUIREMENTS.md §5 opción 10, DESIGN_SYSTEM.md Print y DATA_CONTRACTS.md. Implementa en motor existente variante editorial diferenciada: A4 2480×3508, 300 dpi, márgenes, jerarquía tipográfica, pintura completa, muestras/roles y créditos CC0. No solo aumentar dimensiones; composición distinta. Añade /print.png, integra pestaña/descarga Streamlit, exporta output real. Prueba tamaño/dpi (tolerancia por PNG pHYs), metadatos, contraste de texto y clipping. Documenta justificación e instrucción SO3 mostrando resolución/dpi y resultado real. No producir PDF si PNG satisface rúbrica.
+Cierre: poster distinto de obligatorio, ruta/descarga funcional, pruebas y salida real. Próximo: 09_delivery.

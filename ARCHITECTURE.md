@@ -1,0 +1,53 @@
+# Arquitectura / v0.1
+## Objetivo y alcance
+Monolito modular local, con pipeline offline de datos + ML y servicio de lectura/predicción/render. FastAPI es el único backend; Streamlit consume HTTP, nunca importa las funciones de render ni lee joblib. Los cinco endpoints obligatorios permanecen estables. Creative Studio: kit de assets (6), interfaz Streamlit (8), poster de impresión (10). No SQL, frontend Node, Docker, GPU o IA generativa en runtime. No se persiste información de usuarios.
+
+## Mapa
+```text
+CMA API --> scripts/collect.py --> data/artworks.csv + creditos_obras.csv + cache/
+          --> scripts/extract.py --> data/features.csv + data/palettes.json
+          --> scripts/train.py --> models/ + outputs/metrics/
+FastAPI lifespan --> datos y modelos locales --> JSON / PNG / predicciones
+                    app/render.py + app/assets.py --> componentes Pillow
+Streamlit -------- HTTP a FastAPI --> galería / análisis / Creative Studio / descargas
+scripts/generate_gallery.py --> outputs/posters, themes, opcionales
+```
+## Responsabilidades de archivos (destino)
+| Archivo | Responsabilidad |
+|---|---|
+| app/config.py | raíz por pathlib, rutas, semilla, límites, URL base local |
+| app/palette.py | extracción K-means, canonización, RGB/HSV, roles y features compartidas |
+| app/contrast.py | luminancia, razón WCAG, elección de parejas, informe de pares |
+| app/schemas.py | Pydantic v2; solicitudes, respuestas, errores |
+| app/models_service.py | carga de artefactos confiables locales, orden de features, predicción y clases |
+| app/repository.py | índices de obras y paletas en memoria, filtrado y paginación |
+| app/render.py | poster, title y HUD; primitivas, fuentes, medición, ajuste, PNG |
+| app/assets.py | cartas, loading, componentes transparentes, manifiesto, ZIP; impresión |
+| app/main.py | lifespan, rutas, manejadores, docs; sin ML ni I/O remoto en request |
+| scripts/collect.py | paginación, validación, descarga, créditos y caché |
+| scripts/extract.py | procesamiento por lotes y reporte de fallos, persistencia de features |
+| scripts/train.py | partición, CV, selección, gráficos y metadata |
+| scripts/generate_gallery.py | generar outputs para tres obras válidas |
+| scripts/hydrate_cache.py | rehidratar solo imágenes faltantes desde metadatos verificados |
+| notebooks/01_recoleccion.ipynb | ejecutar funciones A y mostrar resultados, muestras y créditos |
+| notebooks/02_paletas.ipynb | B: visualización, shares, roles y limitación |
+| notebooks/03_modelos.ipynb | C: tabla, CV, gráficos, casos de error |
+| studio/app.py | explorador, inspector, vistas PNG, exportación por HTTP |
+| tests/ | pruebas unitarias y contractuales, fixtures pequeñas sintéticas etiquetadas |
+
+## Ciclo de ejecución
+1. Bootstrap y dependencias fijadas en requirements.txt; registrar Python y versiones.
+2. Recolección piloto (10), luego objetivo 300–600 imágenes válidas o todas las disponibles hasta ese máximo, mínimo 150. No usar el piloto para métricas finales.
+3. Extracción y entrenamiento offline. Guardar archivos solo al completar exitosamente (temporales y reemplazo atómico cuando aplique).
+4. Iniciar API con `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`; `python -m streamlit run studio/app.py --server.address 127.0.0.1` para Studio.
+5. Generar galería y evidencias. La caché se excluye del ZIP: README debe describir rehidratación de imágenes antes de posters; no reentrenar ni recolectar si CSV y modelos ya existen. No descargar desde el handler. Si falta caché, informar cómo rehidratar.
+
+## Decisiones de calidad
+- CPU: descargas max 6; K-means con hilos numéricos acotados, evitar paralelismo anidado; benchmark del piloto. Random forest 200–300 árboles, semilla 42, paralelismo controlado y CV sin nested oversubscription. No tuning exhaustivo; medir antes de optimizar.
+- Seguridad: TLS verificado, dominios de imagen retornados por la fuente y HTTPS, no seguir a localhost/IP privadas; límites de tamaño razonables, timeout, validar con Pillow y escribir de forma atómica; rechazar formatos no imagen. No aceptar URLs ni rutas de usuario en endpoints. No cargar joblib de terceros. Escuchar localhost.
+- Calidad: 8 pruebas de API mínimas y más pruebas para inferencia, orden, licencia, contraste y assets. Separar test de integración con dataset real de pruebas unitarias reproducibles sin internet.
+- Caché de renders en memoria opcional y acotada; no necesaria para la primera versión. Las claves incluirían versión del render, obra y variante. No generar assets al iniciar aplicación.
+- No hacer inferencia histórica como verdad: mostrar que predicción cromática es experimental, con métricas y advertencia de incertidumbre.
+
+## Verificación de entrega
+El ZIP final del alumno se llama apellido_nombre_PaletteForge.zip. Incluir notebooks con salidas reales, datos y modelos, outputs, evidencias y créditos; excluir cache, .venv, temporales, .git y archivos internos de desarrollo que no aporten a la entrega. Conservar las especificaciones en el workspace.

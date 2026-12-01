@@ -1,0 +1,4 @@
+Trabaja solo esta fase. Aplica AGENTS.md y lee PROGRESS.md; consulta únicamente los apartados indicados. No ejecutes fases siguientes. Al cerrar, actualiza TASKS.md solo con pruebas reales, PROGRESS.md y, si corresponde, docs/DECISIONS.md. Devuelve resumen de cambios, comandos, resultados, bloqueos y próximo prompt.
+
+# Recuperación de contexto / bloqueo
+Lee AGENTS.md, PROGRESS.md y el prompt activo. No revises todo el repositorio ni inicies fase nueva. Resume en máximo 8 líneas: fase, último resultado verificable, archivos implicados, criterio no cumplido, error exacto, siguiente comando. Si hay un error, inspecciona únicamente archivos relevantes y últimas 30–50 líneas del log. Propón una corrección localizada y su prueba; tras dos fallos informa bloqueo sin seguir consumiendo cuota. Si se cambia de modelo, retoma el estado persistido, no vuelvas a entrenar/descargar ni replanificar. Actualiza PROGRESS.md al cerrar.
