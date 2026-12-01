@@ -19,15 +19,15 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 - [ ] C5 Tabla 6 modelos, test + media/std CV, real vs predicho, confusión; S10/S11.
 - [x] C6 Selección predefinida, 2 joblib y 2 meta JSON; versiones y features, error concreto y análisis.
 ## D — 17 pts
-- [ ] D1 GET artworks (paginación/filter/limit), palette JSON, palette.png, theme.png title/hud, POST predictions.
-- [ ] D2 Pydantic 5 HEX/5 shares/finite/suma/limit; errores únicos 404/422 con details.
-- [ ] D3 lifespan una sola carga, /docs esquemas y respuestas, >=8 pytest TestClient.
+- [x] D1 GET artworks (paginación/filter/limit), palette JSON, palette.png, theme.png title/hud, POST predictions.
+- [x] D2 Pydantic 5 HEX/5 shares/finite/suma/limit; errores únicos 404/422 con details.
+- [x] D3 lifespan una sola carga, /docs esquemas y respuestas, >=8 pytest TestClient.
 - [ ] D4 Evidencias S01–S09 reales y legibles.
 ## E — 18 pts
 - [x] E1 Poster vertical con obra completa, metadatos, muestras HEX y %, créditos.
 - [x] E2 Title y HUD únicamente con colores exactos de la paleta; texto >=4.5:1.
 - [x] E3 Tres obras de estilos distintos, 9 PNG mínimo, montaje y tabla contraste S12.
-- [ ] E4 Justificación artística 1 párrafo por obra, legibilidad comprobada.
+- [x] E4 Justificación artística 1 párrafo por obra, legibilidad comprobada.
 ## F — 10 pts
 - [ ] F1 README reproducible desde carpeta limpia (rehidratación sin caché), versión y comandos.
 - [ ] F2 Informe 1–2 páginas PDF o Markdown, 11 preguntas, declaración de IA y originalidad.
@@ -39,5 +39,5 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 - [ ] O10 Poster impresión (5): composición editorial A4 300dpi (2), SO3 (1), justificación (2).
 
 ## Tests mínimos D
-- [ ] list OK; pagination; palette JSON; palette PNG; theme PNG title/hud; unknown 404; prediction OK; invalid hex 422.
+- [x] list OK; pagination; palette JSON; palette PNG; theme PNG title/hud; unknown 404; prediction OK; invalid hex 422.
 - [ ] Extras: shares/NaN/limit/screen inválidos; filtro; ordering; equivalencia train/inference; no contraste; ZIP/manifest; impresión dpi; licencia/caché (sin red con mocks).

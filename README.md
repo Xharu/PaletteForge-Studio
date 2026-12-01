@@ -1,30 +1,59 @@
 # Palette Forge Studio
 
-Proyecto Palette Forge Challenge. Abrir primero `START_HERE.md`.
+*From museum to game-ready color.* Servicio local en FastAPI que convierte pinturas CC0 del *Cleveland Museum of Art* en paletas de 5 colores (K-means), posters cromáticos, pantallas temáticas de juego (`title` y `hud`) con contraste WCAG `>= 4.5:1` y predicciones experimentales de año y departamento mediante ML.
 
-La implementación completa se desarrollará por fases (`00`–`09`). La fuente de requisitos es `REQUIREMENTS.md`; la arquitectura, contratos de datos, sistema de diseño y progreso están en `ARCHITECTURE.md`, `DATA_CONTRACTS.md`, `DESIGN_SYSTEM.md` y `PROGRESS.md`.
+## Requisitos del entorno
 
-## Entorno (Fase 00 — Bootstrap)
-
-- **Python:** 3.12.10 (entorno virtual local `.venv`)
+- **Python:** 3.12.10 (requiere `>= 3.10`)
+- **Entorno virtual:** `.venv` local
 - **Dependencias:** fijadas en `requirements.txt`
 
-### Comandos básicos (Windows PowerShell)
-
-Activar entorno virtual (opcional si se invoca directamente `.\.venv\Scripts\python.exe`):
+### Activación rápida (Windows PowerShell)
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-Verificar importaciones de configuración:
+También puedes invocar directamente el intérprete del entorno: `.\.venv\Scripts\python.exe`.
+
+## Orden de ejecución (pipeline offline + API)
+
+> Si `data/artworks.csv`, `data/palettes.json`, `data/features.csv` y `models/*.joblib` ya existen en el repositorio, **no** es necesario volver a recolectar ni reentrenar; si falta `cache/`, rehidratar únicamente las imágenes faltantes antes de generar posters.
+
+1. **Recolección CC0 (Fase 01):**
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.collect
+   ```
+   *(Para restaurar caché faltante desde `data/artworks.csv` sin repetir consultas de API: `.\.venv\Scripts\python.exe -m scripts.hydrate_cache`)*
+2. **Extracción de paletas y 38 features (Fase 02):**
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.extract
+   ```
+3. **Entrenamiento y evaluación de 6 modelos (Fase 03):**
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.train
+   ```
+4. **Galería visual: 9 PNG + montaje + reporte de contraste (Fase 04/04B):**
+   ```powershell
+   .\.venv\Scripts\python.exe -m scripts.generate_gallery
+   ```
+
+## Iniciar la API (FastAPI)
 
 ```powershell
-.\.venv\Scripts\python.exe -c "import app, scripts; from app import config; print(config.ROOT_DIR)"
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-Ejecutar pruebas iniciales:
+- **Documentación interactiva (Swagger UI):** `http://127.0.0.1:8000/docs`
+- **Endpoints obligatorios (`v1`):**
+  - `GET /v1/artworks?page=1&limit=20&department=...` — lista paginada ordenada por `id` (filtro exacto sin distinguir mayúsculas).
+  - `GET /v1/artworks/{artwork_id}/palette` — paleta de 5 colores, roles (`dark`, `light`, `accent`) y metadatos CC0.
+  - `GET /v1/artworks/{artwork_id}/palette.png` — poster vertical `1240×1754` (`image/png`).
+  - `GET /v1/artworks/{artwork_id}/theme.png?screen=title|hud&variant=NOCTURNE|ATLAS|ORBIT` — pantalla estricta de 5 colores `1920×1080` (`image/png`).
+  - `POST /v1/predictions` — predicción experimental de año y departamento a partir de 5 colores HEX y 5 `shares`.
+
+## Ejecutar pruebas automáticas
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest tests/test_bootstrap.py -v
+.\.venv\Scripts\python.exe -m pytest tests/ -v
 ```

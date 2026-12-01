@@ -1,11 +1,11 @@
 # Estado de desarrollo
-- Estado: Fase 04B (Art Direction Refinement) completada; pendiente revisión visual humana antes de pasar a Fase 05.
-- Fase activa: 04_render / 04B (cerrada) -> siguiente: 05_api.
-- Último resultado verificado: `app/render.py` refinado (3 composiciones distintas: `NOCTURNE` simétrica ceremonial, `ATLAS` asimétrica con montañas/brújula/ruta, `ORBIT` técnica con planeta/órbitas/botones biselados numerados; soporte `resources/fonts/` con fallback; sin HEX ni etiquetas de preproducción en pantallas); 9 PNG regenerados, montaje `gallery_montage.png` y `gallery_contrast_report.csv` (144 elementos, 100% >=4.5:1, mínimo `5.5283:1`); `21 passed in 7.08s`.
-- Próximo prompt: prompts/05_api.md (tras confirmación visual).
-- Modelos disponibles/cuota: no aplica en fase 04.
+- Estado: Fase 05 (API FastAPI — D) completada; revisión visual de 04B aprobada (`E4` marcado).
+- Fase activa: 05_api (cerrada) -> siguiente: 06_asset_kit.
+- Último resultado verificado: 5 endpoints obligatorios (`/v1/artworks`, `/v1/artworks/{id}/palette`, `/palette.png`, `/theme.png`, `/v1/predictions`) con `lifespan` único, validación Pydantic v2, errores unificados (`404`/`422`/`503`/`500`) y OpenAPI `/docs`; `40 passed, 1 warning in 6.54s` (`19` pruebas en `tests/test_api.py`).
+- Próximo prompt: prompts/06_asset_kit.md.
+- Modelos disponibles/cuota: no aplica en fase 05.
 - Decisiones iniciales: arquitectura modular local; opcionales 6, 8 y 10; 300–600 obras como objetivo flexible, mínimo 150; dirección artística sobria, assets PNG por Pillow.
-- Bloqueos: ninguno (pendiente confirmación visual del usuario sobre estilo/E4 y captura final S12 en evidencias).
+- Bloqueos: ninguno (quedan pendientes capturas reales `S01`–`S12` en `evidencias/`).
 
 ## Registro de fases
 - Fase y fecha: `00_bootstrap` — 2026-11-30
@@ -31,6 +31,13 @@
   - Comandos y resultados reales:
     - `.\.venv\Scripts\python.exe -m scripts.generate_gallery` -> exit 0; 9 PNG (`3×1240×1754`, `6×1920×1080`), montaje `1800×1326`, 144 elementos textuales auditados con 100% `>=4.5:1` (mínimo `5.5283:1`), `0` píxeles fuera de paleta.
     - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_04b -v` -> `21 passed in 7.08s`
-  - Criterios verificados: `E1`, `E2`, `E3` marcados (`E4` pendiente de confirmación visual humana y captura S12 en evidencias).
-  - Bloqueos pendientes: ninguno (esperando revisión visual humana de 04B).
+  - Criterios verificados: `E1`, `E2`, `E3`, `E4` marcados (pendiente captura `S12` en evidencias).
+  - Bloqueos pendientes: ninguno.
   - Siguiente prompt: `prompts/05_api.md`.
+- Fase y fecha: `05_api` — 2026-11-30
+  - Archivos: `app/schemas.py`, `app/repository.py`, `app/models_service.py`, `app/main.py`, `tests/test_api.py`, `README.md`, `TASKS.md`, `PROGRESS.md`
+  - Comandos y resultados reales:
+    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_05 -v` (fuera de sandbox por socketpair asyncio en Windows `TestClient`) -> `40 passed, 1 warning in 6.54s` (`19` tests API + `21` previos).
+  - Criterios verificados: `D1`, `D2`, `D3`, `Tests mínimos D` (básicos) marcados (`D4` pendiente de capturas reales `S01`–`S09`; extras de `ZIP/manifest`/`impresión dpi` para fases posteriores).
+  - Bloqueos pendientes: ninguno.
+  - Siguiente prompt: `prompts/06_asset_kit.md`.
