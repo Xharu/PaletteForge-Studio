@@ -1,0 +1,367 @@
+{
+  "source_type": "reference",
+  "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+  "variant": "SYNAPSE",
+  "requested_theme": "SYNAPSE",
+  "generation_mode": "strict",
+  "level": "composition",
+  "influence": 100,
+  "seed": 42,
+  "variation": false,
+  "content": {
+    "game_name": "Distrito de la memoria",
+    "subtitle": "La señal despierta",
+    "universe_name": "La ciudad sumergida",
+    "item_name": "Relé del umbral",
+    "description": "Una pieza de la red que conserva recuerdos perdidos",
+    "poster_title": "Cartografía de la memoria",
+    "project_name": "Cuaderno de arte"
+  },
+  "engine_version": "10E.3/1",
+  "render_parameters": {
+    "style_strength": 1.0,
+    "composition_strength": 1.0,
+    "density": 0.6047174089464649,
+    "geometry": 0.7633813215208564,
+    "spacing": 0.4574896669028565,
+    "scale": 0.8277963313089731,
+    "horizontal_bias": 0.09173191714984935,
+    "vertical_bias": 0.006196831135879766,
+    "margin": 0.2,
+    "variation_x": 0.0,
+    "variation_y": 0.0
+  },
+  "palette": [
+    {
+      "hex": "#384456",
+      "rgb": [
+        56,
+        68,
+        86
+      ],
+      "share": 0.444
+    },
+    {
+      "hex": "#121924",
+      "rgb": [
+        18,
+        25,
+        36
+      ],
+      "share": 0.36575
+    },
+    {
+      "hex": "#9A6049",
+      "rgb": [
+        154,
+        96,
+        73
+      ],
+      "share": 0.0805
+    },
+    {
+      "hex": "#587F8C",
+      "rgb": [
+        88,
+        127,
+        140
+      ],
+      "share": 0.0775
+    },
+    {
+      "hex": "#C9BFAC",
+      "rgb": [
+        201,
+        191,
+        172
+      ],
+      "share": 0.03225
+    }
+  ],
+  "palette_hex": [
+    "#384456",
+    "#121924",
+    "#9A6049",
+    "#587F8C",
+    "#C9BFAC"
+  ],
+  "warnings": [
+    "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+    "HEURISTIC_AFFINITIES"
+  ],
+  "credits": {
+    "source": "Referencia aportada por el usuario",
+    "license": null,
+    "artist": null
+  },
+  "asset_version": "1.0",
+  "files": [
+    {
+      "filename": "card.png",
+      "width": 512,
+      "height": 768,
+      "mode": "RGBA",
+      "format": "PNG"
+    },
+    {
+      "filename": "loading.png",
+      "width": 1920,
+      "height": 1080,
+      "mode": "RGB",
+      "format": "PNG"
+    },
+    {
+      "filename": "components.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "format": "PNG",
+      "components": [
+        {
+          "name": "button_normal",
+          "kind": "button",
+          "x": 28,
+          "y": 30,
+          "width": 457,
+          "height": 81
+        },
+        {
+          "name": "button_focused",
+          "kind": "button",
+          "x": 533,
+          "y": 50,
+          "width": 461,
+          "height": 81
+        },
+        {
+          "name": "panel_primary",
+          "kind": "panel",
+          "x": 28,
+          "y": 163,
+          "width": 467,
+          "height": 296
+        },
+        {
+          "name": "stat_bar_primary",
+          "kind": "bar",
+          "x": 533,
+          "y": 167,
+          "width": 461,
+          "height": 93
+        },
+        {
+          "name": "stat_bar_secondary",
+          "kind": "bar",
+          "x": 574,
+          "y": 283,
+          "width": 420,
+          "height": 93
+        },
+        {
+          "name": "badge_pill",
+          "kind": "badge",
+          "x": 599,
+          "y": 403,
+          "width": 395,
+          "height": 79
+        },
+        {
+          "name": "icon_relay",
+          "kind": "icon",
+          "x": 46,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_filter",
+          "kind": "icon",
+          "x": 286,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_spool",
+          "kind": "icon",
+          "x": 526,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        },
+        {
+          "name": "icon_bypass",
+          "kind": "icon",
+          "x": 766,
+          "y": 556,
+          "width": 210,
+          "height": 197
+        }
+      ]
+    }
+  ],
+  "auxiliary_colors": [],
+  "original_included": false,
+  "strict_five_colors": true,
+  "contrast_summary": {
+    "elements_audited": 22,
+    "min_ratio": 5.4155,
+    "all_pass_4_5": true
+  },
+  "contrast_audit": [
+    {
+      "element": "series",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "item",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "class_0",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "class_1",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "rating",
+      "bg_hex": "#C9BFAC",
+      "fg_hex": "#121924",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "inventory",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "universe",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "headline",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "status",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "sequence",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "progress",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "footer",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "button_normal",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "button_focused",
+      "bg_hex": "#C9BFAC",
+      "fg_hex": "#121924",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "panel_primary",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_primary",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "stat_bar_secondary",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "badge_pill",
+      "bg_hex": "#384456",
+      "fg_hex": "#C9BFAC",
+      "ratio": 5.4155,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_relay",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_filter",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_spool",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    },
+    {
+      "element": "icon_bypass",
+      "bg_hex": "#121924",
+      "fg_hex": "#C9BFAC",
+      "ratio": 9.6884,
+      "passes_aa": true
+    }
+  ]
+}

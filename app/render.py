@@ -5,13 +5,14 @@ from __future__ import annotations
 import io
 import math
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any, Literal, Sequence
 
 from PIL import Image, ImageDraw, ImageFont
 
 from app.art_directions import ArtDirectionKey, StyleVariant
 from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio, evaluate_palette_contrast
+from app.guidance import RenderGuide
 
 ScreenKind = Literal["title", "hud"]
 GenerationMode = Literal["strict", "flexible"]
@@ -56,10 +57,17 @@ class FunctionalRoles:
     hex_map: dict[tuple[int, int, int], str]
     generation_mode: GenerationMode = "strict"
     auxiliary_colors: tuple[str, ...] = ()
+    text_only_auxiliaries: bool = False
 
     def to_hex(self, rgb: tuple[int, int, int]) -> str:
         """Return uppercase HEX for a palette RGB tuple."""
         return self.hex_map.get(rgb, f"#{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}")
+
+    def graphic(self, color: tuple[int, int, int], background: tuple[int, int, int]) -> tuple[int, int, int]:
+        if not self.text_only_auxiliaries or self.to_hex(color) not in self.auxiliary_colors:
+            return color
+        return max((self.ornament, self.ornament_alt, self.primary, self.surface, self.surface_alt),
+                   key=lambda item: contrast_ratio(item, background))
 
 
 @dataclass(frozen=True)
@@ -387,6 +395,16 @@ def fit_font_size(
     return get_font(size=min_size, role=role, bold=bold, family=family), min_size
 
 
+def fit_guided_font(
+    value: str, role: Literal["sans", "serif", "mono"], family: str, width: int,
+    start: int, minimum: int, *, bold: bool = False,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    font, _ = fit_font_size(value, role, bold, start, minimum, width, family)
+    if measure_text(value, font)[0] > width:
+        raise ValueError("El texto excede el espacio disponible para esta dirección artística")
+    return font
+
+
 def draw_text_binary(
     canvas: Image.Image,
     pos: tuple[int, int],
@@ -473,7 +491,8 @@ def draw_button(
     mid_y = (y0 + y1) // 2
     bg = roles.primary if focused else roles.surface_alt
     fg = roles.text_on_primary if focused else roles.text_on_surface_alt
-    border = roles.text_on_surface if focused else roles.ornament
+    border = roles.graphic(roles.text_on_surface, bg) if focused else roles.ornament
+    graphic_fg = roles.graphic(fg, bg)
     vfonts = _variant_fonts(variant)
 
     if variant == "NOCTURNE":
@@ -497,11 +516,11 @@ def draw_button(
             (x0 + tip + 2, y1 - inset),
             (x0 + inset + 2, mid_y),
         ]
-        draw.polygon(inner_pts, outline=fg if focused else roles.ornament_alt, width=1)
+        draw.polygon(inner_pts, outline=graphic_fg if focused else roles.ornament_alt, width=1)
         if focused:
             # Symmetrical diamond sigils flanking the centered label
             for sx in (x0 + 34, x1 - 34):
-                draw.polygon([(sx, mid_y - 7), (sx + 7, mid_y), (sx, mid_y + 7), (sx - 7, mid_y)], fill=fg)
+                draw.polygon([(sx, mid_y - 7), (sx + 7, mid_y), (sx, mid_y + 7), (sx - 7, mid_y)], fill=graphic_fg)
         disp_role, disp_fam = vfonts["display"]
         font, _ = fit_font_size(label, disp_role, bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 110), family=disp_fam)
         draw_text_binary(
@@ -530,8 +549,8 @@ def draw_button(
         ]
         draw.polygon(pts, fill=bg, outline=border, width=3 if focused else 2)
         if focused:
-            draw.rectangle((x0 + 6, y0 + 6, x0 + 14, y1 - cut), fill=fg)
-            draw.polygon([(x1 - 24, y0 + 14), (x1 - 12, y0 + 14), (x1 - 12, y0 + 26)], fill=fg)
+            draw.rectangle((x0 + 6, y0 + 6, x0 + 14, y1 - cut), fill=graphic_fg)
+            draw.polygon([(x1 - 24, y0 + 14), (x1 - 12, y0 + 14), (x1 - 12, y0 + 26)], fill=graphic_fg)
         text_x = x0 + 30
         if index_tag:
             mono_role, mono_fam = vfonts["mono"]
@@ -565,10 +584,10 @@ def draw_button(
 
     # ATLAS: Asymmetric cartographic survey bar with waypoint diamond
     draw.rectangle(box, fill=bg, outline=border, width=3 if focused else 2)
-    draw.rectangle((x0, y0, x0 + 6, y1), fill=fg if focused else roles.ornament)
+    draw.rectangle((x0, y0, x0 + 6, y1), fill=graphic_fg if focused else roles.ornament)
     if focused:
-        draw.polygon([(x0 + 22, mid_y - 6), (x0 + 28, mid_y), (x0 + 22, mid_y + 6), (x0 + 16, mid_y)], fill=fg)
-        draw.polygon([(x1 - 24, mid_y - 6), (x1 - 12, mid_y), (x1 - 24, mid_y + 6)], fill=fg)
+        draw.polygon([(x0 + 22, mid_y - 6), (x0 + 28, mid_y), (x0 + 22, mid_y + 6), (x0 + 16, mid_y)], fill=graphic_fg)
+        draw.polygon([(x1 - 24, mid_y - 6), (x1 - 12, mid_y), (x1 - 24, mid_y + 6)], fill=graphic_fg)
     disp_role, disp_fam = vfonts["display"]
     font, _ = fit_font_size(label, disp_role, bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 80), family=disp_fam)
     draw_text_binary(
@@ -995,23 +1014,49 @@ def _variant_copy(variant: StyleVariant, artwork: dict[str, Any]) -> dict[str, A
     }
 
 
+def resolve_render_roles(palette_entry: dict[str, Any], mode: GenerationMode,
+                         guide: RenderGuide | None) -> FunctionalRoles:
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    return replace(roles, text_only_auxiliaries=True) if guide else roles
+
+
+def draw_scene_background(canvas: Image.Image, variant: StyleVariant, roles: FunctionalRoles,
+                          kind: ScreenKind, guide: RenderGuide | None) -> None:
+    if not guide or guide.scale == 1:
+        draw_background_ornament(ImageDraw.Draw(canvas), *canvas.size, variant, roles, mode=kind)
+        return
+    x0, y0, x1, y1 = guide.motif((0, 0, *canvas.size))
+    layer = Image.new("RGB", (x1-x0, y1-y0), roles.surface)
+    draw = ImageDraw.Draw(layer)
+    draw_background_ornament(draw, *layer.size, variant, roles, mode=kind)
+    count = round(16*guide.density)
+    for index in range(count):
+        x = 56+(index+1)*(layer.width-112)//(count+1)
+        reach = 11+round(16*guide.geometry)
+        draw.line((x, 40, x+reach, 40+(0 if variant == "ORBIT" else 8)),
+                  fill=roles.ornament, width=2)
+    canvas.paste(layer, (x0, y0))
+
+
 def render_title_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
+    *,
+    guide: RenderGuide | None = None,
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 title screen with variant-distinct composition."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    roles = resolve_render_roles(palette_entry, mode, guide)
     if variant in ("SYNAPSE", "ELYSIUM"):
         from app.direction_render import render_direction_title
 
-        return render_direction_title(variant, roles)
+        return render_direction_title(variant, roles, guide)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
 
-    draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="title")
+    draw_scene_background(canvas, variant, roles, "title", guide)
 
     # Outer safe-margin frame
     draw.rectangle(
@@ -1021,6 +1066,10 @@ def render_title_screen(
     )
 
     copy = _variant_copy(variant, artwork)
+    if guide:
+        copy["game_title"] = guide.content.game_name or copy["game_title"]
+        copy["subtitle"] = guide.content.subtitle or copy["subtitle"]
+        copy["hint"] = guide.content.universe_name or copy["hint"]
     vfonts = _variant_fonts(variant)
     disp_role, disp_fam = vfonts["display"]
     body_role, body_fam = vfonts["body"]
@@ -1028,7 +1077,7 @@ def render_title_screen(
 
     if variant == "NOCTURNE":
         # Ceremonial symmetrical center-axis sanctum composition
-        cx = SCREEN_SIZE[0] // 2
+        cx = guide.move((960, 0, 960, 0), 116, 0)[0] if guide else SCREEN_SIZE[0] // 2
         plaque_box = (cx - 430, 124, cx + 430, SCREEN_SIZE[1] - 110)
         draw.rectangle(plaque_box, fill=roles.surface, outline=roles.ornament, width=2)
         draw.rectangle(
@@ -1047,6 +1096,8 @@ def render_title_screen(
         title_font, _ = fit_font_size(
             copy["game_title"], disp_role, bold=True, start_size=64, min_size=40, max_width=760, family=disp_fam
         )
+        if guide and guide.content.game_name:
+            title_font = fit_guided_font(copy["game_title"], disp_role, disp_fam, 760, 64, 26, bold=True)
         draw_text_binary(
             canvas,
             (cx, 286),
@@ -1063,6 +1114,8 @@ def render_title_screen(
         draw.polygon([(cx, 374), (cx + 8, 382), (cx, 390), (cx - 8, 382)], fill=roles.primary)
 
         sub_font = get_font(20, role=body_role, bold=False, family=body_fam)
+        if guide and guide.content.subtitle:
+            sub_font = fit_guided_font(copy["subtitle"], body_role, body_fam, 760, 20, 16)
         draw_text_binary(
             canvas,
             (cx, 412),
@@ -1075,7 +1128,7 @@ def render_title_screen(
             anchor="mt",
         )
 
-        btn_w, btn_h, btn_gap = 520, 68, 24
+        btn_w, btn_h, btn_gap = 520, 68, 24 + (round(14*guide.spacing) if guide else 0)
         btn_y = 508
         for idx, btn_label in enumerate(copy["buttons"]):
             by0 = btn_y + idx * (btn_h + btn_gap)
@@ -1108,6 +1161,9 @@ def render_title_screen(
         # Asymmetric left-anchored cartographic title block; right & lower vista stay open
         col_x0, col_y0 = SAFE_MARGIN + 36, SAFE_MARGIN + 52
         col_x1, col_y1 = 830, 790
+        if guide:
+            col_x0, col_y0, col_x1, col_y1 = guide.move((col_x0,col_y0,col_x1,col_y1), 100, 56,
+                                                       bounds=(76, 78, 1070, 920))
         draw_panel(
             draw,
             (col_x0, col_y0, col_x1, col_y1),
@@ -1130,6 +1186,8 @@ def render_title_screen(
         title_font, _ = fit_font_size(
             copy["game_title"], disp_role, bold=True, start_size=64, min_size=40, max_width=660, family=disp_fam
         )
+        if guide and guide.content.game_name:
+            title_font = fit_guided_font(copy["game_title"], disp_role, disp_fam, 660, 64, 26, bold=True)
         draw_text_binary(
             canvas,
             (col_x0 + 36, col_y0 + 82),
@@ -1143,7 +1201,11 @@ def render_title_screen(
         draw.rectangle((col_x0 + 36, col_y0 + 172, col_x0 + 300, col_y0 + 176), fill=roles.primary)
 
         sub_font = get_font(20, role=body_role, bold=False, family=body_fam)
-        sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=660, max_lines=2)
+        if guide and guide.content.subtitle:
+            sub_font = fit_guided_font(copy["subtitle"], body_role, body_fam, 660, 20, 16)
+            sub_lines = [copy["subtitle"]]
+        else:
+            sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=660, max_lines=2)
         for idx, line in enumerate(sub_lines):
             draw_text_binary(
                 canvas,
@@ -1157,7 +1219,7 @@ def render_title_screen(
             )
 
         btn_y = col_y0 + 298
-        btn_w, btn_h, btn_gap = 540, 68, 22
+        btn_w, btn_h, btn_gap = 540, 68, 22 + (round(12*guide.spacing) if guide else 0)
         for idx, btn_label in enumerate(copy["buttons"]):
             by0 = btn_y + idx * (btn_h + btn_gap)
             draw_button(
@@ -1187,6 +1249,9 @@ def render_title_screen(
     # ORBIT: Left technical command column with cut-corner silhouette & numbered buttons
     col_x0, col_y0 = SAFE_MARGIN + 36, SAFE_MARGIN + 64
     col_x1, col_y1 = 810, SCREEN_SIZE[1] - SAFE_MARGIN - 64
+    if guide:
+        col_x0, col_y0, col_x1, col_y1 = guide.move((col_x0,col_y0,col_x1,col_y1), 100, 46,
+                                                   bounds=(76, 78, 1050, 1000))
     cut = 28
     draw.polygon(
         [(col_x0, col_y0), (col_x1 - cut, col_y0), (col_x1, col_y0 + cut), (col_x1, col_y1), (col_x0 + cut, col_y1), (col_x0, col_y1 - cut)],
@@ -1208,6 +1273,8 @@ def render_title_screen(
     title_font, _ = fit_font_size(
         copy["game_title"], disp_role, bold=True, start_size=60, min_size=36, max_width=640, family=disp_fam
     )
+    if guide and guide.content.game_name:
+        title_font = fit_guided_font(copy["game_title"], disp_role, disp_fam, 640, 60, 26, bold=True)
     draw_text_binary(
         canvas,
         (col_x0 + 36, col_y0 + 84),
@@ -1221,7 +1288,11 @@ def render_title_screen(
     draw.rectangle((col_x0 + 36, col_y0 + 172, col_x0 + 320, col_y0 + 176), fill=roles.ornament)
 
     sub_font = get_font(19, role=mono_role, bold=False, family=mono_fam)
-    sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=640, max_lines=2)
+    if guide and guide.content.subtitle:
+        sub_font = fit_guided_font(copy["subtitle"], mono_role, mono_fam, 640, 19, 15)
+        sub_lines = [copy["subtitle"]]
+    else:
+        sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=640, max_lines=2)
     for idx, line in enumerate(sub_lines):
         draw_text_binary(
             canvas,
@@ -1235,7 +1306,7 @@ def render_title_screen(
         )
 
     btn_y = col_y0 + 332
-    btn_w, btn_h, btn_gap = 560, 70, 24
+    btn_w, btn_h, btn_gap = 560, 70, 24 + (round(14*guide.spacing) if guide else 0)
     for idx, btn_label in enumerate(copy["buttons"]):
         by0 = btn_y + idx * (btn_h + btn_gap)
         draw_button(
@@ -1269,18 +1340,20 @@ def render_hud_screen(
     palette_entry: dict[str, Any],
     variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
+    *,
+    guide: RenderGuide | None = None,
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 HUD screen keeping center clear."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    roles = resolve_render_roles(palette_entry, mode, guide)
     if variant in ("SYNAPSE", "ELYSIUM"):
         from app.direction_render import render_direction_hud
 
-        return render_direction_hud(variant, roles)
+        return render_direction_hud(variant, roles, guide)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
 
-    draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="hud")
+    draw_scene_background(canvas, variant, roles, "hud", guide)
     copy = _variant_copy(variant, artwork)
     vfonts = _variant_fonts(variant)
     disp_role, disp_fam = vfonts["display"]
@@ -1305,6 +1378,8 @@ def render_hud_screen(
 
     # 1. Top-Left Status Panel (Vitality, Energy, Rank/Altitude)
     tl_box = (SAFE_MARGIN, SAFE_MARGIN, SAFE_MARGIN + 460, SAFE_MARGIN + 196)
+    if guide:
+        tl_box = guide.move(tl_box, 94, 55, bounds=(64, 64, 690, 336))
     draw_panel(
         draw,
         tl_box,
@@ -1366,6 +1441,8 @@ def render_hud_screen(
     # 2. Top-Right Schematic Minimap
     mm_size = 224
     tr_box = (SCREEN_SIZE[0] - SAFE_MARGIN - mm_size - 32, SAFE_MARGIN, SCREEN_SIZE[0] - SAFE_MARGIN, SAFE_MARGIN + mm_size + 52)
+    if guide:
+        tr_box = guide.move(tr_box, 94, 55, bounds=(1390, 64, 1856, 420))
     draw_panel(
         draw,
         tr_box,
@@ -1411,9 +1488,11 @@ def render_hud_screen(
 
     # 3. Bottom-Left 4 Relic / Gear / Module Slots
     slot_size = 104
-    slot_gap = 16
+    slot_gap = 16 + (round(15*guide.spacing) if guide else 0)
     slots_w = 4 * slot_size + 3 * slot_gap + 40
     bl_box = (SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN - 162, SAFE_MARGIN + slots_w, SCREEN_SIZE[1] - SAFE_MARGIN)
+    if guide:
+        bl_box = guide.move(bl_box, 94, 62, bounds=(64, 750, 800, 1016))
     draw_panel(
         draw,
         bl_box,
@@ -1430,7 +1509,7 @@ def render_hud_screen(
         is_active = idx == 0
         slot_bg = roles.primary if is_active else roles.surface
         slot_fg = roles.text_on_primary if is_active else roles.text_on_surface
-        slot_outline = roles.text_on_surface if is_active else roles.ornament
+        slot_outline = roles.graphic(roles.text_on_surface, slot_bg) if is_active else roles.ornament
         if variant == "ORBIT":
             cut_s = 12
             draw.polygon(
@@ -1448,7 +1527,7 @@ def render_hud_screen(
             radius=24,
             icon_index=idx,
             variant=variant,
-            color=slot_fg,
+            color=roles.graphic(slot_fg, slot_bg),
             bg_color=slot_bg,
         )
         key_txt = f"0{idx + 1}" if variant == "ORBIT" else f"{idx + 1}"
@@ -1476,6 +1555,8 @@ def render_hud_screen(
 
     # 4. Bottom-Right Objective & Telemetry Panel (no HEX / CMA # tags)
     br_box = (SCREEN_SIZE[0] - SAFE_MARGIN - 480, SCREEN_SIZE[1] - SAFE_MARGIN - 162, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN)
+    if guide:
+        br_box = guide.move(br_box, 94, 62, bounds=(1190, 750, 1856, 1016))
     draw_panel(
         draw,
         br_box,

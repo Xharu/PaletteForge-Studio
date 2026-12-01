@@ -1,0 +1,2515 @@
+{
+  "reference_analysis": {
+    "grid": {
+      "sha256": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "dimensions": [
+        480,
+        300
+      ],
+      "visual": {
+        "available": true,
+        "visible_fraction": 1.0,
+        "mean_luma": 0.2450992647058823,
+        "global_contrast": 0.17505792966171152,
+        "mean_saturation": 0.44795004871013094,
+        "dark_fraction": 0.8230625,
+        "light_fraction": 0.035375,
+        "edge_density": 0.1693230826926683,
+        "complexity": 0.4699354112729352,
+        "left_right_symmetry": 0.8000053921568627,
+        "top_bottom_symmetry": 0.8740200980392157,
+        "axis_aligned_edge_fraction": 0.7633813215208564,
+        "focal_point": {
+          "x": 0.5328849085487085,
+          "y": 0.5030984155679399
+        },
+        "spatial_cells": [
+          {
+            "row": 0,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.12659783181425802,
+            "palette_shares": [
+              0.026872498570611778,
+              0.9016580903373356,
+              0.02172670097198399,
+              0.018296169239565466,
+              0.031446540880503145
+            ],
+            "edge_density": 0.08862206975414523,
+            "low_detail": false
+          },
+          {
+            "row": 0,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.25768226101189473,
+            "palette_shares": [
+              0.4585477415666095,
+              0.34591194968553457,
+              0.08118925100057175,
+              0.06689536878216124,
+              0.04745568896512293
+            ],
+            "edge_density": 0.21326472269868496,
+            "low_detail": false
+          },
+          {
+            "row": 0,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.32025923725270133,
+            "palette_shares": [
+              0.7244668911335578,
+              0.04826038159371493,
+              0.10213243546576879,
+              0.07968574635241302,
+              0.045454545454545456
+            ],
+            "edge_density": 0.18686868686868688,
+            "low_detail": false
+          },
+          {
+            "row": 1,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.11451025235708921,
+            "palette_shares": [
+              0.032590051457975985,
+              0.9125214408233276,
+              0.025157232704402517,
+              0.020011435105774727,
+              0.009719839908519153
+            ],
+            "edge_density": 0.08176100628930817,
+            "low_detail": false
+          },
+          {
+            "row": 1,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.30070516485610826,
+            "palette_shares": [
+              0.559748427672956,
+              0.19325328759291024,
+              0.11720983419096627,
+              0.07890222984562607,
+              0.05088622069754145
+            ],
+            "edge_density": 0.24757004002287022,
+            "low_detail": false
+          },
+          {
+            "row": 1,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.31349882264914936,
+            "palette_shares": [
+              0.7586980920314254,
+              0.051066217732884396,
+              0.057800224466891134,
+              0.07687991021324354,
+              0.05555555555555555
+            ],
+            "edge_density": 0.18013468013468015,
+            "low_detail": false
+          },
+          {
+            "row": 2,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.13965963743988163,
+            "palette_shares": [
+              0.07380688124306327,
+              0.8290788013318535,
+              0.05382907880133185,
+              0.02830188679245283,
+              0.014983351831298557
+            ],
+            "edge_density": 0.14483906770255273,
+            "low_detail": false
+          },
+          {
+            "row": 2,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.3210811516615525,
+            "palette_shares": [
+              0.7053274139844617,
+              0.05993340732519423,
+              0.08601553829078801,
+              0.09544950055493896,
+              0.05327413984461709
+            ],
+            "edge_density": 0.22031076581576026,
+            "low_detail": false
+          },
+          {
+            "row": 2,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.30700371651928743,
+            "palette_shares": [
+              0.7777777777777778,
+              0.04793028322440087,
+              0.049564270152505446,
+              0.07625272331154684,
+              0.04847494553376906
+            ],
+            "edge_density": 0.15967302452316076,
+            "low_detail": false
+          }
+        ]
+      }
+    },
+    "curves": {
+      "sha256": "c5c70308c2725350ff78930039bc45b6a8b6c3176fafce6209d369cdc508b2aa",
+      "dimensions": [
+        330,
+        450
+      ],
+      "visual": {
+        "available": true,
+        "visible_fraction": 1.0,
+        "mean_luma": 0.3930413105413105,
+        "global_contrast": 0.2868333992953153,
+        "mean_saturation": 0.27736459946846964,
+        "dark_fraction": 0.527457264957265,
+        "light_fraction": 0.2719017094017094,
+        "edge_density": 0.0286340082269352,
+        "complexity": 0.4600618496951054,
+        "left_right_symmetry": 0.6437024467906821,
+        "top_bottom_symmetry": 0.7856862745098039,
+        "axis_aligned_edge_fraction": 0.5018656716417911,
+        "focal_point": {
+          "x": 0.46165112418252424,
+          "y": 0.5399592674712512
+        },
+        "spatial_cells": [
+          {
+            "row": 0,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.27863817031408594,
+            "palette_shares": [
+              0.3599419448476052,
+              0.004837929366231253,
+              0.23850991775520078,
+              0.39671020803096274,
+              0.0
+            ],
+            "edge_density": 0.0420899854862119,
+            "low_detail": true
+          },
+          {
+            "row": 0,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.1851864500033201,
+            "palette_shares": [
+              0.6202225447508466,
+              0.0,
+              0.062409288824383166,
+              0.3173681664247702,
+              0.0
+            ],
+            "edge_density": 0.03580067731011127,
+            "low_detail": true
+          },
+          {
+            "row": 0,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.09025489247464828,
+            "palette_shares": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "edge_density": 0.0004837929366231253,
+            "low_detail": true
+          },
+          {
+            "row": 1,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.8076704895794797,
+            "palette_shares": [
+              0.0,
+              0.6671504596032898,
+              0.01644895984518626,
+              0.0,
+              0.3164005805515239
+            ],
+            "edge_density": 0.008708272859216255,
+            "low_detail": true
+          },
+          {
+            "row": 1,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.6247891706271285,
+            "palette_shares": [
+              0.0,
+              0.4242864054184809,
+              0.42186744073536525,
+              0.09095307208514755,
+              0.06289308176100629
+            ],
+            "edge_density": 0.04886308659893566,
+            "low_detail": true
+          },
+          {
+            "row": 1,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.15996660880123698,
+            "palette_shares": [
+              0.7300435413642961,
+              0.0,
+              0.059022738268021284,
+              0.21093372036768263,
+              0.0
+            ],
+            "edge_density": 0.031446540880503145,
+            "low_detail": true
+          },
+          {
+            "row": 2,
+            "column": 0,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.6861888535091148,
+            "palette_shares": [
+              0.0,
+              0.6923076923076923,
+              0.3076923076923077,
+              0.0,
+              0.0
+            ],
+            "edge_density": 0.020417853751187084,
+            "low_detail": true
+          },
+          {
+            "row": 2,
+            "column": 1,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.5550956184943113,
+            "palette_shares": [
+              0.00949667616334283,
+              0.2825261158594492,
+              0.597340930674264,
+              0.11063627730294397,
+              0.0
+            ],
+            "edge_density": 0.039886039886039885,
+            "low_detail": true
+          },
+          {
+            "row": 2,
+            "column": 2,
+            "visible_fraction": 1.0,
+            "mean_luma": 0.1456603914120254,
+            "palette_shares": [
+              0.7915479582146249,
+              0.0,
+              0.050332383665717,
+              0.1581196581196581,
+              0.0
+            ],
+            "edge_density": 0.02992874109263658,
+            "low_detail": true
+          }
+        ]
+      }
+    }
+  },
+  "recommendations": {
+    "grid": {
+      "recommended": "ORBIT",
+      "ranking": [
+        {
+          "theme": "ORBIT",
+          "score": 0.7234740953075706,
+          "factors": [
+            [
+              "bordes axiales",
+              0.7633813215208564,
+              0.41
+            ],
+            [
+              "simetría",
+              0.8370127450980391,
+              0.27
+            ],
+            [
+              "estructura dispersa",
+              0.3227076692293268,
+              0.16
+            ],
+            [
+              "reparto lateral",
+              0.8303817826928537,
+              0.16
+            ]
+          ]
+        },
+        {
+          "theme": "ATLAS",
+          "score": 0.6568251539590829,
+          "factors": [
+            [
+              "amplitud horizontal",
+              0.6153846153846154,
+              0.32
+            ],
+            [
+              "complejidad media",
+              0.9900645887270648,
+              0.28
+            ],
+            [
+              "reparto lateral",
+              0.8303817826928537,
+              0.22
+            ],
+            [
+              "regiones despejadas",
+              0.0,
+              0.18
+            ]
+          ]
+        },
+        {
+          "theme": "NOCTURNE",
+          "score": 0.649466741697221,
+          "factors": [
+            [
+              "oscuridad",
+              0.7549007352941177,
+              0.36
+            ],
+            [
+              "simetría",
+              0.8370127450980391,
+              0.21
+            ],
+            [
+              "contraste",
+              0.5251737889851346,
+              0.26
+            ],
+            [
+              "verticalidad",
+              0.3846153846153846,
+              0.17
+            ]
+          ]
+        },
+        {
+          "theme": "SYNAPSE",
+          "score": 0.4949009461272759,
+          "factors": [
+            [
+              "densidad de bordes",
+              0.6772923307706732,
+              0.38
+            ],
+            [
+              "complejidad",
+              0.4699354112729352,
+              0.22
+            ],
+            [
+              "asimetría",
+              0.16298725490196087,
+              0.17
+            ],
+            [
+              "bordes axiales",
+              0.7633813215208564,
+              0.13
+            ],
+            [
+              "foco descentrado",
+              0.07196664823329679,
+              0.1
+            ]
+          ]
+        },
+        {
+          "theme": "ELYSIUM",
+          "score": 0.2870726101010812,
+          "factors": [
+            [
+              "regiones despejadas",
+              0.0,
+              0.32
+            ],
+            [
+              "bordes escasos",
+              0.3227076692293268,
+              0.28
+            ],
+            [
+              "bordes no axiales",
+              0.23661867847914364,
+              0.23
+            ],
+            [
+              "simetría",
+              0.8370127450980391,
+              0.17
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        "ATLAS",
+        "NOCTURNE",
+        "SYNAPSE",
+        "ELYSIUM"
+      ],
+      "warnings": [
+        "HEURISTIC_AFFINITIES"
+      ]
+    },
+    "curves": {
+      "recommended": "ELYSIUM",
+      "ranking": [
+        {
+          "theme": "ELYSIUM",
+          "score": 0.803998847618762,
+          "factors": [
+            [
+              "regiones despejadas",
+              1.0,
+              0.32
+            ],
+            [
+              "bordes escasos",
+              0.8854639670922592,
+              0.28
+            ],
+            [
+              "bordes no axiales",
+              0.4981343283582089,
+              0.23
+            ],
+            [
+              "simetría",
+              0.7146943606502429,
+              0.17
+            ]
+          ]
+        },
+        {
+          "theme": "ATLAS",
+          "score": 0.75822665942403,
+          "factors": [
+            [
+              "amplitud horizontal",
+              0.4230769230769231,
+              0.32
+            ],
+            [
+              "complejidad media",
+              0.9999381503048946,
+              0.28
+            ],
+            [
+              "reparto lateral",
+              0.7402698270638369,
+              0.22
+            ],
+            [
+              "regiones despejadas",
+              1.0,
+              0.18
+            ]
+          ]
+        },
+        {
+          "theme": "NOCTURNE",
+          "score": 0.6903979184689483,
+          "factors": [
+            [
+              "oscuridad",
+              0.6069586894586896,
+              0.36
+            ],
+            [
+              "simetría",
+              0.7146943606502429,
+              0.21
+            ],
+            [
+              "contraste",
+              0.8605001978859459,
+              0.26
+            ],
+            [
+              "verticalidad",
+              0.5769230769230769,
+              0.17
+            ]
+          ]
+        },
+        {
+          "theme": "ORBIT",
+          "score": 0.6588498098136752,
+          "factors": [
+            [
+              "bordes axiales",
+              0.5018656716417911,
+              0.41
+            ],
+            [
+              "simetría",
+              0.7146943606502429,
+              0.27
+            ],
+            [
+              "estructura dispersa",
+              0.8854639670922592,
+              0.16
+            ],
+            [
+              "reparto lateral",
+              0.7402698270638369,
+              0.16
+            ]
+          ]
+        },
+        {
+          "theme": "SYNAPSE",
+          "score": 0.2741434240985016,
+          "factors": [
+            [
+              "densidad de bordes",
+              0.1145360329077408,
+              0.38
+            ],
+            [
+              "complejidad",
+              0.4600618496951054,
+              0.22
+            ],
+            [
+              "asimetría",
+              0.28530563934975706,
+              0.17
+            ],
+            [
+              "bordes axiales",
+              0.5018656716417911,
+              0.13
+            ],
+            [
+              "foco descentrado",
+              0.15661628657745397,
+              0.1
+            ]
+          ]
+        }
+      ],
+      "alternatives": [
+        "ATLAS",
+        "NOCTURNE",
+        "ORBIT",
+        "SYNAPSE"
+      ],
+      "warnings": [
+        "HEURISTIC_AFFINITIES"
+      ]
+    }
+  },
+  "comparison_parameters": {
+    "themes": {
+      "NOCTURNE": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "ATLAS": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "ORBIT": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "SYNAPSE": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "ELYSIUM": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "levels": {
+      "palette": {
+        "style_strength": 0,
+        "composition_strength": 0,
+        "density": 0.0,
+        "geometry": 0.0,
+        "spacing": 0.0,
+        "scale": 1.0,
+        "horizontal_bias": -0.0,
+        "vertical_bias": 0.0,
+        "margin": 0.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "style": {
+        "style_strength": 1.0,
+        "composition_strength": 0,
+        "density": 0.2354700687833184,
+        "geometry": 0.5018656716417911,
+        "spacing": 0.6608721861804722,
+        "scale": 0.8550926461125978,
+        "horizontal_bias": -0.0,
+        "vertical_bias": 0.0,
+        "margin": 0.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "composition": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.2354700687833184,
+        "geometry": 0.5018656716417911,
+        "spacing": 0.6608721861804722,
+        "scale": 0.7650926461125979,
+        "horizontal_bias": -0.1224558569602544,
+        "vertical_bias": 0.07991853494250245,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "influence": {
+      "0": {
+        "style_strength": 0.0,
+        "composition_strength": 0.0,
+        "density": 0.0,
+        "geometry": 0.0,
+        "spacing": 0.0,
+        "scale": 1.0,
+        "horizontal_bias": -0.0,
+        "vertical_bias": 0.0,
+        "margin": 0.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "50": {
+        "style_strength": 0.5,
+        "composition_strength": 0.5,
+        "density": 0.1177350343916592,
+        "geometry": 0.25093283582089554,
+        "spacing": 0.3304360930902361,
+        "scale": 0.8825463230562989,
+        "horizontal_bias": -0.0612279284801272,
+        "vertical_bias": 0.039959267471251225,
+        "margin": 0.5,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "100": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.2354700687833184,
+        "geometry": 0.5018656716417911,
+        "spacing": 0.6608721861804722,
+        "scale": 0.7650926461125979,
+        "horizontal_bias": -0.1224558569602544,
+        "vertical_bias": 0.07991853494250245,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "seeds": {
+      "42": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.7389526728057709,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": -0.43730581711432137,
+        "variation_y": 0.10853351816232609
+      },
+      "721": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.7550847236642952,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": -0.3853516328563223,
+        "variation_y": -0.11772752074894183
+      }
+    }
+  },
+  "timings_local": {
+    "analysis_grid": {
+      "seconds": 0.10750840000036987,
+      "bytes": 3157
+    },
+    "analysis_curves": {
+      "seconds": 0.0547642999990785,
+      "bytes": 3451
+    },
+    "title": {
+      "seconds": 0.14032529999894905,
+      "bytes": 24497
+    },
+    "hud": {
+      "seconds": 0.0413795000022219,
+      "bytes": 16655
+    },
+    "card": {
+      "seconds": 0.018756800000119256,
+      "bytes": 10897
+    },
+    "loading": {
+      "seconds": 0.04631580000204849,
+      "bytes": 21398
+    },
+    "components": {
+      "seconds": 0.028982200001337333,
+      "bytes": 15250
+    },
+    "poster": {
+      "seconds": 0.06676520000110031,
+      "bytes": 24470
+    },
+    "print": {
+      "seconds": 0.1923867000004975,
+      "bytes": 62620
+    },
+    "kit_zip": {
+      "seconds": 0.10139390000040294,
+      "bytes": 39469
+    }
+  },
+  "peak_working_set_bytes": 224055296,
+  "resources": {
+    "title": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 9,
+        "min_ratio": 5.4155,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "district",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "title_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "title_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "subtitle",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "tagline",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "menu_0",
+          "bg_hex": "#C9BFAC",
+          "fg_hex": "#121924",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "menu_1",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "menu_2",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "status",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "title.png",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "format": "PNG"
+        }
+      ]
+    },
+    "hud": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 12,
+        "min_ratio": 5.4155,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "uplink",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "meter_0",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "meter_1",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "zone",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "routing",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "latency",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "diagnostic",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "slot_0",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "slot_1",
+          "bg_hex": "#C9BFAC",
+          "fg_hex": "#121924",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "slot_2",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "slot_3",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "connection",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "hud.png",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "format": "PNG"
+        }
+      ]
+    },
+    "card": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 6,
+        "min_ratio": 9.6884,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "series",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "item",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "class_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "class_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "rating",
+          "bg_hex": "#C9BFAC",
+          "fg_hex": "#121924",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "inventory",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "card.png",
+          "width": 512,
+          "height": 768,
+          "mode": "RGBA",
+          "format": "PNG"
+        }
+      ]
+    },
+    "loading": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 6,
+        "min_ratio": 5.4155,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "universe",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "headline",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "status",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "sequence",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "progress",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "footer",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "loading.png",
+          "width": 1920,
+          "height": 1080,
+          "mode": "RGB",
+          "format": "PNG"
+        }
+      ]
+    },
+    "components": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 10,
+        "min_ratio": 5.4155,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "button_normal",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "button_focused",
+          "bg_hex": "#C9BFAC",
+          "fg_hex": "#121924",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "panel_primary",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "stat_bar_primary",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "stat_bar_secondary",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "badge_pill",
+          "bg_hex": "#384456",
+          "fg_hex": "#C9BFAC",
+          "ratio": 5.4155,
+          "passes_aa": true
+        },
+        {
+          "element": "icon_relay",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "icon_filter",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "icon_spool",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "icon_bypass",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "components.png",
+          "width": 1024,
+          "height": 1024,
+          "mode": "RGBA",
+          "format": "PNG",
+          "components": [
+            {
+              "name": "button_normal",
+              "kind": "button",
+              "x": 28,
+              "y": 30,
+              "width": 457,
+              "height": 81
+            },
+            {
+              "name": "button_focused",
+              "kind": "button",
+              "x": 533,
+              "y": 50,
+              "width": 461,
+              "height": 81
+            },
+            {
+              "name": "panel_primary",
+              "kind": "panel",
+              "x": 28,
+              "y": 163,
+              "width": 467,
+              "height": 296
+            },
+            {
+              "name": "stat_bar_primary",
+              "kind": "bar",
+              "x": 533,
+              "y": 167,
+              "width": 461,
+              "height": 93
+            },
+            {
+              "name": "stat_bar_secondary",
+              "kind": "bar",
+              "x": 574,
+              "y": 283,
+              "width": 420,
+              "height": 93
+            },
+            {
+              "name": "badge_pill",
+              "kind": "badge",
+              "x": 599,
+              "y": 403,
+              "width": 395,
+              "height": 79
+            },
+            {
+              "name": "icon_relay",
+              "kind": "icon",
+              "x": 46,
+              "y": 556,
+              "width": 210,
+              "height": 197
+            },
+            {
+              "name": "icon_filter",
+              "kind": "icon",
+              "x": 286,
+              "y": 556,
+              "width": 210,
+              "height": 197
+            },
+            {
+              "name": "icon_spool",
+              "kind": "icon",
+              "x": 526,
+              "y": 556,
+              "width": 210,
+              "height": 197
+            },
+            {
+              "name": "icon_bypass",
+              "kind": "icon",
+              "x": 766,
+              "y": 556,
+              "width": 210,
+              "height": 197
+            }
+          ]
+        }
+      ]
+    },
+    "poster": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 16,
+        "min_ratio": 9.6884,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "project",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "poster_heading",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "poster_subtitle",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "provenance",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_2",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_2",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_3",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_3",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_4",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_4",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "credit",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "edition",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "poster.png",
+          "width": 1240,
+          "height": 1754,
+          "mode": "RGB",
+          "format": "PNG"
+        }
+      ]
+    },
+    "print": {
+      "source_type": "reference",
+      "reference_hash": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+      "variant": "SYNAPSE",
+      "requested_theme": "SYNAPSE",
+      "generation_mode": "strict",
+      "level": "composition",
+      "influence": 100,
+      "seed": 42,
+      "variation": false,
+      "content": {
+        "game_name": "Distrito de la memoria",
+        "subtitle": "La señal despierta",
+        "universe_name": "La ciudad sumergida",
+        "item_name": "Relé del umbral",
+        "description": "Una pieza de la red que conserva recuerdos perdidos",
+        "poster_title": "Cartografía de la memoria",
+        "project_name": "Cuaderno de arte"
+      },
+      "engine_version": "10E.3/1",
+      "render_parameters": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.6047174089464649,
+        "geometry": 0.7633813215208564,
+        "spacing": 0.4574896669028565,
+        "scale": 0.8277963313089731,
+        "horizontal_bias": 0.09173191714984935,
+        "vertical_bias": 0.006196831135879766,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      },
+      "palette": [
+        {
+          "hex": "#384456",
+          "rgb": [
+            56,
+            68,
+            86
+          ],
+          "share": 0.444
+        },
+        {
+          "hex": "#121924",
+          "rgb": [
+            18,
+            25,
+            36
+          ],
+          "share": 0.36575
+        },
+        {
+          "hex": "#9A6049",
+          "rgb": [
+            154,
+            96,
+            73
+          ],
+          "share": 0.0805
+        },
+        {
+          "hex": "#587F8C",
+          "rgb": [
+            88,
+            127,
+            140
+          ],
+          "share": 0.0775
+        },
+        {
+          "hex": "#C9BFAC",
+          "rgb": [
+            201,
+            191,
+            172
+          ],
+          "share": 0.03225
+        }
+      ],
+      "palette_hex": [
+        "#384456",
+        "#121924",
+        "#9A6049",
+        "#587F8C",
+        "#C9BFAC"
+      ],
+      "warnings": [
+        "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+        "HEURISTIC_AFFINITIES"
+      ],
+      "credits": {
+        "source": "Referencia aportada por el usuario",
+        "license": null,
+        "artist": null
+      },
+      "strict_five_colors": true,
+      "auxiliary_colors": [],
+      "original_included": false,
+      "original_treatment": null,
+      "contrast_summary": {
+        "elements_audited": 16,
+        "min_ratio": 9.6884,
+        "all_pass_4_5": true
+      },
+      "contrast_audit": [
+        {
+          "element": "project",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "poster_heading",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "poster_subtitle",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "provenance",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_0",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_1",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_2",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_2",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_3",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_3",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "swatch_4",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "share_4",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "credit",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        },
+        {
+          "element": "edition",
+          "bg_hex": "#121924",
+          "fg_hex": "#C9BFAC",
+          "ratio": 9.6884,
+          "passes_aa": true
+        }
+      ],
+      "files": [
+        {
+          "filename": "print.png",
+          "width": 2480,
+          "height": 3508,
+          "mode": "RGB",
+          "format": "PNG",
+          "dpi": [
+            300,
+            300
+          ]
+        }
+      ]
+    }
+  },
+  "elysium_print": {
+    "source_type": "reference",
+    "reference_hash": "c5c70308c2725350ff78930039bc45b6a8b6c3176fafce6209d369cdc508b2aa",
+    "variant": "ELYSIUM",
+    "requested_theme": "ELYSIUM",
+    "generation_mode": "strict",
+    "level": "composition",
+    "influence": 100,
+    "seed": 42,
+    "variation": false,
+    "content": {
+      "game_name": null,
+      "subtitle": null,
+      "universe_name": null,
+      "item_name": null,
+      "description": null,
+      "poster_title": null,
+      "project_name": null
+    },
+    "engine_version": "10E.3/1",
+    "render_parameters": {
+      "style_strength": 1.0,
+      "composition_strength": 1.0,
+      "density": 0.2354700687833184,
+      "geometry": 0.5018656716417911,
+      "spacing": 0.6608721861804722,
+      "scale": 0.7650926461125979,
+      "horizontal_bias": -0.1224558569602544,
+      "vertical_bias": 0.07991853494250245,
+      "margin": 1.0,
+      "variation_x": 0.0,
+      "variation_y": 0.0
+    },
+    "palette": [
+      {
+        "hex": "#12191D",
+        "rgb": [
+          18,
+          25,
+          29
+        ],
+        "share": 0.3896788990825688
+      },
+      {
+        "hex": "#B7CCAB",
+        "rgb": [
+          183,
+          204,
+          171
+        ],
+        "share": 0.2313073394495413
+      },
+      {
+        "hex": "#6A8E7F",
+        "rgb": [
+          106,
+          142,
+          127
+        ],
+        "share": 0.19415137614678898
+      },
+      {
+        "hex": "#40564C",
+        "rgb": [
+          64,
+          86,
+          76
+        ],
+        "share": 0.14323394495412844
+      },
+      {
+        "hex": "#F3E7CE",
+        "rgb": [
+          243,
+          231,
+          206
+        ],
+        "share": 0.041628440366972476
+      }
+    ],
+    "palette_hex": [
+      "#12191D",
+      "#B7CCAB",
+      "#6A8E7F",
+      "#40564C",
+      "#F3E7CE"
+    ],
+    "warnings": [
+      "EXPERIMENTAL_OUT_OF_DISTRIBUTION",
+      "HEURISTIC_AFFINITIES"
+    ],
+    "credits": {
+      "source": "Referencia aportada por el usuario",
+      "license": null,
+      "artist": null
+    },
+    "strict_five_colors": true,
+    "auxiliary_colors": [],
+    "original_included": false,
+    "original_treatment": null,
+    "contrast_summary": {
+      "elements_audited": 16,
+      "min_ratio": 14.4882,
+      "all_pass_4_5": true
+    },
+    "contrast_audit": [
+      {
+        "element": "project",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "poster_heading_0",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "poster_heading_1",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "provenance",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "swatch_0",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "share_0",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "swatch_1",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "share_1",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "swatch_2",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "share_2",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "swatch_3",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "share_3",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "swatch_4",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "share_4",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "credit",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      },
+      {
+        "element": "edition",
+        "bg_hex": "#12191D",
+        "fg_hex": "#F3E7CE",
+        "ratio": 14.4882,
+        "passes_aa": true
+      }
+    ],
+    "files": [
+      {
+        "filename": "print.png",
+        "width": 2480,
+        "height": 3508,
+        "mode": "RGB",
+        "format": "PNG",
+        "dpi": [
+          300,
+          300
+        ]
+      }
+    ]
+  }
+}

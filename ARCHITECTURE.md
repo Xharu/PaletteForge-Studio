@@ -31,6 +31,8 @@ web/ (Next.js / Vercel) --> portada y recursos curados
 | app/config.py | raíz por pathlib, rutas, semilla, límites, URL base local |
 | app/palette.py | extracción K-means, canonización, RGB/HSV, roles y features compartidas |
 | app/reference_analysis.py | análisis local de referencias en memoria y preparación del perfil cromático y visual |
+| app/generation_context.py, app/guidance.py | procedencia inmutable, afinidades explicadas y parámetros de generación acotados |
+| app/reference_generation.py, app/guided_print.py | generación guiada local de PNG y ZIP, consentimiento y trazabilidad |
 | app/contrast.py | luminancia, razón WCAG, elección de parejas, informe de pares |
 | app/schemas.py | Pydantic v2; solicitudes, respuestas, errores |
 | app/models_service.py | carga de artefactos confiables locales, orden de features, predicción y clases |

@@ -21,6 +21,12 @@ La biblioteca comparte el ajuste de clústeres con la extracción del catálogo.
 
 Las escenas y los assets de SYNAPSE y ELYSIUM reciben la clave y los roles funcionales. El marco de dibujo verifica la caja real del glifo contra su respaldo, comprueba su preservación al terminar y reusa texto binario. El póster estándar y el A4 comparten primitivas de ajuste de la obra y conservan diseños editoriales propios. El catálogo se resuelve en el generador de evidencia, fuera de las composiciones. Esta separación deja un punto de entrada a los parámetros de dirección que podrán derivarse de los descriptores en 10E.3.
 
+## Contexto y generación en 10E.3
+
+`app/generation_context.py` transforma una obra conocida o el análisis de 10E.1 en una entrada inmutable y separa los puntajes AUTO de las características de ML. `app/guidance.py` valida personalización y deriva parámetros de estilo y composición. `app/reference_generation.py` genera PNG y ZIP en memoria, reusa los renderizadores y añade procedencia y contraste a los manifiestos. `app/guided_print.py` compone la edición guiada y acota el original autorizado a una placa de cinco colores.
+
+Los renderizadores históricos reciben `guide` como parámetro opcional. Las rutas existentes llaman con sus argumentos habituales. El contexto no retiene el archivo de origen y exige más que el hash para reproducirlo en un póster. [Generación guiada y fórmulas](REFERENCE_GUIDED_GENERATION.md).
+
 ## Integración posterior
 
-En 10E.3 se diseñará el contexto común para que los renderizadores acepten CMA y referencias sin reutilizar una identidad CMA ficticia. Antes de introducir endpoints o sesión en 10E.4 se definirá el transporte acotado y cómo reconstruir el contexto de forma independiente por solicitud. Cualquier caché de resultados de sesión tendrá que aislarse por usuario. Las fases 10E.2–10E.7 se describen en [el plan](REFERENCE_STUDIO_PLAN.md).
+Antes de introducir endpoints o sesión en 10E.4 se definirá el transporte acotado y cómo reconstruir el contexto de forma independiente por solicitud. Cualquier caché de resultados de sesión tendrá que aislarse por usuario. Las fases 10E.2–10E.7 se describen en [el plan](REFERENCE_STUDIO_PLAN.md).

@@ -52,3 +52,38 @@ $p = Join-Path $env:TEMP ('pf-10e2-full-' + [guid]::NewGuid())
 ```
 
 La guía enumera la evidencia que debe revisar el propietario. Los 33 archivos generados están bajo `outputs/reference_studio/10E.2/`. La revisión se limita al motor local y sus salidas de Windows. [Guía de arte y vínculos a la evidencia](ART_DIRECTION_GUIDE.md).
+
+## 10E.3 — Generación guiada
+
+- Base `8175ee5` con 110 pruebas aprobadas en 27,08 s. La suite posterior pasó **151 pruebas en 34,59 s**, incluidas 41 nuevas. Se conserva el aviso de Starlette sobre TestClient.
+- Coincidieron 40 huellas SHA-256 contra los renderizadores de la base, incluidas las 24 históricas de NOCTURNE, ATLAS y ORBIT y 16 de SYNAPSE y ELYSIUM. Se compararon píxeles de Title, HUD y pósteres, y bytes de los PNG de kit y ZIP.
+- Las pruebas verificaron cambios en píxeles para los cinco Title Screens a influencia 0, 50 y 100 con texto y paleta constantes. También verificaron cambios geométricos en HUD, carta, carga, atlas y ambas medidas de póster. Se comprobó la reproducción del ZIP por semilla y los cambios de píxeles entre semillas distintas.
+- La muestra Strict de SYNAPSE obtuvo un mínimo de **5,4155:1**. El A4 de ELYSIUM obtuvo **14,4882:1**. La prueba Flexible con CMA 122351 registró blanco auxiliar y comprobó que desaparece por completo al omitir la pasada de texto.
+- AUTO ordenó primero ORBIT para Grid (0,723) y ELYSIUM para Curves (0,804). Las puntuaciones son afinidades heurísticas. Grid tuvo densidad de bordes 0,1693 y Curves 0,0286. Para Curves, la escala efectiva del motivo fue 1,0000; 0,8825 y 0,7651 a influencia 0, 50 y 100.
+
+### Medición local
+
+Windows, Python 3.12.10. Una ejecución del generador utilizó Grid y Curves, ambas sintéticas. Las duraciones de generación incluyen la codificación. El pico de conjunto de trabajo de **213,68 MiB** corresponde al proceso completo. En una medición previa del mismo flujo, la comprobación de píxeles con tuplas llegó a 838,63 MiB. Se sustituyó en el flujo guiado por un conteo acotado de colores en Pillow.
+
+| Operación | Tiempo de pared | Bytes de entrada o exportación |
+| --- | ---: | ---: |
+| Analizar Grid | 0,108 s | 3 157 |
+| Analizar Curves | 0,055 s | 3 451 |
+| Title | 0,140 s | 24 497 |
+| HUD | 0,041 s | 16 655 |
+| Carta | 0,019 s | 10 897 |
+| Carga | 0,046 s | 21 398 |
+| Atlas | 0,029 s | 15 250 |
+| Póster | 0,067 s | 24 470 |
+| A4 | 0,192 s | 62 620 |
+| Kit ZIP | 0,101 s | 39 469 |
+
+Falta medir en Linux con los modelos cargados, los cuerpos multipart, imágenes de tamaño máximo y solicitudes concurrentes. El A4 de 8,7 millones de píxeles y el proceso previo de decodificación pueden elevar el pico en Render. Streamlit deberá acotar el tamaño de la sesión y la cantidad de descargas generadas.
+
+```powershell
+.venv/Scripts/python.exe -m scripts.generate_guided_evidence
+$p = Join-Path $env:TEMP ('pf-10e3-full-'+[guid]::NewGuid())
+.venv/Scripts/python.exe -m pytest tests/ -q -p no:cacheprovider --basetemp $p --tb=short
+```
+
+Los 18 archivos de evidencia se guardaron en `outputs/reference_studio/10E.3/`. [Comparativas, kit y A4](REFERENCE_GUIDED_GENERATION.md#evidencias).

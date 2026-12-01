@@ -7,11 +7,12 @@ import json
 import zipfile
 from dataclasses import asdict
 from app.render import SAFE_MARGIN
-from typing import Any, Literal, Sequence
+from typing import Any, Iterable, Literal, Sequence
 
 from PIL import Image, ImageDraw
 
 from app.art_directions import ArtDirectionKey
+from app.guidance import RenderGuide
 from app.contrast import MIN_TEXT_CONTRAST, evaluate_palette_contrast
 from app.render import (
     SCREEN_SIZE,
@@ -22,16 +23,18 @@ from app.render import (
     StyleVariant,
     _variant_copy,
     _variant_fonts,
-    draw_background_ornament,
+    draw_scene_background,
     draw_button,
     draw_panel,
     draw_procedural_icon,
     draw_stat_bar,
     draw_text_binary,
     fit_font_size,
+    fit_guided_font,
     get_font,
     image_to_png_bytes,
     resolve_functional_roles,
+    resolve_render_roles,
     verify_strict_palette_pixels,
 )
 
@@ -95,13 +98,15 @@ def render_inventory_card(
     palette_entry: dict[str, Any],
     variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
+    *,
+    guide: RenderGuide | None = None,
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 512x768 RGBA inventory card with real transparency."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    roles = resolve_render_roles(palette_entry, mode, guide)
     if variant in ("SYNAPSE", "ELYSIUM"):
         from app.direction_render import render_direction_card
 
-        return render_direction_card(variant, roles, CARD_SIZE)
+        return render_direction_card(variant, roles, CARD_SIZE, guide)
     canvas = Image.new("RGBA", CARD_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -111,6 +116,9 @@ def render_inventory_card(
     body_role, body_fam = vfonts["body"]
     mono_role, mono_fam = vfonts["mono"]
     copy = _card_copy(variant)
+    if guide:
+        copy["name"] = guide.content.item_name or copy["name"]
+        copy["footer"] = guide.content.description or copy["footer"]
 
     w, h = CARD_SIZE
     pad = 16
@@ -162,21 +170,27 @@ def render_inventory_card(
     draw.rectangle(art_box, fill=(*roles.surface_alt, 255), outline=(*roles.ornament, 255), width=2)
     acx = (art_box[0] + art_box[2]) // 2
     acy = (art_box[1] + art_box[3]) // 2
-    draw.ellipse((acx - 96, acy - 96, acx + 96, acy + 96), fill=(*roles.surface, 255), outline=(*roles.primary, 255), width=2)
-    draw.ellipse((acx - 74, acy - 74, acx + 74, acy + 74), outline=(*roles.ornament, 255), width=1)
+    if guide:
+        acx, acy, _, _ = guide.move((acx, acy, acx, acy), 40, 34)
+    radius = round(96*guide.scale) if guide else 96
+    inner = radius-22
+    draw.ellipse((acx-radius, acy-radius, acx+radius, acy+radius), fill=(*roles.surface, 255), outline=(*roles.primary, 255), width=2)
+    draw.ellipse((acx-inner, acy-inner, acx+inner, acy+inner), outline=(*roles.ornament, 255), width=1)
     draw_procedural_icon(
         draw,
         acx,
         acy,
-        radius=48,
+        radius=round(radius/2),
         icon_index=int(copy["icon_index"]),
         variant=variant,
-        color=roles.text_on_surface,
+        color=roles.graphic(roles.text_on_surface, roles.surface),
         bg_color=roles.surface,
     )
 
     # Item Title & Class Tag
     name_font, _ = fit_font_size(copy["name"], disp_role, bold=True, start_size=30, min_size=20, max_width=(w - 100), family=disp_fam)
+    if guide and guide.content.item_name:
+        name_font = fit_guided_font(copy["name"], disp_role, disp_fam, w-100, 30, 18, bold=True)
     draw_text_binary(
         canvas,
         (w // 2, y0 + 388),
@@ -230,17 +244,19 @@ def render_inventory_card(
         )
 
     # Footer
-    draw_text_binary(
-        canvas,
-        (w // 2, y1 - 32),
-        copy["footer"],
-        font=get_font(13, role=body_role, bold=False, family=body_fam),
-        fg_rgb=roles.text_muted_on_surface,
-        bg_rgb=roles.surface,
-        element="card_footer",
-        audit=audit,
-        anchor="mm",
-    )
+    if guide and guide.content.description:
+        from app.direction_render import draw_fitted_text
+
+        draw_fitted_text(canvas, (x0+57, y1-43, x1-57, y1-10), copy["footer"],
+                         (body_role, body_fam), 16, "card_footer", roles.text_muted_on_surface,
+                         roles.surface, audit, align="center", bold=False, max_lines=2)
+    else:
+        draw_text_binary(
+            canvas, (w // 2, y1 - 32), copy["footer"],
+            font=get_font(13, role=body_role, bold=False, family=body_fam),
+            fg_rgb=roles.text_muted_on_surface, bg_rgb=roles.surface, element="card_footer",
+            audit=audit, anchor="mm",
+        )
     return canvas, audit, roles
 
 
@@ -249,18 +265,20 @@ def render_loading_screen(
     palette_entry: dict[str, Any],
     variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
+    *,
+    guide: RenderGuide | None = None,
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
     """Render a 1920x1080 static 72% mockup loading screen."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    roles = resolve_render_roles(palette_entry, mode, guide)
     if variant in ("SYNAPSE", "ELYSIUM"):
         from app.direction_render import render_direction_loading
 
-        return render_direction_loading(variant, roles)
+        return render_direction_loading(variant, roles, guide)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
 
-    draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="title")
+    draw_scene_background(canvas, variant, roles, "title", guide)
     draw.rectangle(
         (SAFE_MARGIN, SAFE_MARGIN, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN),
         outline=roles.ornament,
@@ -268,12 +286,17 @@ def render_loading_screen(
     )
 
     copy = _loading_copy(variant)
+    if guide:
+        copy["title"] = guide.content.game_name or guide.content.universe_name or copy["title"]
+        copy["subtitle"] = guide.content.subtitle or copy["subtitle"]
     vfonts = _variant_fonts(variant)
     disp_role, disp_fam = vfonts["display"]
     body_role, body_fam = vfonts["body"]
     mono_role, mono_fam = vfonts["mono"]
 
     cx, cy = SCREEN_SIZE[0] // 2, SCREEN_SIZE[1] // 2
+    if guide:
+        cx = guide.move((cx, 0, cx, 0), 150, 0)[0]
     panel_box = (cx - 460, 210, cx + 460, SCREEN_SIZE[1] - 190)
     draw_panel(
         draw,
@@ -287,19 +310,22 @@ def render_loading_screen(
 
     # Original procedural emblem
     emblem_y = 326
-    draw.ellipse((cx - 56, emblem_y - 56, cx + 56, emblem_y + 56), fill=roles.surface_alt, outline=roles.primary, width=2)
+    radius = round(56*guide.scale) if guide else 56
+    draw.ellipse((cx-radius, emblem_y-radius, cx+radius, emblem_y+radius), fill=roles.surface_alt, outline=roles.primary, width=2)
     draw_procedural_icon(
         draw,
         cx,
         emblem_y,
-        radius=30,
+        radius=radius-26,
         icon_index=3 if variant == "NOCTURNE" else (0 if variant == "ATLAS" else 2),
         variant=variant,
-        color=roles.text_on_surface_alt,
+        color=roles.graphic(roles.text_on_surface_alt, roles.surface_alt),
         bg_color=roles.surface_alt,
     )
 
     title_font, _ = fit_font_size(copy["title"], disp_role, bold=True, start_size=56, min_size=34, max_width=820, family=disp_fam)
+    if guide and (guide.content.game_name or guide.content.universe_name):
+        title_font = fit_guided_font(copy["title"], disp_role, disp_fam, 820, 56, 26, bold=True)
     draw_text_binary(
         canvas,
         (cx, 412),
@@ -315,7 +341,8 @@ def render_loading_screen(
         canvas,
         (cx, 488),
         copy["subtitle"],
-        font=get_font(18, role=body_role, bold=False, family=body_fam),
+        font=(fit_guided_font(copy["subtitle"], body_role, body_fam, 820, 18, 14)
+              if guide and guide.content.subtitle else get_font(18, role=body_role, bold=False, family=body_fam)),
         fg_rgb=roles.text_muted_on_surface,
         bg_rgb=roles.surface,
         element="loading_subtitle",
@@ -361,13 +388,15 @@ def render_components_atlas(
     palette_entry: dict[str, Any],
     variant: ArtDirectionKey = "NOCTURNE",
     mode: GenerationMode = "strict",
+    *,
+    guide: RenderGuide | None = None,
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles, list[dict[str, Any]]]:
     """Render a 1024x1024 RGBA UI component atlas with >=16px separation and declared bboxes."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
+    roles = resolve_render_roles(palette_entry, mode, guide)
     if variant in ("SYNAPSE", "ELYSIUM"):
         from app.direction_render import render_direction_atlas
 
-        return render_direction_atlas(variant, roles, ATLAS_SIZE)
+        return render_direction_atlas(variant, roles, ATLAS_SIZE, guide)
     canvas = Image.new("RGBA", ATLAS_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -491,7 +520,8 @@ def render_components_atlas(
 
     # 6. Status badge pill (512, 284, 752, 340)
     badge_box = (512, 284, 752, 340)
-    draw.rectangle(badge_box, fill=(*roles.primary, 255), outline=(*roles.text_on_surface, 255), width=2)
+    draw.rectangle(badge_box, fill=(*roles.primary, 255),
+                   outline=(*roles.graphic(roles.text_on_surface, roles.primary), 255), width=2)
     draw_text_binary(
         canvas,
         ((badge_box[0] + badge_box[2]) // 2, (badge_box[1] + badge_box[3]) // 2),
@@ -520,7 +550,7 @@ def render_components_atlas(
             radius=30,
             icon_index=idx,
             variant=variant,
-            color=s_fg,
+            color=roles.graphic(s_fg, s_bg),
             bg_color=s_bg,
         )
         _register(slot_name, sbox, "slot")
@@ -529,15 +559,18 @@ def render_components_atlas(
     for idx in range(4):
         ix0 = 32 + idx * (128 + 24)
         ibox = (ix0, 540, ix0 + 128, 668)
+        if guide:
+            ibox = guide.move(ibox, 24, 34, bounds=(16, 524, 1008, 760))
+            # A uniform bounded shift preserves the 24 px separation of this row.
         draw.rectangle(ibox, fill=(*roles.surface, 255), outline=(*roles.ornament, 255), width=2)
         draw_procedural_icon(
             draw,
             (ibox[0] + ibox[2]) // 2,
             (ibox[1] + ibox[3]) // 2,
-            radius=34,
+            radius=round(34*guide.scale) if guide else 34,
             icon_index=idx,
             variant=variant,
-            color=roles.text_on_surface,
+            color=roles.graphic(roles.text_on_surface, roles.surface),
             bg_color=roles.surface,
         )
         draw_text_binary(
@@ -615,6 +648,17 @@ def build_credits_metadata(artwork: dict[str, Any]) -> dict[str, Any]:
         "license": str(artwork.get("share_license_status") or artwork.get("license") or "CC0"),
         "source": "Cleveland Museum of Art Open Access",
     }
+
+
+def pack_asset_zip(files: Iterable[tuple[str, bytes]]) -> bytes:
+    """Pack already-named kit members with the historic reproducible timestamp."""
+    zip_buf = io.BytesIO()
+    with zipfile.ZipFile(zip_buf, mode="w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for filename, payload in files:
+            entry = zipfile.ZipInfo(filename=filename, date_time=ZIP_FIXED_TIMESTAMP)
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(entry, payload)
+    return zip_buf.getvalue()
 
 
 def build_asset_kit_bundle(
@@ -703,18 +747,13 @@ def build_asset_kit_bundle(
     manifest_bytes = json.dumps(manifest, indent=2, ensure_ascii=False).encode("utf-8")
     credits_bytes = json.dumps(credits, indent=2, ensure_ascii=False).encode("utf-8")
 
-    zip_buf = io.BytesIO()
-    with zipfile.ZipFile(zip_buf, mode="w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for arcname, payload in (
-            ("card.png", card_bytes),
-            ("loading.png", loading_bytes),
-            ("components.png", atlas_bytes),
-            ("manifest.json", manifest_bytes),
-            ("credits.json", credits_bytes),
-        ):
-            info = zipfile.ZipInfo(filename=arcname, date_time=ZIP_FIXED_TIMESTAMP)
-            info.compress_type = zipfile.ZIP_DEFLATED
-            zf.writestr(info, payload)
+    zip_bytes = pack_asset_zip((
+        ("card.png", card_bytes),
+        ("loading.png", loading_bytes),
+        ("components.png", atlas_bytes),
+        ("manifest.json", manifest_bytes),
+        ("credits.json", credits_bytes),
+    ))
 
     return {
         "card_img": card_img,
@@ -725,5 +764,5 @@ def build_asset_kit_bundle(
         "atlas_bytes": atlas_bytes,
         "manifest": manifest,
         "credits": credits,
-        "zip_bytes": zip_buf.getvalue(),
+        "zip_bytes": zip_bytes,
     }

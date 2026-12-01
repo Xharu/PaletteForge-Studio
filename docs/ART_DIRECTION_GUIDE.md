@@ -42,6 +42,8 @@ Origen cromático registrado en el catálogo. **CMA 106088, Early Morning After 
 
 La biblioteca reutiliza la resolución de roles, el texto binario, el renderizado sin recorte de la obra y el empaquetado ZIP. Los diseños nuevos están en `app/direction_render.py` y `app/direction_print.py`. En el póster de SYNAPSE A4, los swatches pasan al carril lateral. En ELYSIUM A4, la obra se antepone al título. Los dos pósteres conservan la obra completa y declaran sus muestras, proporciones, roles y créditos.
 
+En el flujo local de 10E.3, los cinco temas aceptan un contexto guiado. Sus parámetros actúan dentro de las regiones del diseño. Title, HUD, carta, carga y atlas reutilizan sus composiciones de base. Los pósteres guiados tienen placas editoriales con emblemas originales o una imagen que el usuario autoriza explícitamente. [Controles por tema y evidencias de 10E.3](REFERENCE_GUIDED_GENERATION.md).
+
 Para la comparación se usó la misma obra y paleta **CMA 141168**, con Strict y 1920 × 1080 px en los diez originales. Los colores fueron `#313935`, `#445047`, `#D1DACF`, `#A5C1C1` y `#677362`. La prueba compara diferencias de píxel a partir de muestras reducidas. La aprobación visual del propietario queda pendiente.
 
 | Revisión | Archivos |

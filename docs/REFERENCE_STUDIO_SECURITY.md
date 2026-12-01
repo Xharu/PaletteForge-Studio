@@ -17,3 +17,9 @@
 ## Riesgos a validar al integrar
 
 El tipo `bytes` llega ya materializado al motor. El límite de cuerpo y del multipart debe comprobarse durante la lectura HTTP, antes de acumular o procesar la carga, y requiere validar las dependencias de producción. El límite de concurrencia, los tiempos de espera y el tratamiento de cargas simultáneas deben medirse con el presupuesto efectivo del servicio en Linux. Streamlit tendrá que aislar la referencia por sesión y explicar la retención real. Esta fase aplica controles internos de análisis y deja la política de transporte y sesión para 10E.4.
+
+## Controles de generación de 10E.3
+
+La entrada local de referencia recibe el resultado confiable de `analyze_reference`. El contexto conserva un hash y un resumen inmutable, sin bytes de imagen, rutas ni nombres de archivo. Los textos se normalizan y validan como etiquetas editoriales con límites de longitud. Las entradas del ZIP están fijadas en código y los PNG carecen de copias del EXIF original.
+
+La inclusión de imagen en un póster exige consentimiento explícito y bytes con el hash exacto del contexto. La generación verifica el tamaño antes del hash y reutiliza el decodificador acotado. El montaje descarta los metadatos, limita el área y cuantiza la imagen a cinco colores. El transporte futuro debe regenerar o autenticar el análisis por solicitud, mantener la autorización en el lado del servicio y evitar conservar archivos o manifiestos privados en cachés compartidas. Los manifiestos contienen el hash y los textos que el usuario eligió, por lo que se deben tratar como datos de sesión.

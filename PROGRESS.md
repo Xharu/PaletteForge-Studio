@@ -1,10 +1,10 @@
 # Estado de desarrollo
 - Estado: Fases 00–08 completadas y verificadas. Frontend oficial publicado desde `main`. Reference Studio se desarrolla en `feature/reference-guided-studio`.
-- Última fase trabajada: `10E.2`, cinco direcciones en el motor local.
-- Último resultado verificado: 110 pruebas Python aprobadas en Windows y 24 huellas de productos históricos coincidentes.
+- Última fase trabajada: `10E.3`, generación guiada local.
+- Último resultado verificado: 151 pruebas Python y 40 huellas de productos históricos coincidentes en Windows.
 - Infraestructura: Next.js en Vercel, FastAPI en Render y Creative Studio en Streamlit Cloud. Opcionales 6, 8 y 10. El catálogo contiene 400 obras CC0 (240 compatibles estrictas y 160 requieren modo flexible).
 - Evaluación complementaria pendiente: Lighthouse y revisión con lector de pantalla. Mantenimiento futuro: advertencia de deprecación de ESLint.
-- Pendiente la aprobación visual de `10E.2`. Próximo prompt: `10E.3` cuando se autorice. La fase 09 queda pendiente hasta completar la validación de 10E.
+- El propietario aprobó las láminas comparativas de `10E.2`. Próximo prompt: `10E.4` cuando se autorice. La fase 09 queda pendiente hasta completar la validación de 10E.
 
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
@@ -29,6 +29,7 @@
 - `10E.0` (2026-12-01): base limpia `b2b9b84` en `main` y rama independiente creada. Regresión inicial: 73 pruebas Python y 9 de frontend.
 - `10E.1` (2026-12-01): análisis en memoria de PNG, JPEG y WebP, cinco colores y 38 features compartidas, descriptores heurísticos y límites de decodificación. La regresión posterior pasó 103 pruebas Python y 9 de frontend. La evaluación bajo carga en Linux queda pendiente de la integración. Véanse `docs/REFERENCE_STUDIO_PLAN.md` y `docs/REFERENCE_STUDIO_VALIDATION.md`.
 - `10E.2` (2026-12-01): SYNAPSE (CMA 149112) y ELYSIUM (CMA 106088), con conjuntos completos y dos láminas Strict de cinco temas sobre CMA 141168. Evidencia en `outputs/reference_studio/10E.2/`. Regresión de 110 pruebas, incluida la compatibilidad del enum OpenAPI. Publicación y flujo guiado reservados a fases posteriores.
+- `10E.3` (2026-12-01): contexto de catálogo o referencia, AUTO heurístico, tres niveles, influencia, contenido y semillas en cinco temas. Genera siete PNG y el kit ZIP con manifiesto. Evidencias y medidas locales en `outputs/reference_studio/10E.3/`. Regresión de 151 pruebas. La integración y la medición de concurrencia en Linux quedan pendientes.
 
 ## Pendientes de la fase 09
 
