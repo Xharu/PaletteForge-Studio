@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ImageViewer } from "@/components/ui/ImageViewer";
 import { CURATED_ARTWORKS } from "@/data/curated-artworks";
 
 export function PrintCollectionSection() {
@@ -41,6 +42,14 @@ export function PrintCollectionSection() {
                 <p className="mt-0.5 font-sans text-xs text-[#B1B6BF]">
                   {artwork.artist} · ACC. {artwork.accessionNumber}
                 </p>
+                <div className="mt-4">
+                  <ImageViewer
+                    src={artwork.images.printPoster}
+                    title={`Poster A4 · ${artwork.variant}`}
+                    alt={`Poster editorial A4 ${artwork.variant} para ${artwork.title}`}
+                    download
+                  />
+                </div>
               </figcaption>
             </figure>
           ))}

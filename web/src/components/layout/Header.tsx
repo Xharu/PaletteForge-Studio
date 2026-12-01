@@ -26,7 +26,7 @@ export function Header() {
 
         <nav
           aria-label="Navegación principal"
-          className="hidden items-center gap-6 md:flex"
+          className="hidden items-center gap-5 lg:flex"
         >
           {NAV_LINKS.map((item) =>
             item.external ? (
@@ -69,7 +69,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-nav"
             aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
-            className="inline-flex items-center justify-center rounded-[4px] border border-[#353B43] bg-[#191C20] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#F1EEE8] hover:border-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C] md:hidden"
+            className="inline-flex min-h-11 items-center justify-center rounded-[4px] border border-[#353B43] bg-[#191C20] px-3 py-2 font-mono text-xs uppercase tracking-wider text-[#F1EEE8] hover:border-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C] lg:hidden"
           >
             {menuOpen ? "Cerrar" : "Menú"}
           </button>
@@ -79,7 +79,7 @@ export function Header() {
       {menuOpen ? (
         <div
           id="mobile-nav"
-          className="border-t border-[#353B43] bg-[#191C20] md:hidden"
+          className="border-t border-[#353B43] bg-[#191C20] lg:hidden"
         >
           <Container className="flex flex-col gap-2 py-4">
             {NAV_LINKS.map((item) => (
@@ -89,7 +89,7 @@ export function Header() {
                 target={item.external ? "_blank" : undefined}
                 rel={item.external ? "noopener noreferrer" : undefined}
                 onClick={() => setMenuOpen(false)}
-                className="rounded-[4px] px-2 py-2 font-heading text-sm text-[#F1EEE8] hover:bg-[#24282D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
+                className="flex min-h-11 items-center rounded-[4px] px-2 py-2 font-heading text-sm text-[#F1EEE8] hover:bg-[#24282D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
               >
                 {item.label}
               </a>

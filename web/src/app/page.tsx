@@ -3,6 +3,7 @@ import { CreativeAccessibilitySection } from "@/components/sections/CreativeAcce
 import { CreativeCollectionsSection } from "@/components/sections/CreativeCollectionsSection";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { InteractiveShowcaseSection } from "@/components/sections/InteractiveShowcaseSection";
 import { MetricsStrip } from "@/components/sections/MetricsStrip";
 import { PrintCollectionSection } from "@/components/sections/PrintCollectionSection";
 import { TechnologySection } from "@/components/sections/TechnologySection";
@@ -14,6 +15,7 @@ export default function HomePage() {
       <MetricsStrip />
       <ArtToExperienceSection />
       <CreativeCollectionsSection />
+      <InteractiveShowcaseSection />
       <PrintCollectionSection />
       <TechnologySection />
       <CreativeAccessibilitySection />

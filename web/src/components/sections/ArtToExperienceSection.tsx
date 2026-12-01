@@ -120,7 +120,7 @@ export function ArtToExperienceSection() {
               04 · PRODUCTO CREATIVO
             </span>
             <h3 className="mt-1.5 font-display text-xl font-semibold text-[#F1EEE8]">
-              Pantalla jugable
+              Pantalla temática de videojuego
             </h3>
             <div className="relative mt-4 aspect-video w-full overflow-hidden border border-[#353B43] bg-[#101214]">
               <Image
