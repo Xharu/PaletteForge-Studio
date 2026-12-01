@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CURATED_ARTWORKS, type CuratedArtwork } from "@/data/curated-artworks";
+import { formatShare } from "@/lib/palette-export";
 import { EXTERNAL_URLS } from "@/lib/tokens";
 
 interface ChapterTheme {
@@ -53,6 +54,7 @@ export function CreativeCollectionsSection() {
   return (
     <section
       id="creative-collections"
+      tabIndex={-1}
       className="border-b border-[#353B43] bg-[#101214] py-16 sm:py-24"
     >
       <Container>
@@ -133,7 +135,7 @@ export function CreativeCollectionsSection() {
                           src={artwork.images.painting}
                           alt={`Pintura original: ${artwork.title}`}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 42vw"
+                          sizes="(min-width: 1280px) 428px, (min-width: 1024px) calc(41.67vw - 106px), (min-width: 640px) calc(100vw - 156px), calc(100vw - 116px)"
                           className="object-contain"
                         />
                       </div>
@@ -168,7 +170,7 @@ export function CreativeCollectionsSection() {
                             key={swatch.hex}
                             style={{ color: theme.mutedHex }}
                           >
-                            {swatch.hex} ({(swatch.share * 100).toFixed(0)}%)
+                            {swatch.hex} ({formatShare(swatch.share)})
                           </span>
                         ))}
                       </div>
@@ -201,7 +203,7 @@ export function CreativeCollectionsSection() {
                           src={artwork.images.titleScreen}
                           alt={`Title Screen ${artwork.variant} para ${artwork.title}`}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          unoptimized
                           className="object-contain"
                         />
                       </div>
@@ -222,7 +224,7 @@ export function CreativeCollectionsSection() {
                           src={artwork.images.hudScreen}
                           alt={`HUD ${artwork.variant} para ${artwork.title}`}
                           fill
-                          sizes="(max-width: 1024px) 100vw, 58vw"
+                          unoptimized
                           className="object-contain"
                         />
                       </div>

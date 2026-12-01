@@ -1,5 +1,14 @@
 import type { CuratedArtwork } from "../data/curated-artworks";
 
+const displayPercentage = new Intl.NumberFormat("es", {
+  style: "percent",
+  maximumFractionDigits: 2,
+});
+
+export function formatShare(share: number): string {
+  return displayPercentage.format(share);
+}
+
 export function sharePercentage(share: number): string {
   // The source stores shares to at most eight decimal places.
   return (share * 100).toFixed(6).replace(/\.?0+$/, "") + "%";

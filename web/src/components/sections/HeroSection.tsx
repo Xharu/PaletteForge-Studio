@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CURATED_ARTWORKS } from "@/data/curated-artworks";
+import { formatShare } from "@/lib/palette-export";
 import { EXTERNAL_URLS } from "@/lib/tokens";
 
 export function HeroSection() {
@@ -12,7 +13,7 @@ export function HeroSection() {
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left column: editorial narrative & CTAs */}
-          <div className="pf-fade-up lg:col-span-6">
+          <div className="lg:col-span-6">
             <div className="flex items-center gap-3">
               <span className="h-px w-8 bg-[#E5B77C]" aria-hidden="true" />
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[#E5B77C]">
@@ -59,7 +60,7 @@ export function HeroSection() {
           </div>
 
           {/* Right column: framed museum painting + proportional 5-color strip */}
-          <div className="pf-fade-up lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="relative border border-[#353B43] bg-[#191C20] p-4 sm:p-5">
               {/* Top museum index bar */}
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-[#353B43] pb-2.5">
@@ -77,8 +78,9 @@ export function HeroSection() {
                   src={heroArtwork.images.painting}
                   alt={`${heroArtwork.title} de ${heroArtwork.artist}`}
                   fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(min-width: 1280px) 544px, (min-width: 1024px) calc(50vw - 94px), (min-width: 640px) calc(100vw - 108px), calc(100vw - 76px)"
                   className="object-contain p-2 transition-transform duration-500 hover:scale-[1.015] motion-reduce:transition-none motion-reduce:hover:scale-100"
                 />
               </div>
@@ -93,7 +95,7 @@ export function HeroSection() {
                   {heroArtwork.palette.map((swatch) => (
                     <div
                       key={swatch.hex}
-                      title={`${swatch.hex} (${(swatch.share * 100).toFixed(1)}%)`}
+                      title={`${swatch.hex} (${formatShare(swatch.share)})`}
                       style={{
                         width: `${swatch.share * 100}%`,
                         backgroundColor: swatch.hex,
@@ -107,7 +109,7 @@ export function HeroSection() {
                     <div key={swatch.hex} className="font-mono text-[10px]">
                       <span className="block text-[#F1EEE8]">{swatch.hex}</span>
                       <span className="block text-[#B1B6BF]">
-                        {(swatch.share * 100).toFixed(1)}%
+                        {formatShare(swatch.share)}
                       </span>
                     </div>
                   ))}

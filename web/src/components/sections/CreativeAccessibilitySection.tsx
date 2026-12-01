@@ -11,13 +11,13 @@ export function CreativeAccessibilitySection() {
         <SectionHeading
           kicker="05 · ACCESIBILIDAD CREATIVA"
           title="Strict Academic Mode & Flexible Creative Mode"
-          subtitle="Dos modos de generación para equilibrar la fidelidad estricta de cinco pigmentos con la legibilidad universal WCAG AA."
+          subtitle="Dos modos de generación que combinan la fidelidad cromática con el umbral de contraste WCAG AA para texto normal."
         />
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Strict Mode */}
           <div className="border border-[#353B43] bg-[#101214] p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-2 border-b border-[#353B43] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#353B43] pb-4">
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#E5B77C]">
                 MODO PREDETERMINADO
               </span>
@@ -33,7 +33,7 @@ export function CreativeAccessibilitySection() {
               pintura. Si ningún par interno alcanza contraste ≥ 4.5:1 (como en
               obras de tonos medios homogéneos), el sistema rechaza la
               generación con error explícito{" "}
-              <code className="font-mono text-xs text-[#F1EEE8]">
+              <code className="wrap-anywhere font-mono text-xs text-[#F1EEE8]">
                 PALETTE_CONTRAST_UNAVAILABLE
               </code>
               .
@@ -57,7 +57,7 @@ export function CreativeAccessibilitySection() {
 
           {/* Flexible Mode */}
           <div className="border border-[#353B43] bg-[#101214] p-6 sm:p-8">
-            <div className="flex items-center justify-between gap-2 border-b border-[#353B43] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#353B43] pb-4">
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-[#E5B77C]">
                 MODO CREATIVO RETROCOMPATIBLE
               </span>

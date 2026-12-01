@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CURATED_ARTWORKS } from "@/data/curated-artworks";
+import { formatShare } from "@/lib/palette-export";
 
 export function ArtToExperienceSection() {
   const specimen = CURATED_ARTWORKS[1]; // CMA 141168 — ATLAS
@@ -29,7 +30,7 @@ export function ArtToExperienceSection() {
                 src={specimen.images.painting}
                 alt={`Pintura original: ${specimen.title}`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
+                sizes="(min-width: 1280px) 250px, (min-width: 1024px) calc(25vw - 67px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 76px)"
                 className="object-contain p-1.5"
               />
             </div>
@@ -64,7 +65,7 @@ export function ArtToExperienceSection() {
                     </span>
                   </div>
                   <span className="font-mono text-xs text-[#B1B6BF]">
-                    {(swatch.share * 100).toFixed(1)}%
+                    {formatShare(swatch.share)}
                   </span>
                 </div>
               ))}
@@ -127,7 +128,7 @@ export function ArtToExperienceSection() {
                 src={specimen.images.titleScreen}
                 alt={`Title Screen ATLAS generado para ${specimen.title}`}
                 fill
-                sizes="(max-width: 1024px) 100vw, 25vw"
+                unoptimized
                 className="object-contain"
               />
             </div>

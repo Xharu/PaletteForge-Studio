@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ActionIcon } from "@/components/ui/ActionIcon";
 import { ImageViewer } from "@/components/ui/ImageViewer";
 import { CURATED_ARTWORKS } from "@/data/curated-artworks";
 import { getGameProducts, getKitDownload } from "@/data/showcase-assets";
@@ -33,7 +34,8 @@ export function GameExperienceViewer() {
           </label>
         </div>
         <div className="mt-6 border-t border-[var(--pf-border)] pt-4">
-          <a className="showcase-control" href={getKitDownload(artwork)} download aria-label={`Descargar Game Asset Kit ZIP de ${artwork.variant}`}>
+          <a className="showcase-control" href={getKitDownload(artwork)} download aria-label={`Descargar kit ZIP de ${artwork.variant}`}>
+            <ActionIcon name="download" />
             Descargar kit ZIP
           </a>
           <p className="mt-2 text-sm text-[var(--pf-muted)]">Incluye carta, pantalla de carga, atlas, manifiesto y créditos.</p>

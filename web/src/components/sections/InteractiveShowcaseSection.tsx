@@ -6,7 +6,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 export function InteractiveShowcaseSection() {
   return (
     <>
-      <section id="chromatic-lab" className="scroll-mt-20 border-b border-[var(--pf-border)] bg-[var(--pf-surface)] py-16 sm:py-24">
+      <section id="chromatic-lab" tabIndex={-1} className="border-b border-[var(--pf-border)] bg-[var(--pf-surface)] py-16 sm:py-24">
         <Container>
           <SectionHeading
             kicker="COLOR Y LEGIBILIDAD"

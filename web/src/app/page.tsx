@@ -10,7 +10,7 @@ import { TechnologySection } from "@/components/sections/TechnologySection";
 
 export default function HomePage() {
   return (
-    <main className="flex-1">
+    <main id="contenido" tabIndex={-1} className="flex-1">
       <HeroSection />
       <MetricsStrip />
       <ArtToExperienceSection />

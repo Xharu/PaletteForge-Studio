@@ -31,7 +31,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center gap-2 rounded-[4px] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C] motion-reduce:transition-none";
+  "inline-flex min-h-11 items-center justify-center gap-2 rounded-[4px] text-center transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C] motion-reduce:transition-none";
 
 export function Button({
   children,

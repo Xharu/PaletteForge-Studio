@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { ActionIcon } from "@/components/ui/ActionIcon";
 import { ImageViewer } from "@/components/ui/ImageViewer";
 import { CURATED_ARTWORKS, type CuratedArtwork } from "@/data/curated-artworks";
-import { paletteCSS, paletteJSON, sharePercentage } from "@/lib/palette-export";
+import { formatShare, paletteCSS, paletteJSON } from "@/lib/palette-export";
 import { ContrastPlayground } from "./ContrastPlayground";
 
 function PaletteInspector({ artwork }: { artwork: CuratedArtwork }) {
@@ -59,13 +60,14 @@ function PaletteInspector({ artwork }: { artwork: CuratedArtwork }) {
               <div className="min-w-0 grow">
                 <p className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 font-mono text-sm">
                   <span>{hex}</span>
-                  <span>{sharePercentage(share)}</span>
+                  <span>{formatShare(share)}</span>
                 </p>
                 <p className="font-mono text-xs text-[var(--pf-muted)]">
                   RGB {rgb.join(", ")}{roles.length > 0 && ` · ${roles.join(", ")}`}
                 </p>
               </div>
               <button type="button" className="showcase-control" aria-label={`Copiar ${hex}`} onClick={() => void copy(hex, `Color ${hex} copiado.`)}>
+                <ActionIcon name="copy" />
                 Copiar
               </button>
             </li>
@@ -75,12 +77,15 @@ function PaletteInspector({ artwork }: { artwork: CuratedArtwork }) {
 
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" className="showcase-control" onClick={() => void copy(artwork.palette.map(({ hex }) => hex).join(", "), "Paleta HEX copiada.")}>
+          <ActionIcon name="copy" />
           Copiar paleta HEX
         </button>
         <button type="button" className="showcase-control" onClick={() => void copy(paletteCSS(artwork), "Variables CSS copiadas.")}>
+          <ActionIcon name="copy" />
           Copiar variables CSS
         </button>
         <button type="button" className="showcase-control" onClick={downloadPalette}>
+          <ActionIcon name="download" />
           Exportar JSON
         </button>
       </div>
@@ -112,7 +117,7 @@ export function ChromaticLab() {
       <div className="mt-7 grid gap-8 lg:grid-cols-2 lg:gap-12">
         <figure className="min-w-0">
           <div className="relative aspect-[4/3] border border-[var(--pf-border)] bg-background">
-            <Image src={artwork.images.painting} alt={alt} fill sizes="(max-width: 1023px) 100vw, 48vw" className="object-contain" />
+            <Image src={artwork.images.painting} alt={alt} fill sizes="(min-width: 1280px) 584px, (min-width: 1024px) calc(50vw - 56px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)" className="object-contain" />
           </div>
           <figcaption className="mb-3 mt-4">
             <p className="font-display text-2xl font-semibold">{artwork.title}</p>

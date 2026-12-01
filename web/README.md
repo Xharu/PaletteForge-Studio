@@ -35,7 +35,7 @@ Si Turbopack falla por restricciones del sandbox Windows, ejecutar `npx.cmd next
 
 ## Fase 10D.3 — Interactive Showcase
 
-- **Chromatic Lab.** Selección de NOCTURNE, ATLAS y ORBIT, pinturas CC0 con créditos y tira cromática proporcional. El inspector muestra los cinco HEX, tripletas RGB, porcentajes con la precisión de la fuente y roles `dark`, `light` y `accent`. Permite copiar un HEX, la lista completa o variables CSS. Si falla el acceso al portapapeles, el texto queda disponible para copia manual.
+- **Chromatic Lab.** Selección de NOCTURNE, ATLAS y ORBIT, pinturas CC0 con créditos y tira cromática proporcional. El inspector muestra los cinco HEX, tripletas RGB, porcentajes con hasta dos decimales y roles `dark`, `light` y `accent`. Permite copiar un HEX, la lista completa o variables CSS. Si falla el acceso al portapapeles, el texto queda disponible para copia manual.
 - **Exportaciones cromáticas.** El JSON incluye atribución, tripletas RGB, proporciones `share` (0–1) y roles. El bloque CSS `:root` incluye `--palette-1` a `--palette-5`, sus proporciones en porcentaje y los roles.
 - **Contrast Playground.** Simulación local con luminancia relativa sRGB y razón WCAG. Strict Mode usa los cinco colores de la obra. Flexible Mode habilita blanco y negro auxiliares solo para texto. Los umbrales AA (4.5:1) y AAA (7:1) de texto normal se evalúan antes del redondeo visual.
 - **Game Experience Viewer.** Cinco tipos de PNG Strict por colección, con dimensiones y formato RGB/RGBA. Los enlaces descargan los PNG originales y el kit ZIP correspondiente. La vista de pantallas y assets usa directamente sus PNG. Las pinturas y los posters se visualizan con `next/image`; las descargas de posters apuntan al PNG A4 original de 300 DPI.
@@ -43,4 +43,64 @@ Si Turbopack falla por restricciones del sandbox Windows, ejecutar `npx.cmd next
 
 Se añadieron 9 PNG y 3 ZIP desde `outputs/opcionales/kits/` (250 894 bytes). Los 6 PNG de pantallas y los 3 posters A4 se reutilizan desde `public/images/`. Se verificó que los archivos coinciden byte a byte con sus originales.
 
-Validación en Windows con Node.js 26.14.0. `npm.cmd test` pasó 7 de 7 pruebas, con un aviso de Node por la detección del formato de módulo de los archivos TypeScript. Lint, TypeScript y el build con Turbopack pasaron. La ruta `/` se prerenderizó como estática. Chrome sin interfaz permitió comprobar el ancho de documento y controles a 390, 768, 1024 y 1440 px, la selección de colección y modos, el PNG RGBA de inventario servido y el cierre por Escape con restauración del foco. Queda pendiente la revisión visual manual y la comprobación del portapapeles en navegador.
+Validación de 10D.3 en Windows con Node.js 26.14.0. Pasaron las siete pruebas originales, lint, TypeScript y el build estático con Turbopack. Las verificaciones de navegador ampliadas de 10D.4 se registran a continuación.
+
+## Fase 10D.4 — Quality & Accessibility
+
+- Los porcentajes de la interfaz usan formato español con hasta dos decimales. JSON, CSS, cálculo WCAG y tiras proporcionales conservan la precisión de los datos curados.
+- El Playground muestra AA y AAA con texto, umbrales y símbolos. Incluye una explicación accesible del botón de muestra. El menú móvil y los diálogos responden a Escape y devuelven el foco al control de apertura. Los destinos internos reciben el foco y el primer Tab revela el enlace para saltar al contenido.
+- El favicon PF usa las convenciones `app/icon.svg` y `app/favicon.ico`. La imagen social local `public/palette-forge-social.jpg` mide 1200 × 630 px y usa la pintura CC0 *The Supper at Emmaus*, su tira de colores NOCTURNE y la tipografía del sitio.
+- El Hero carga su pintura con prioridad alta y tamaños acordes a las columnas. Las imágenes de secciones inferiores se cargan de forma diferida y las ampliaciones se insertan al abrir el diálogo. Los PNG de pantallas estrictas se sirven directamente. Las descargas enlazan a los archivos originales.
+- `next/font/local` sirve las mismas familias en WOFF2. Cormorant Garamond y Space Grotesk se precargan. Los archivos originales y las licencias OFL están en `public/fonts/`.
+
+### Configuración prevista para Vercel
+
+| Ajuste | Valor |
+| --- | --- |
+| Framework | Next.js |
+| Root Directory | `web` |
+| Node.js | `24.x` LTS |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | Valor predeterminado de Next.js |
+
+El lockfile contiene las dependencias y los binarios opcionales para Linux. El build funciona desde `web/` con Node y los recursos locales. La suite de tests se ejecuta desde el repositorio completo porque compara las paletas con el dataset fuente. [Versiones de Node.js admitidas por Vercel](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).
+
+| Variable pública | Uso |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Origen HTTPS del dominio definitivo. Configurarlo para Production antes de compilar. |
+| `NEXT_PUBLIC_STUDIO_URL` | Enlace a Launch Studio. Por defecto `https://paletteforge-studio.streamlit.app/`. |
+| `NEXT_PUBLIC_API_URL` | Base de la API publicada. Por defecto `https://paletteforge-api.onrender.com`. |
+| `NEXT_PUBLIC_SWAGGER_URL` | Enlace a Swagger Docs. Por defecto `https://paletteforge-api.onrender.com/docs`. |
+| `NEXT_PUBLIC_GITHUB_URL` | Enlace al repositorio. Por defecto `https://github.com/Xharu/PaletteForge-Studio`. |
+
+Con `NEXT_PUBLIC_SITE_URL`, el build activa la indexación y emite URL canónica, Open Graph y tarjeta grande de X con URLs absolutas, `robots.txt` con referencia al sitemap y `sitemap.xml` con la portada. Con la variable ausente, la portada usa `noindex`, el sitemap queda vacío y se omiten las URLs absolutas y la referencia al sitemap. El favicon y la imagen social siguen disponibles localmente.
+
+### Validación local
+
+```powershell
+cd web
+npm.cmd test
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd run start -- --hostname 127.0.0.1 --port 3000
+```
+
+Para probar los metadatos absolutos en local, asigna un origen HTTPS de prueba a `$env:NEXT_PUBLIC_SITE_URL` antes de `npm.cmd run build`. Inspecciona el HTML de la portada, `/robots.txt`, `/sitemap.xml` y `/palette-forge-social.jpg` servidos por el build local.
+
+### Resultados de 10D.4
+
+- Windows, Node.js 26.14.0 y Next.js 16.4.6. `npm.cmd test` pasó 9/9, incluidas las siete pruebas existentes. `npm.cmd run lint`, `npm.cmd run typecheck` y `npm.cmd run build` salieron con código 0. Turbopack prerenderizó la portada, el icono, robots y sitemap. Node emitió el aviso de formato de módulo ya presente en 10D.3.
+- Chrome 158 sin interfaz a 1920, 1440, 1024, 768, 390 y 320 px. Los anchos de documento coincidieron con el área disponible. Las cajas de las 17 imágenes preservaron proporciones y los controles comprobados tuvieron un mínimo de 28 px. El texto al 200 % con viewport de 640 px replegó el contenido y mantuvo los controles visibles. Se recorrieron 44 destinos con Tab en escritorio y 39 en móvil, todos con indicador de foco.
+- Se comprobaron el salto a contenido, los cinco destinos internos, navegación móvil con Escape, selección de las tres colecciones, Strict y Flexible, actualización de resultados y los cinco diálogos. La prueba de portapapeles leyó las tres copias y comprobó el campo manual ante un fallo simulado. Por teclado se descargaron JSON, un PNG RGBA, un ZIP y un póster A4. Se cotejaron 21 archivos PNG y ZIP servidos con sus originales locales. Los tres A4 miden 2480 × 3508 px y sus metadatos equivalen a 300 DPI. Las cartas y atlas conservan píxeles transparentes y opacos.
+- Launch Studio, Swagger Docs y GitHub devolvieron HTTP 200 al comprobar los destinos públicos. Los metadatos canónicos y sociales, robots y sitemap se comprobaron también con un origen HTTPS de prueba en un build local.
+- axe-core 4.14.1 reportó cero infracciones en las reglas ejecutadas en escritorio, móvil y con diálogo abierto. El cálculo complementario dio al menos 9,08:1 para los textos del encabezado que axe dejó pendientes y 9,27:1 para los símbolos del estado WCAG. El ejemplo intencional de 1:1 se revisó por separado. Queda pendiente la prueba con lector de pantalla.
+
+En tres navegaciones locales por tamaño, con caché HTTP del navegador desactivada, la carga inicial de fuentes pasó de 1 039 209 a 648 320 bytes, con seis precargas antes y dos después. JavaScript comprimido pasó de 149 835 a 150 447 bytes en siete archivos. El LCP del build final correspondió a la pintura del Hero en las seis navegaciones y se observó entre 116 y 368 ms a 1440 px y entre 148 y 176 ms a 390 px. El CLS máximo observado fue 0,00633. Estas observaciones corresponden a Chrome en loopback sin limitación de CPU o red.
+
+### Auditoría Lighthouse pendiente
+
+Las comprobaciones automatizadas usaron Chrome headless, Resource Timing, Performance Observer y axe-core. Lighthouse CLI estaba ausente del entorno y la auditoría quedó pendiente en DevTools.
+
+Para reproducir la auditoría Lighthouse, abre `http://127.0.0.1:3000/` en Chrome y ejecuta **Lighthouse → Navigation → Analyze page load** para **Mobile** y **Desktop**. Activa Performance, Accessibility, Best Practices y SEO. Guarda cada informe y detén el servidor con Ctrl+C. Una auditoría de producción debe usar el dominio configurado y comprobar el resultado con tecnologías de asistencia.

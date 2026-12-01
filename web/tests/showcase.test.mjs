@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { CURATED_ARTWORKS } from "../src/data/curated-artworks.ts";
 import { evaluateContrast } from "../src/lib/contrast.ts";
-import { paletteCSS, paletteJSON, sharePercentage } from "../src/lib/palette-export.ts";
+import { formatShare, paletteCSS, paletteJSON, sharePercentage } from "../src/lib/palette-export.ts";
+import { resolveSiteUrl } from "../src/lib/site-url.ts";
 
 const black = [0, 0, 0];
 const white = [255, 255, 255];
@@ -90,4 +91,19 @@ test("CSS export contains five exact colors, percentage shares, and semantic rol
   }
   assert.equal(sharePercentage(0.66516393), "66.516393%");
   assert.equal(sharePercentage(0.06), "6%");
+});
+
+test("Spanish percentage labels round to at most two decimals without changing exports", () => {
+  assert.equal(formatShare(0.66516393).replace(/\s/g, ""), "66,52%");
+  assert.equal(formatShare(0.06).replace(/\s/g, ""), "6%");
+  assert.equal(sharePercentage(0.66516393), "66.516393%");
+});
+
+test("production metadata uses an explicit public HTTPS origin", () => {
+  assert.equal(resolveSiteUrl(undefined), undefined);
+  assert.equal(resolveSiteUrl("  "), undefined);
+  assert.equal(resolveSiteUrl(" https://studio.example.com ")?.href, "https://studio.example.com/");
+  for (const value of ["studio.example.com", "https://localhost", "https://127.0.0.1", "http://studio.example.com", "https://studio.example.com/path", "https://studio.example.com/?test", "https://user:secret@studio.example.com/"]) {
+    assert.throws(() => resolveSiteUrl(value), /NEXT_PUBLIC_SITE_URL/);
+  }
 });

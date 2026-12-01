@@ -1,9 +1,9 @@
 # Estado de desarrollo
-- Estado: Fases 00–08 completadas y verificadas (`65 passed` previo a despliegue Cloud). Frontend web en `feature/vercel-website` con Interactive Showcase implementado.
-- Última fase trabajada: `10D.3_interactive_showcase`.
-- Último resultado verificado en sesión: pruebas web 7/7, lint, TypeScript y build estático con Turbopack correctos.
+- Estado: Fases 00–08 completadas y verificadas (`65 passed` previo a despliegue Cloud). Frontend web en `feature/vercel-website` con Quality & Accessibility verificada localmente.
+- Última fase trabajada: `10D.4_quality_accessibility`.
+- Último resultado verificado en sesión: pruebas web 9/9, lint, TypeScript, build estático con Turbopack y comprobaciones en Chrome.
 - Decisiones iniciales: arquitectura modular local + despliegue Cloud (`Render` + `Streamlit Cloud`); opcionales 6, 8 y 10; 400 obras CC0 (240 compatibles estrictas / 160 requieren modo flexible).
-- Bloqueos de 10D.3: ninguno. Pendiente revisión visual manual y comprobación del portapapeles en navegador.
+- Pendientes: configurar el origen definitivo, ejecutar Lighthouse y revisar con lector de pantalla. Próximo prompt: `10D.5`, cuando se solicite.
 
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
@@ -20,3 +20,7 @@
   - Recursos incorporados: 9 PNG de kits y 3 ZIP (250 894 bytes), verificados contra los originales. Los Title Screens, HUDs y posters ya existían en `web/public/images/`.
   - Desde `web/`: `npm.cmd test` → 7/7; `npm.cmd run lint` y `npm.cmd run typecheck` → exit 0; `npm.cmd run build` → exit 0 (Turbopack, ruta `/` estática).
   - Chrome sin interfaz: sin desbordamiento horizontal en las comprobaciones a 390, 768, 1024 y 1440 px. Selectores cromáticos y de modo, descarga servida como PNG RGBA y foco del diálogo verificados.
+- `10D.4_quality_accessibility` (2026-12-01, rama `feature/vercel-website`):
+  - Favicon PF, tarjeta Open Graph 1200 × 630 con NOCTURNE, metadatos en español, URL canónica configurable, robots y sitemap. WOFF2 local y prioridad del Hero. Datos y exportaciones conservan precisión y los PNG y ZIP originales se mantienen byte a byte.
+  - Chrome verificó reflujo a 1920, 1440, 1024, 768, 390 y 320 px, texto al 200 %, teclado, foco, portapapeles, cuatro descargas y cinco diálogos. axe-core 4.14.1 sin infracciones en tres estados comprobados. Chrome local observó LCP de 116–368 ms a 1440 px y 148–176 ms a 390 px, con CLS máximo de 0,00633.
+  - Desde `web/`: `npm.cmd test` → 9/9, `npm.cmd run lint`, `npm.cmd run typecheck` y `npm.cmd run build` → exit 0. Configuración Vercel documentada en `web/README.md`.

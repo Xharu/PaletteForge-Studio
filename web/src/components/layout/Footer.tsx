@@ -30,7 +30,7 @@ export function Footer() {
             </p>
           </div>
 
-          <div>
+          <nav aria-label="Plataforma">
             <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#E5B77C]">
               Plataforma
             </p>
@@ -40,7 +40,7 @@ export function Footer() {
                   href={EXTERNAL_URLS.studio}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F1EEE8] underline decoration-[#353B43] underline-offset-4 hover:text-[#E5B77C] hover:decoration-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
+                  className="inline-flex min-h-7 items-center text-[#F1EEE8] underline decoration-current underline-offset-4 hover:text-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
                 >
                   Launch Studio (Streamlit)
                 </a>
@@ -50,7 +50,7 @@ export function Footer() {
                   href={EXTERNAL_URLS.swaggerDocs}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F1EEE8] underline decoration-[#353B43] underline-offset-4 hover:text-[#E5B77C] hover:decoration-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
+                  className="inline-flex min-h-7 items-center text-[#F1EEE8] underline decoration-current underline-offset-4 hover:text-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
                 >
                   API REST Swagger Docs
                 </a>
@@ -60,18 +60,18 @@ export function Footer() {
                   href={EXTERNAL_URLS.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#F1EEE8] underline decoration-[#353B43] underline-offset-4 hover:text-[#E5B77C] hover:decoration-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
+                  className="inline-flex min-h-7 items-center text-[#F1EEE8] underline decoration-current underline-offset-4 hover:text-[#E5B77C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5B77C]"
                 >
                   Repositorio GitHub
                 </a>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         <div className="mt-8 flex flex-col justify-between gap-2 border-t border-[#353B43] pt-6 font-mono text-[11px] text-[#B1B6BF] sm:flex-row">
           <span>PALETTE FORGE STUDIO // V1.0 FOUNDATION</span>
-          <span>CC0 ARTWORKS · WCAG 2.1 AA · LOCAL OFL FONTS</span>
+          <span>CC0 ARTWORKS · CONTRASTE WCAG · LOCAL OFL FONTS</span>
         </div>
       </Container>
     </footer>

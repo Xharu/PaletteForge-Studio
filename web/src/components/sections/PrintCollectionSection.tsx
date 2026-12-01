@@ -8,6 +8,7 @@ export function PrintCollectionSection() {
   return (
     <section
       id="print-collection"
+      tabIndex={-1}
       className="border-b border-[#353B43] bg-[#191C20] py-16 sm:py-24"
     >
       <Container>
@@ -28,7 +29,7 @@ export function PrintCollectionSection() {
                   src={artwork.images.printPoster}
                   alt={`Poster editorial A4 ${artwork.variant} para ${artwork.title}`}
                   fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
+                  sizes="(min-width: 1280px) 348px, (min-width: 768px) calc(33.33vw - 78px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 76px)"
                   className="object-contain transition-transform duration-300 hover:scale-[1.015] motion-reduce:transition-none motion-reduce:hover:scale-100"
                 />
               </div>

@@ -46,6 +46,7 @@ export function TechnologySection() {
   return (
     <section
       id="technology"
+      tabIndex={-1}
       className="border-b border-[#353B43] bg-[#101214] py-16 sm:py-20"
     >
       <Container>
