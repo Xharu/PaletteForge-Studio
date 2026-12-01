@@ -1,0 +1,263 @@
+"""FastAPI application for Palette Forge Studio (5 mandatory v1 endpoints)."""
+
+from __future__ import annotations
+
+from contextlib import asynccontextmanager
+from typing import Literal
+
+from fastapi import FastAPI, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from PIL import Image, UnidentifiedImageError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from app.models_service import ModelsService
+from app.render import (
+    PaletteContrastError,
+    StyleVariant,
+    image_to_png_bytes,
+    render_basic_poster,
+    render_hud_screen,
+    render_title_screen,
+)
+from app.repository import ArtworkRepository
+from app.schemas import (
+    ArtworkListResponse,
+    ArtworkPaletteResponse,
+    ArtworkSummary,
+    ErrorResponse,
+    PaletteInput,
+    PredictionResponse,
+)
+
+
+class ApiError(Exception):
+    """Domain/HTTP error rendered in the unified Palette Forge error envelope."""
+
+    def __init__(
+        self,
+        status_code: int,
+        code: str,
+        message: str,
+        details: list[dict[str, str]] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+        self.details = details
+
+
+def _error_payload(
+    code: str,
+    message: str,
+    details: list[dict[str, str]] | None = None,
+) -> dict[str, object]:
+    return {"error": {"code": code, "message": message, "details": details}}
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """Load local datasets and ML artifacts once at startup."""
+    app.state.repo = ArtworkRepository.from_files()
+    app.state.models = ModelsService.from_files()
+    yield
+
+
+app = FastAPI(
+    title="Palette Forge Studio API",
+    version="1.0.0",
+    description=(
+        "REST API for CC0 artwork chromatic palettes, WCAG-verified game screen "
+        "rendering, and experimental color-based ML predictions."
+    ),
+    lifespan=lifespan,
+)
+
+
+@app.exception_handler(ApiError)
+async def api_error_handler(_request: Request, exc: ApiError) -> JSONResponse:
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=_error_payload(exc.code, exc.message, exc.details),
+    )
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(
+    _request: Request, exc: RequestValidationError
+) -> JSONResponse:
+    details = []
+    for err in exc.errors():
+        loc = err.get("loc") or ()
+        field = ".".join(str(part) for part in loc[1:]) if len(loc) > 1 else str(loc[0] if loc else "body")
+        details.append({"field": field, "message": str(err.get("msg", "Invalid value"))})
+    return JSONResponse(
+        status_code=422,
+        content=_error_payload("INVALID_INPUT", "The request data is not valid", details),
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_exception_handler(
+    _request: Request, exc: StarletteHTTPException
+) -> JSONResponse:
+    code = "NOT_FOUND" if exc.status_code == 404 else "HTTP_ERROR"
+    return JSONResponse(
+        status_code=exc.status_code,
+        content=_error_payload(code, str(exc.detail)),
+    )
+
+
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSONResponse:
+    return JSONResponse(
+        status_code=500,
+        content=_error_payload("INTERNAL_ERROR", "An unexpected internal error occurred"),
+    )
+
+
+def _get_artwork_and_palette(
+    repo: ArtworkRepository, artwork_id: int
+) -> tuple[dict, dict]:
+    artwork = repo.get_artwork(artwork_id)
+    palette = repo.get_palette(artwork_id)
+    if artwork is None or palette is None:
+        raise ApiError(
+            status_code=404,
+            code="ARTWORK_NOT_FOUND",
+            message=f"Artwork {artwork_id} does not exist",
+        )
+    return artwork, palette
+
+
+@app.get(
+    "/v1/artworks",
+    response_model=ArtworkListResponse,
+    responses={422: {"model": ErrorResponse}},
+    summary="List CC0 artworks with pagination and department filter",
+)
+def list_artworks(
+    request: Request,
+    page: int = Query(1, ge=1, description="1-based page index"),
+    limit: int = Query(20, ge=1, le=50, description="Items per page (1..50)"),
+    department: str | None = Query(None, description="Exact department filter (case-insensitive)"),
+) -> ArtworkListResponse:
+    repo: ArtworkRepository = request.app.state.repo
+    items, total = repo.list_artworks(page=page, limit=limit, department=department)
+    return ArtworkListResponse(
+        items=[ArtworkSummary(**item) for item in items],
+        page=page,
+        limit=limit,
+        total=total,
+    )
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/palette",
+    response_model=ArtworkPaletteResponse,
+    responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
+    summary="Get 5-color palette, semantic roles, and metadata for an artwork",
+)
+def get_artwork_palette(request: Request, artwork_id: int) -> ArtworkPaletteResponse:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    return ArtworkPaletteResponse(
+        id=artwork["id"],
+        accession_number=artwork["accession_number"],
+        title=artwork["title"],
+        artist=artwork["artist"],
+        license=artwork["license"],
+        creation_date_earliest=artwork.get("creation_date_earliest"),
+        department=artwork.get("department"),
+        culture=artwork.get("culture"),
+        palette=palette["palette"],
+        roles=palette["roles"],
+    )
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/palette.png",
+    response_class=Response,
+    responses={
+        200: {"content": {"image/png": {}}, "description": "Vertical chromatic poster PNG"},
+        404: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    },
+    summary="Render basic chromatic poster PNG (1240x1754)",
+)
+def get_artwork_palette_png(request: Request, artwork_id: int) -> Response:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    img_path = repo.get_cached_image_path(artwork_id)
+    if not img_path.exists():
+        raise ApiError(
+            status_code=503,
+            code="CACHE_UNAVAILABLE",
+            message=(
+                f"Cached image for artwork {artwork_id} is unavailable. "
+                "Run scripts/hydrate_cache.py to restore local cache."
+            ),
+        )
+    try:
+        with Image.open(img_path) as src_img:
+            poster_img, _ = render_basic_poster(artwork, palette, src_img)
+    except (OSError, UnidentifiedImageError) as exc:
+        raise ApiError(
+            status_code=503,
+            code="CACHE_UNAVAILABLE",
+            message=f"Cached image for artwork {artwork_id} could not be read.",
+        ) from exc
+
+    return Response(content=image_to_png_bytes(poster_img), media_type="image/png")
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/theme.png",
+    response_class=Response,
+    responses={
+        200: {"content": {"image/png": {}}, "description": "Strict 5-color game screen PNG"},
+        404: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+    },
+    summary="Render strict 5-color game title or HUD screen PNG (1920x1080)",
+)
+def get_artwork_theme_png(
+    request: Request,
+    artwork_id: int,
+    screen: Literal["title", "hud"] = Query("title", description="Screen kind: title or hud"),
+    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+) -> Response:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    try:
+        if screen == "title":
+            img, _, _ = render_title_screen(artwork, palette, variant=variant)
+        else:
+            img, _, _ = render_hud_screen(artwork, palette, variant=variant)
+    except PaletteContrastError as exc:
+        raise ApiError(
+            status_code=422,
+            code="PALETTE_CONTRAST_UNAVAILABLE",
+            message=str(exc),
+            details=[
+                {
+                    "field": "palette",
+                    "message": f"Maximum observed contrast ratio is {exc.max_ratio:.2f}:1 (< 4.5:1).",
+                }
+            ],
+        ) from exc
+
+    return Response(content=image_to_png_bytes(img), media_type="image/png")
+
+
+@app.post(
+    "/v1/predictions",
+    response_model=PredictionResponse,
+    responses={422: {"model": ErrorResponse}},
+    summary="Predict creation year and museum department from a 5-color palette",
+)
+def predict_from_palette(request: Request, payload: PaletteInput) -> PredictionResponse:
+    models: ModelsService = request.app.state.models
+    result = models.predict(payload.colors, payload.shares)
+    return PredictionResponse(**result)
