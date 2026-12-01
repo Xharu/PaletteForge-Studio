@@ -1,0 +1,93 @@
+{
+  "generated_png_count": 9,
+  "generated_files": [
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\posters\\112626_poster.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\112626_title.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\112626_hud.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\posters\\141168_poster.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\141168_title.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\141168_hud.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\posters\\135420_poster.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\135420_title.png",
+    "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\themes\\135420_hud.png"
+  ],
+  "montage_path": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\gallery_montage.png",
+  "contrast_report_csv": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\gallery_contrast_report.csv",
+  "total_text_elements_audited": 159,
+  "min_contrast_ratio": 5.5283,
+  "all_elements_pass_4_5": true,
+  "artworks": [
+    {
+      "id": 112626,
+      "variant": "NOCTURNE",
+      "title": "The Supper at Emmaus",
+      "department": "European Painting and Sculpture",
+      "year": 1715,
+      "rationale": "Baroque chiaroscuro (1715, European Painting & Sculpture): deep umber shadows and warm parchment highlights fit dark-fantasy framing.",
+      "palette_hex": [
+        "#2C2621",
+        "#46352C",
+        "#635044",
+        "#887968",
+        "#BFB19C"
+      ],
+      "functional_roles": {
+        "surface": "#2C2621",
+        "surface_alt": "#46352C",
+        "primary": "#BFB19C",
+        "text_on_surface": "#BFB19C",
+        "text_on_primary": "#2C2621"
+      },
+      "min_title_hud_contrast": 5.5283,
+      "min_poster_contrast": 8.2071
+    },
+    {
+      "id": 141168,
+      "variant": "ATLAS",
+      "title": "Panoramic View of the Alps, Les Dents du Midi",
+      "department": "Modern European Painting and Sculpture",
+      "year": 1877,
+      "rationale": "Alpine realism (1877, Modern European Painting & Sculpture): glacial slate, pine greens, and misty cyan support cartographic exploration motifs.",
+      "palette_hex": [
+        "#313935",
+        "#445047",
+        "#D1DACF",
+        "#A5C1C1",
+        "#677362"
+      ],
+      "functional_roles": {
+        "surface": "#313935",
+        "surface_alt": "#445047",
+        "primary": "#D1DACF",
+        "text_on_surface": "#D1DACF",
+        "text_on_primary": "#313935"
+      },
+      "min_title_hud_contrast": 5.8934,
+      "min_poster_contrast": 8.2071
+    },
+    {
+      "id": 135420,
+      "variant": "ORBIT",
+      "title": "Morning Glory with Black",
+      "department": "American Painting and Sculpture",
+      "year": 1926,
+      "rationale": "Modernist abstraction (1926, American Painting & Sculpture): high-contrast silver-sage and obsidian curve match orbital telemetry geometry.",
+      "palette_hex": [
+        "#D6D9D6",
+        "#C4C9C7",
+        "#B2B9B8",
+        "#1F1F20",
+        "#5D636B"
+      ],
+      "functional_roles": {
+        "surface": "#1F1F20",
+        "surface_alt": "#B2B9B8",
+        "primary": "#D6D9D6",
+        "text_on_surface": "#D6D9D6",
+        "text_on_primary": "#1F1F20"
+      },
+      "min_title_hud_contrast": 8.254,
+      "min_poster_contrast": 8.2071
+    }
+  ]
+}

@@ -1,0 +1,1195 @@
+"""Shared Pillow graphic engine for Palette Forge Studio (Poster, Title, HUD)."""
+
+from __future__ import annotations
+
+import io
+import math
+import os
+from dataclasses import dataclass
+from typing import Any, Literal, Sequence
+
+from PIL import Image, ImageDraw, ImageFont
+
+from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio, evaluate_palette_contrast
+
+StyleVariant = Literal["NOCTURNE", "ATLAS", "ORBIT"]
+ScreenKind = Literal["title", "hud"]
+
+POSTER_SIZE = (1240, 1754)
+SCREEN_SIZE = (1920, 1080)
+SAFE_MARGIN = 64
+
+# Editorial neutrals allowed exclusively on posters (never in strict title/HUD)
+POSTER_BG = (18, 20, 23)
+POSTER_CARD = (27, 30, 35)
+POSTER_BORDER = (53, 59, 67)
+POSTER_TEXT = (241, 238, 232)
+POSTER_MUTED = (177, 182, 191)
+
+
+class PaletteContrastError(ValueError):
+    """Raised when a palette has no color pair meeting WCAG >= 4.5:1."""
+
+    def __init__(self, message: str, max_ratio: float, best_pair: dict | None = None):
+        super().__init__(message)
+        self.max_ratio = max_ratio
+        self.best_pair = best_pair
+
+
+@dataclass(frozen=True)
+class FunctionalRoles:
+    """Resolved strict-palette functional colors and verified contrast ratios."""
+
+    surface: tuple[int, int, int]
+    surface_alt: tuple[int, int, int]
+    primary: tuple[int, int, int]
+    ornament: tuple[int, int, int]
+    ornament_alt: tuple[int, int, int]
+    text_on_surface: tuple[int, int, int]
+    text_muted_on_surface: tuple[int, int, int]
+    text_on_surface_alt: tuple[int, int, int]
+    text_on_primary: tuple[int, int, int]
+    hex_map: dict[tuple[int, int, int], str]
+
+    def to_hex(self, rgb: tuple[int, int, int]) -> str:
+        """Return uppercase HEX for a palette RGB tuple."""
+        return self.hex_map.get(rgb, f"#{rgb[0]:02X}{rgb[1]:02X}{rgb[2]:02X}")
+
+
+@dataclass(frozen=True)
+class ContrastEntry:
+    """Contrast verification record for one rendered textual element."""
+
+    element: str
+    bg_hex: str
+    fg_hex: str
+    ratio: float
+    passes_aa: bool
+
+
+def _rgb_tuple(rgb_seq: Sequence[int]) -> tuple[int, int, int]:
+    return (int(rgb_seq[0]), int(rgb_seq[1]), int(rgb_seq[2]))
+
+
+def resolve_functional_roles(
+    palette: Sequence[dict[str, Any]],
+    roles: dict[str, str] | None = None,
+    min_ratio: float = MIN_TEXT_CONTRAST,
+) -> FunctionalRoles:
+    """Select strict functional UI roles from a 5-color palette with WCAG >= 4.5:1."""
+    eval_res = evaluate_palette_contrast(palette, min_ratio=min_ratio)
+    if not eval_res["accessible"]:
+        raise PaletteContrastError(
+            f"No palette color pair reaches WCAG {min_ratio:.1f}:1 "
+            f"(max observed: {eval_res['max_ratio']:.2f}:1).",
+            max_ratio=float(eval_res["max_ratio"]),
+            best_pair=eval_res["best_pair"],
+        )
+
+    rgbs = [_rgb_tuple(item["rgb"]) for item in palette]
+    hex_map = {_rgb_tuple(item["rgb"]): str(item["hex"]).upper() for item in palette}
+    hex_to_rgb = {str(item["hex"]).upper(): _rgb_tuple(item["rgb"]) for item in palette}
+
+    def _valid_partners(bg: tuple[int, int, int]) -> list[tuple[tuple[int, int, int], float]]:
+        partners = [
+            (fg, contrast_ratio(bg, fg))
+            for fg in rgbs
+            if fg != bg and contrast_ratio(bg, fg) >= min_ratio
+        ]
+        partners.sort(key=lambda item: -item[1])
+        return partners
+
+    # Prefer semantic dark role as surface if it supports >= 4.5:1 text
+    dark_rgb = hex_to_rgb.get((roles or {}).get("dark", "").upper())
+    candidates = [c for c in rgbs if _valid_partners(c)]
+    if dark_rgb and dark_rgb in candidates:
+        surface = dark_rgb
+    else:
+        surface = max(
+            candidates,
+            key=lambda c: (len(_valid_partners(c)), _valid_partners(c)[0][1]),
+        )
+
+    surface_partners = _valid_partners(surface)
+    text_on_surface = surface_partners[0][0]
+    text_muted_on_surface = (
+        surface_partners[1][0] if len(surface_partners) > 1 else text_on_surface
+    )
+
+    # Secondary panel surface: distinct color that still supports >= 4.5:1 text
+    alt_candidates = [c for c in candidates if c != surface]
+    if alt_candidates:
+        # Prefer a partner with lower contrast diff from surface (subtle step) that still has >=4.5 text
+        surface_alt = min(
+            alt_candidates,
+            key=lambda c: (contrast_ratio(surface, c), -_valid_partners(c)[0][1]),
+        )
+    else:
+        surface_alt = surface
+    text_on_surface_alt = _valid_partners(surface_alt)[0][0]
+
+    # Primary (focused button / highlight fill): prefer high-contrast partner of surface
+    primary_candidates = [c for c in candidates if c not in (surface, surface_alt)]
+    if primary_candidates:
+        primary = max(primary_candidates, key=lambda c: contrast_ratio(surface, c))
+    else:
+        primary = text_on_surface
+    text_on_primary = _valid_partners(primary)[0][0]
+
+    # Remaining colors for non-text ornaments, dividers, and tracks
+    accent_rgb = hex_to_rgb.get((roles or {}).get("accent", "").upper())
+    used = {surface, surface_alt, primary}
+    remaining = [c for c in rgbs if c not in used]
+    if accent_rgb and accent_rgb not in used:
+        ornament = accent_rgb
+    elif remaining:
+        ornament = remaining[0]
+    else:
+        ornament = text_muted_on_surface
+
+    remaining_alt = [c for c in remaining if c != ornament]
+    ornament_alt = remaining_alt[0] if remaining_alt else (
+        surface_alt if surface_alt != surface else text_muted_on_surface
+    )
+
+    return FunctionalRoles(
+        surface=surface,
+        surface_alt=surface_alt,
+        primary=primary,
+        ornament=ornament,
+        ornament_alt=ornament_alt,
+        text_on_surface=text_on_surface,
+        text_muted_on_surface=text_muted_on_surface,
+        text_on_surface_alt=text_on_surface_alt,
+        text_on_primary=text_on_primary,
+        hex_map=hex_map,
+    )
+
+
+def get_font(
+    size: int,
+    role: Literal["sans", "serif", "mono"] = "sans",
+    bold: bool = False,
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load an OS/system font with multi-platform fallback and never download at runtime."""
+    candidates_map = {
+        ("serif", True): ["georgiab.ttf", "DejaVuSerif-Bold.ttf", "timesbd.ttf", "arialbd.ttf"],
+        ("serif", False): ["georgia.ttf", "DejaVuSerif.ttf", "times.ttf", "arial.ttf"],
+        ("sans", True): ["segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"],
+        ("sans", False): ["segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"],
+        ("mono", True): ["consolab.ttf", "DejaVuSansMono-Bold.ttf", "courbd.ttf"],
+        ("mono", False): ["consola.ttf", "DejaVuSansMono.ttf", "cour.ttf"],
+    }
+    search_dirs = ["", "C:/Windows/Fonts/", "/usr/share/fonts/truetype/"]
+    for font_name in candidates_map[(role, bold)]:
+        for prefix in search_dirs:
+            path = f"{prefix}{font_name}" if prefix else font_name
+            if prefix and not os.path.exists(path):
+                continue
+            try:
+                return ImageFont.truetype(path, size=size)
+            except OSError:
+                continue
+    return ImageFont.load_default(size=size)
+
+
+def measure_text(
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+) -> tuple[int, int]:
+    """Measure rendered width and height using textbbox."""
+    dummy = Image.new("L", (1, 1), 0)
+    draw = ImageDraw.Draw(dummy)
+    bbox = draw.textbbox((0, 0), text, font=font)
+    return int(bbox[2] - bbox[0]), int(bbox[3] - bbox[1])
+
+
+def wrap_text(
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    max_width: int,
+    max_lines: int = 2,
+) -> list[str]:
+    """Wrap text into lines fitting within max_width without clipping."""
+    words = text.split()
+    if not words:
+        return [""]
+    lines: list[str] = []
+    current = words[0]
+    for word in words[1:]:
+        candidate = f"{current} {word}"
+        w, _ = measure_text(candidate, font)
+        if w <= max_width:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+            if len(lines) == max_lines - 1:
+                break
+    remaining_words_idx = sum(len(line.split()) for line in lines)
+    if len(lines) < max_lines:
+        tail = " ".join(words[remaining_words_idx:]) if lines else current
+        if not lines:
+            tail = current
+        lines.append(tail)
+
+    # Ellipsize final line only if it still exceeds max_width
+    last = lines[-1]
+    w, _ = measure_text(last, font)
+    if w > max_width:
+        while len(last) > 3 and measure_text(last + "...", font)[0] > max_width:
+            last = last[:-1].rstrip()
+        lines[-1] = last + "..."
+    return lines
+
+
+def fit_font_size(
+    text: str,
+    role: Literal["sans", "serif", "mono"],
+    bold: bool,
+    start_size: int,
+    min_size: int,
+    max_width: int,
+) -> tuple[ImageFont.FreeTypeFont | ImageFont.ImageFont, int]:
+    """Shrink font size until single-line text fits max_width or min_size is reached."""
+    for size in range(start_size, min_size - 1, -2):
+        font = get_font(size=size, role=role, bold=bold)
+        w, _ = measure_text(text, font)
+        if w <= max_width:
+            return font, size
+    return get_font(size=min_size, role=role, bold=bold), min_size
+
+
+def draw_text_binary(
+    canvas: Image.Image,
+    pos: tuple[int, int],
+    text: str,
+    font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+    fg_rgb: tuple[int, int, int],
+    bg_rgb: tuple[int, int, int],
+    element: str,
+    audit: list[ContrastEntry],
+    anchor: str = "lt",
+) -> tuple[int, int, int, int]:
+    """Draw text onto an RGB canvas using a binary threshold mask (zero new colors)."""
+    ratio = round(contrast_ratio(bg_rgb, fg_rgb), 4)
+    audit.append(
+        ContrastEntry(
+            element=element,
+            bg_hex=f"#{bg_rgb[0]:02X}{bg_rgb[1]:02X}{bg_rgb[2]:02X}",
+            fg_hex=f"#{fg_rgb[0]:02X}{fg_rgb[1]:02X}{fg_rgb[2]:02X}",
+            ratio=ratio,
+            passes_aa=ratio >= MIN_TEXT_CONTRAST,
+        )
+    )
+    if ratio < MIN_TEXT_CONTRAST:
+        raise PaletteContrastError(
+            f"Text element '{element}' contrast {ratio:.2f}:1 < {MIN_TEXT_CONTRAST}:1",
+            max_ratio=ratio,
+        )
+
+    probe = ImageDraw.Draw(canvas)
+    bbox = probe.textbbox(pos, text, font=font, anchor=anchor)
+    pad = 4
+    w = max(1, int(bbox[2] - bbox[0]) + pad * 2)
+    h = max(1, int(bbox[3] - bbox[1]) + pad * 2)
+    mask_l = Image.new("L", (w, h), 0)
+    mask_draw = ImageDraw.Draw(mask_l)
+    local_x = pos[0] - bbox[0] + pad
+    local_y = pos[1] - bbox[1] + pad
+    mask_draw.text((local_x, local_y), text, font=font, fill=255, anchor=anchor)
+    binary_mask = mask_l.point(lambda px: 255 if px >= 115 else 0, mode="1")
+    canvas.paste(fg_rgb, (int(bbox[0]) - pad, int(bbox[1]) - pad), binary_mask)
+    return (int(bbox[0]), int(bbox[1]), int(bbox[2]), int(bbox[3]))
+
+
+def draw_panel(
+    draw: ImageDraw.ImageDraw,
+    box: tuple[int, int, int, int],
+    fill: tuple[int, int, int],
+    border: tuple[int, int, int],
+    accent_bar: tuple[int, int, int] | None = None,
+    border_width: int = 2,
+    corner_ticks: bool = True,
+) -> None:
+    """Draw a structured UI panel with hairline border and optional corner brackets."""
+    x0, y0, x1, y1 = box
+    draw.rectangle(box, fill=fill, outline=border, width=border_width)
+    if accent_bar is not None:
+        draw.rectangle((x0, y0, x0 + 6, y1), fill=accent_bar)
+    if corner_ticks:
+        tick = 12
+        for cx, cy, dx, dy in (
+            (x0, y0, 1, 1),
+            (x1, y0, -1, 1),
+            (x0, y1, 1, -1),
+            (x1, y1, -1, -1),
+        ):
+            draw.line((cx, cy, cx + dx * tick, cy), fill=accent_bar or border, width=3)
+            draw.line((cx, cy, cx, cy + dy * tick), fill=accent_bar or border, width=3)
+
+
+def draw_button(
+    canvas: Image.Image,
+    draw: ImageDraw.ImageDraw,
+    box: tuple[int, int, int, int],
+    label: str,
+    focused: bool,
+    roles: FunctionalRoles,
+    variant: StyleVariant,
+    audit: list[ContrastEntry],
+    element: str,
+) -> None:
+    """Draw a game menu button with visible focus state and verified contrast."""
+    x0, y0, x1, y1 = box
+    bg = roles.primary if focused else roles.surface_alt
+    fg = roles.text_on_primary if focused else roles.text_on_surface_alt
+    border = roles.text_on_surface if focused else roles.ornament
+
+    draw.rectangle(box, fill=bg, outline=border, width=3 if focused else 2)
+    if focused:
+        # Left focus indicator bar + notch
+        draw.rectangle((x0 + 6, y0 + 6, x0 + 16, y1 - 6), fill=fg)
+        if variant == "NOCTURNE":
+            mid_y = (y0 + y1) // 2
+            draw.polygon(
+                [(x1 - 24, mid_y), (x1 - 14, mid_y - 7), (x1 - 14, mid_y + 7)],
+                fill=fg,
+            )
+        elif variant == "ATLAS":
+            mid_y = (y0 + y1) // 2
+            draw.polygon(
+                [(x1 - 26, mid_y - 6), (x1 - 12, mid_y), (x1 - 26, mid_y + 6)],
+                fill=fg,
+            )
+        else:  # ORBIT
+            draw.rectangle((x1 - 24, y0 + 14, x1 - 12, y1 - 14), fill=fg)
+
+    font, _ = fit_font_size(label, "sans", bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 72))
+    draw_text_binary(
+        canvas,
+        (x0 + 34, (y0 + y1) // 2),
+        label,
+        font=font,
+        fg_rgb=fg,
+        bg_rgb=bg,
+        element=element,
+        audit=audit,
+        anchor="lm",
+    )
+
+
+def draw_stat_bar(
+    canvas: Image.Image,
+    draw: ImageDraw.ImageDraw,
+    box: tuple[int, int, int, int],
+    ratio_value: float,
+    label: str,
+    value_text: str,
+    roles: FunctionalRoles,
+    fill_color: tuple[int, int, int],
+    audit: list[ContrastEntry],
+    element: str,
+) -> None:
+    """Draw a segmented resource bar with guaranteed legible header above it."""
+    x0, y0, x1, y1 = box
+    lbl_font = get_font(16, role="mono", bold=True)
+    draw_text_binary(
+        canvas,
+        (x0, y0),
+        label,
+        font=lbl_font,
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element=f"{element}_label",
+        audit=audit,
+        anchor="lt",
+    )
+    draw_text_binary(
+        canvas,
+        (x1, y0),
+        value_text,
+        font=lbl_font,
+        fg_rgb=roles.text_muted_on_surface if contrast_ratio(roles.surface_alt, roles.text_muted_on_surface) >= MIN_TEXT_CONTRAST else roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element=f"{element}_value",
+        audit=audit,
+        anchor="rt",
+    )
+    bar_top = y0 + 24
+    bar_box = (x0, bar_top, x1, y1)
+    draw.rectangle(bar_box, fill=roles.surface, outline=roles.ornament, width=2)
+    inner_w = max(1, (x1 - x0 - 6))
+    fill_w = max(2, int(inner_w * max(0.0, min(1.0, ratio_value))))
+    draw.rectangle((x0 + 3, bar_top + 3, x0 + 3 + fill_w, y1 - 3), fill=fill_color)
+    # Subtle segment dividers in surface color
+    segments = 10
+    for s in range(1, segments):
+        sx = x0 + 3 + int(inner_w * s / segments)
+        draw.line((sx, bar_top + 3, sx, y1 - 3), fill=roles.surface, width=2)
+
+
+def draw_procedural_icon(
+    draw: ImageDraw.ImageDraw,
+    cx: int,
+    cy: int,
+    radius: int,
+    icon_index: int,
+    variant: StyleVariant,
+    color: tuple[int, int, int],
+    bg_color: tuple[int, int, int],
+) -> None:
+    """Draw original vector geometric icons for HUD slots without external assets."""
+    r = radius
+    if variant == "NOCTURNE":
+        if icon_index == 0:  # Blade / Dagger
+            draw.polygon([(cx, cy - r), (cx + 6, cy + 4), (cx, cy + 8), (cx - 6, cy + 4)], fill=color)
+            draw.line((cx - 12, cy + 6, cx + 12, cy + 6), fill=color, width=3)
+            draw.line((cx, cy + 6, cx, cy + r), fill=color, width=3)
+        elif icon_index == 1:  # Sigil Diamond
+            draw.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], outline=color, width=3)
+            draw.polygon([(cx, cy - r // 2), (cx + r // 2, cy), (cx, cy + r // 2), (cx - r // 2, cy)], fill=color)
+        elif icon_index == 2:  # Shield Crest
+            draw.polygon(
+                [(cx - r + 4, cy - r + 4), (cx + r - 4, cy - r + 4), (cx + r - 4, cy), (cx, cy + r), (cx - r + 4, cy)],
+                outline=color,
+                width=3,
+            )
+            draw.line((cx, cy - r + 8, cx, cy + r - 6), fill=color, width=2)
+        else:  # Lantern / Chalice
+            draw.rectangle((cx - 8, cy - r + 6, cx + 8, cy + 6), outline=color, width=3)
+            draw.polygon([(cx - 10, cy - r + 6), (cx + 10, cy - r + 6), (cx, cy - r - 2)], fill=color)
+            draw.line((cx - 10, cy + 12, cx + 10, cy + 12), fill=color, width=3)
+    elif variant == "ATLAS":
+        if icon_index == 0:  # Compass Needle
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=2)
+            draw.polygon([(cx, cy - r + 3), (cx + 6, cy), (cx, cy + r - 3), (cx - 6, cy)], fill=color)
+            draw.ellipse((cx - 3, cy - 3, cx + 3, cy + 3), fill=bg_color)
+        elif icon_index == 1:  # Mountain Peaks
+            draw.polygon([(cx - r, cy + r - 4), (cx - 4, cy - r + 4), (cx + 10, cy + r - 4)], outline=color, width=3)
+            draw.polygon([(cx - 4, cy + r - 4), (cx + 8, cy - r + 10), (cx + r, cy + r - 4)], fill=color)
+        elif icon_index == 2:  # Rolled Map
+            draw.rectangle((cx - r + 4, cy - r + 6, cx + r - 4, cy + r - 6), outline=color, width=3)
+            draw.line((cx - 8, cy - 4, cx + 8, cy + 4), fill=color, width=2)
+            draw.line((cx - 8, cy + 6, cx + 6, cy - 4), fill=color, width=2)
+        else:  # Waypoint Beacon
+            draw.line((cx, cy - r, cx, cy + r), fill=color, width=3)
+            draw.polygon([(cx, cy - r), (cx + r - 2, cy - r + 9), (cx, cy - r + 18)], fill=color)
+            draw.line((cx - 10, cy + r, cx + 10, cy + r), fill=color, width=3)
+    else:  # ORBIT
+        if icon_index == 0:  # Orbital Ring
+            draw.ellipse((cx - r, cy - r // 2, cx + r, cy + r // 2), outline=color, width=2)
+            draw.ellipse((cx - 6, cy - 6, cx + 6, cy + 6), fill=color)
+            draw.ellipse((cx + r - 6, cy - 3, cx + r, cy + 3), fill=color)
+        elif icon_index == 1:  # Target Reticle
+            draw.ellipse((cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2), outline=color, width=2)
+            draw.line((cx - r - 2, cy, cx - 5, cy), fill=color, width=2)
+            draw.line((cx + 5, cy, cx + r + 2, cy), fill=color, width=2)
+            draw.line((cx, cy - r - 2, cx, cy - 5), fill=color, width=2)
+            draw.line((cx, cy + 5, cx, cy + r + 2), fill=color, width=2)
+        elif icon_index == 2:  # Energy Core Hex
+            pts = [
+                (cx + int(r * math.cos(math.radians(60 * a))), cy + int(r * math.sin(math.radians(60 * a))))
+                for a in range(6)
+            ]
+            draw.polygon(pts, outline=color, width=3)
+            draw.rectangle((cx - 5, cy - 5, cx + 5, cy + 5), fill=color)
+        else:  # Thruster / Telemetry Bars
+            for idx_b, h_b in enumerate((10, 18, 26)):
+                bx = cx - 12 + idx_b * 10
+                draw.rectangle((bx, cy + r - 4 - h_b, bx + 6, cy + r - 4), fill=color)
+
+
+def draw_background_ornament(
+    draw: ImageDraw.ImageDraw,
+    width: int,
+    height: int,
+    variant: StyleVariant,
+    roles: FunctionalRoles,
+    mode: ScreenKind,
+) -> None:
+    """Draw variant-specific procedural geometry using exclusively strict palette colors."""
+    c1 = roles.ornament
+    c2 = roles.ornament_alt
+    c3 = roles.surface_alt if roles.surface_alt != roles.surface else roles.ornament
+
+    if variant == "NOCTURNE":
+        # Dramatic architectural arches, diagonal light planes, and octagonal sigil
+        if mode == "title":
+            cx, cy = int(width * 0.70), int(height * 0.50)
+            draw.polygon([(width, 0), (width - 420, 0), (width - 900, height), (width - 560, height)], fill=c3)
+            for rad in (360, 290, 210, 130):
+                pts = [
+                    (cx + int(rad * math.cos(math.radians(45 * k + 22.5))), cy + int(rad * math.sin(math.radians(45 * k + 22.5))))
+                    for k in range(8)
+                ]
+                draw.polygon(pts, outline=c1 if rad in (360, 210) else c2, width=2)
+            draw.line((cx, 80, cx, height - 80), fill=c2, width=2)
+            draw.line((cx - 420, cy, cx + 420, cy), fill=c2, width=2)
+        else:
+            # Subtle corner gothic framing for HUD without cluttering center
+            draw.line((SAFE_MARGIN, SAFE_MARGIN, width - SAFE_MARGIN, SAFE_MARGIN), fill=c2, width=1)
+            draw.line((SAFE_MARGIN, height - SAFE_MARGIN, width - SAFE_MARGIN, height - SAFE_MARGIN), fill=c2, width=1)
+            cx, cy = width // 2, height // 2
+            draw.line((cx - 16, cy, cx - 6, cy), fill=c1, width=2)
+            draw.line((cx + 6, cy, cx + 16, cy), fill=c1, width=2)
+            draw.line((cx, cy - 16, cx, cy - 6), fill=c1, width=2)
+            draw.line((cx, cy + 6, cx, cy + 16), fill=c1, width=2)
+
+    elif variant == "ATLAS":
+        # Topographic stepped rings, meridian lines, and compass astrolabe
+        if mode == "title":
+            cx, cy = int(width * 0.71), int(height * 0.49)
+            for rx, ry, col in ((420, 300, c3), (330, 235, c2), (240, 170, c1), (140, 100, c2)):
+                draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=col, width=2)
+            draw.ellipse((cx - 260, cy - 260, cx + 260, cy + 260), outline=c1, width=2)
+            # Compass rose rays
+            for deg in range(0, 360, 45):
+                rad_len = 310 if deg % 90 == 0 else 190
+                ex = cx + int(rad_len * math.cos(math.radians(deg)))
+                ey = cy + int(rad_len * math.sin(math.radians(deg)))
+                draw.line((cx, cy, ex, ey), fill=c1 if deg % 90 == 0 else c2, width=2)
+            # Coordinate ruler ticks along top and bottom
+            for tx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 80):
+                draw.line((tx, 36, tx, 50), fill=c2, width=2)
+                draw.line((tx, height - 50, tx, height - 36), fill=c2, width=2)
+        else:
+            for tx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 120):
+                draw.line((tx, 24, tx, 38), fill=c2, width=2)
+            cx, cy = width // 2, height // 2
+            draw.ellipse((cx - 28, cy - 28, cx + 28, cy + 28), outline=c2, width=1)
+            draw.line((cx - 12, cy, cx + 12, cy), fill=c1, width=1)
+            draw.line((cx, cy - 12, cx, cy + 12), fill=c1, width=1)
+
+    else:  # ORBIT
+        # Technical modular grid, concentric orbital ellipses, and satellite markers
+        if mode == "title":
+            for gx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 160):
+                draw.line((gx, SAFE_MARGIN, gx, height - SAFE_MARGIN), fill=c3, width=1)
+            for gy in range(SAFE_MARGIN, height - SAFE_MARGIN + 1, 160):
+                draw.line((SAFE_MARGIN, gy, width - SAFE_MARGIN, gy), fill=c3, width=1)
+            cx, cy = int(width * 0.72), int(height * 0.50)
+            for r in (360, 260, 165, 70):
+                draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=c1 if r in (360, 165) else c2, width=2)
+            draw.ellipse((cx - 440, cy - 150, cx + 440, cy + 150), outline=c1, width=2)
+            for sx, sy in ((cx + 360, cy), (cx - 165, cy), (cx, cy - 260), (cx + 220, cy + 130)):
+                draw.rectangle((sx - 7, sy - 7, sx + 7, sy + 7), fill=c1)
+        else:
+            cx, cy = width // 2, height // 2
+            draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), outline=c2, width=1)
+            for dx, dy in ((-42, 0), (42, 0), (0, -42), (0, 42)):
+                draw.rectangle((cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3), fill=c1)
+
+
+def _variant_copy(variant: StyleVariant, artwork: dict[str, Any]) -> dict[str, Any]:
+    """Provide domain-coherent pre-production labels per style variant."""
+    title_short = str(artwork.get("title") or "Untitled").split(":")[0].split(",")[0].strip()[:26].upper()
+    if variant == "NOCTURNE":
+        return {
+            "game_title": "VESPERA: NOCTURNE",
+            "subtitle": f"DARK FANTASY PRE-PRODUCTION // INSPIRED BY {title_short}",
+            "buttons": ["ENTER SANCTUM", "PALETTE CODEX", "SYSTEM CONFIG"],
+            "zone": "SECTOR IV // CATHEDRAL CRYPT",
+            "objective": "RECOVER RELIC SHARDS (2/3)",
+            "slots": ["BLADE", "SIGIL", "WARD", "LIGHT"],
+        }
+    if variant == "ATLAS":
+        return {
+            "game_title": "HORIZON ATLAS",
+            "subtitle": f"EXPEDITION CARTOGRAPHY // INSPIRED BY {title_short}",
+            "buttons": ["LAUNCH EXPEDITION", "SURVEY ARCHIVE", "FIELD SETTINGS"],
+            "zone": "RIDGE 2480M // ALPINE PASS",
+            "objective": "CHART THREE HIGHLAND PEAKS",
+            "slots": ["COMPASS", "SURVEY", "CHART", "BEACON"],
+        }
+    return {
+        "game_title": "ORBIT // VECTOR 09",
+        "subtitle": f"SCI-FI TELEMETRY DEMO // INSPIRED BY {title_short}",
+        "buttons": ["INITIATE ORBIT", "SPECTRUM LOG", "MODULE CONFIG"],
+        "zone": "APOGEE 412 KM // NODE DELTA",
+        "objective": "STABILIZE SOLAR ARRAY",
+        "slots": ["THRUST", "SCAN", "CORE", "PULSE"],
+    }
+
+
+def render_title_screen(
+    artwork: dict[str, Any],
+    palette_entry: dict[str, Any],
+    variant: StyleVariant = "NOCTURNE",
+) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
+    """Render a strict 5-color 1920x1080 title screen and verify pixel/contrast discipline."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
+    draw = ImageDraw.Draw(canvas)
+    audit: list[ContrastEntry] = []
+
+    draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="title")
+
+    # Outer safe-margin technical frame
+    draw.rectangle(
+        (SAFE_MARGIN, SAFE_MARGIN, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN),
+        outline=roles.ornament,
+        width=2,
+    )
+
+    copy = _variant_copy(variant, artwork)
+    # Left solid content column so text never rests over background ornament lines
+    col_x0, col_y0 = SAFE_MARGIN + 40, SAFE_MARGIN + 64
+    col_x1, col_y1 = 920, SCREEN_SIZE[1] - SAFE_MARGIN - 56
+    draw_panel(
+        draw,
+        (col_x0, col_y0, col_x1, col_y1),
+        fill=roles.surface,
+        border=roles.ornament,
+        accent_bar=roles.primary,
+        border_width=2,
+        corner_ticks=True,
+    )
+
+    # Variant & Artwork tag
+    tag_text = f"PRE-PRODUCTION THEME // {variant} // CMA #{artwork['id']}"
+    tag_font = get_font(16, role="mono", bold=True)
+    draw_text_binary(
+        canvas,
+        (col_x0 + 36, col_y0 + 36),
+        tag_text,
+        font=tag_font,
+        fg_rgb=roles.text_muted_on_surface,
+        bg_rgb=roles.surface,
+        element="title_header_tag",
+        audit=audit,
+    )
+
+    # Game Title (serif editorial)
+    title_font, _ = fit_font_size(
+        copy["game_title"], "serif", bold=True, start_size=64, min_size=36, max_width=740
+    )
+    draw_text_binary(
+        canvas,
+        (col_x0 + 36, col_y0 + 96),
+        copy["game_title"],
+        font=title_font,
+        fg_rgb=roles.text_on_surface,
+        bg_rgb=roles.surface,
+        element="title_main_heading",
+        audit=audit,
+    )
+
+    # Divider rule
+    draw.rectangle((col_x0 + 36, col_y0 + 184, col_x0 + 340, col_y0 + 188), fill=roles.ornament)
+
+    # Subtitle wrapped cleanly
+    sub_font = get_font(20, role="sans", bold=False)
+    sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=740, max_lines=2)
+    for idx, line in enumerate(sub_lines):
+        draw_text_binary(
+            canvas,
+            (col_x0 + 36, col_y0 + 210 + idx * 30),
+            line,
+            font=sub_font,
+            fg_rgb=roles.text_muted_on_surface,
+            bg_rgb=roles.surface,
+            element=f"title_subtitle_{idx}",
+            audit=audit,
+        )
+
+    # 3 Menu buttons
+    btn_y = col_y0 + 330
+    btn_w, btn_h, btn_gap = 560, 68, 22
+    for idx, btn_label in enumerate(copy["buttons"]):
+        by0 = btn_y + idx * (btn_h + btn_gap)
+        draw_button(
+            canvas,
+            draw,
+            (col_x0 + 36, by0, col_x0 + 36 + btn_w, by0 + btn_h),
+            label=btn_label,
+            focused=(idx == 0),
+            roles=roles,
+            variant=variant,
+            audit=audit,
+            element=f"title_button_{idx}",
+        )
+
+    # Bottom palette swatch strip inside column
+    sw_y0 = col_y1 - 146
+    sw_lbl_font = get_font(15, role="mono", bold=True)
+    draw_text_binary(
+        canvas,
+        (col_x0 + 36, sw_y0),
+        "STRICT 5-COLOR PALETTE",
+        font=sw_lbl_font,
+        fg_rgb=roles.text_muted_on_surface,
+        bg_rgb=roles.surface,
+        element="title_palette_caption",
+        audit=audit,
+    )
+    sw_box_y0, sw_box_y1 = sw_y0 + 30, sw_y0 + 66
+    sw_w = 136
+    for idx, item in enumerate(palette_entry["palette"]):
+        sx0 = col_x0 + 36 + idx * (sw_w + 12)
+        draw.rectangle(
+            (sx0, sw_box_y0, sx0 + sw_w, sw_box_y1),
+            fill=_rgb_tuple(item["rgb"]),
+            outline=roles.text_on_surface,
+            width=1,
+        )
+        draw_text_binary(
+            canvas,
+            (sx0, sw_box_y1 + 8),
+            str(item["hex"]).upper(),
+            font=get_font(14, role="mono", bold=False),
+            fg_rgb=roles.text_on_surface,
+            bg_rgb=roles.surface,
+            element=f"title_swatch_hex_{idx}",
+            audit=audit,
+        )
+
+    # Bottom hint bar on solid backing
+    hint_font = get_font(16, role="mono", bold=False)
+    draw_text_binary(
+        canvas,
+        (col_x0 + 36, col_y1 - 36),
+        "[ENTER] SELECT   [UP/DOWN] NAVIGATE   PALETTE FORGE STUDIO",
+        font=hint_font,
+        fg_rgb=roles.text_muted_on_surface,
+        bg_rgb=roles.surface,
+        element="title_footer_hint",
+        audit=audit,
+    )
+
+    return canvas, audit, roles
+
+
+def render_hud_screen(
+    artwork: dict[str, Any],
+    palette_entry: dict[str, Any],
+    variant: StyleVariant = "NOCTURNE",
+) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
+    """Render a strict 5-color 1920x1080 HUD screen keeping center clear."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
+    draw = ImageDraw.Draw(canvas)
+    audit: list[ContrastEntry] = []
+
+    draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="hud")
+    copy = _variant_copy(variant, artwork)
+
+    # 1. Top-Left Status Panel (HP, Energy, Level)
+    tl_box = (SAFE_MARGIN, SAFE_MARGIN, SAFE_MARGIN + 460, SAFE_MARGIN + 196)
+    draw_panel(
+        draw,
+        tl_box,
+        fill=roles.surface_alt,
+        border=roles.ornament,
+        accent_bar=roles.primary,
+        border_width=2,
+    )
+    hdr_font = get_font(18, role="mono", bold=True)
+    draw_text_binary(
+        canvas,
+        (tl_box[0] + 24, tl_box[1] + 18),
+        f"UNIT 01 // {variant}",
+        font=hdr_font,
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_status_header",
+        audit=audit,
+    )
+    draw_text_binary(
+        canvas,
+        (tl_box[2] - 20, tl_box[1] + 18),
+        "LVL 14",
+        font=hdr_font,
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_level_badge",
+        audit=audit,
+        anchor="rt",
+    )
+    draw_stat_bar(
+        canvas,
+        draw,
+        (tl_box[0] + 24, tl_box[1] + 58, tl_box[2] - 20, tl_box[1] + 106),
+        ratio_value=0.84,
+        label="VITALITY",
+        value_text="840 / 1000",
+        roles=roles,
+        fill_color=roles.primary,
+        audit=audit,
+        element="hud_bar_hp",
+    )
+    draw_stat_bar(
+        canvas,
+        draw,
+        (tl_box[0] + 24, tl_box[1] + 124, tl_box[2] - 20, tl_box[1] + 172),
+        ratio_value=0.68,
+        label="ENERGY",
+        value_text="68 / 100",
+        roles=roles,
+        fill_color=roles.ornament,
+        audit=audit,
+        element="hud_bar_energy",
+    )
+
+    # 2. Top-Right Schematic Minimap
+    mm_size = 224
+    tr_box = (SCREEN_SIZE[0] - SAFE_MARGIN - mm_size - 32, SAFE_MARGIN, SCREEN_SIZE[0] - SAFE_MARGIN, SAFE_MARGIN + mm_size + 52)
+    draw_panel(
+        draw,
+        tr_box,
+        fill=roles.surface_alt,
+        border=roles.ornament,
+        accent_bar=None,
+        border_width=2,
+    )
+    draw_text_binary(
+        canvas,
+        (tr_box[0] + 16, tr_box[1] + 12),
+        "RADAR // MINIMAP",
+        font=get_font(15, role="mono", bold=True),
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_minimap_title",
+        audit=audit,
+    )
+    map_box = (tr_box[0] + 16, tr_box[1] + 40, tr_box[2] - 16, tr_box[3] - 14)
+    draw.rectangle(map_box, fill=roles.surface, outline=roles.ornament, width=2)
+    mx = (map_box[0] + map_box[2]) // 2
+    my = (map_box[1] + map_box[3]) // 2
+    if variant == "NOCTURNE":
+        draw.rectangle((mx - 60, my - 50, mx + 10, my + 20), outline=roles.ornament, width=2)
+        draw.rectangle((mx + 10, my - 20, mx + 64, my + 48), outline=roles.ornament, width=2)
+        draw.line((mx - 60, my + 20, mx - 20, my + 60), fill=roles.ornament, width=2)
+    elif variant == "ATLAS":
+        for rad in (82, 54, 28):
+            draw.ellipse((mx - rad, my - rad, mx + rad, my + rad), outline=roles.ornament, width=2)
+        draw.line((mx - 90, my, mx + 90, my), fill=roles.ornament_alt, width=1)
+        draw.line((mx, my - 90, mx, my + 90), fill=roles.ornament_alt, width=1)
+    else:
+        for r in (84, 52):
+            draw.ellipse((mx - r, my - r, mx + r, my + r), outline=roles.ornament, width=2)
+        draw.line((mx - 88, my, mx + 88, my), fill=roles.ornament_alt, width=1)
+        draw.line((mx, my - 88, mx, my + 88), fill=roles.ornament_alt, width=1)
+    # Player marker
+    draw.polygon([(mx, my - 9), (mx + 8, my + 7), (mx - 8, my + 7)], fill=roles.primary)
+
+    # 3. Bottom-Left 4 Ability / Item Slots
+    slot_size = 104
+    slot_gap = 16
+    slots_w = 4 * slot_size + 3 * slot_gap + 40
+    bl_box = (SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN - 162, SAFE_MARGIN + slots_w, SCREEN_SIZE[1] - SAFE_MARGIN)
+    draw_panel(
+        draw,
+        bl_box,
+        fill=roles.surface_alt,
+        border=roles.ornament,
+        accent_bar=roles.primary,
+        border_width=2,
+    )
+    for idx in range(4):
+        sx0 = bl_box[0] + 22 + idx * (slot_size + slot_gap)
+        sy0 = bl_box[1] + 18
+        sx1, sy1 = sx0 + slot_size, sy0 + slot_size
+        is_active = idx == 0
+        slot_bg = roles.primary if is_active else roles.surface
+        slot_fg = roles.text_on_primary if is_active else roles.text_on_surface
+        draw.rectangle(
+            (sx0, sy0, sx1, sy1),
+            fill=slot_bg,
+            outline=roles.text_on_surface if is_active else roles.ornament,
+            width=3 if is_active else 2,
+        )
+        draw_procedural_icon(
+            draw,
+            (sx0 + sx1) // 2,
+            (sy0 + sy1) // 2,
+            radius=24,
+            icon_index=idx,
+            variant=variant,
+            color=slot_fg,
+            bg_color=slot_bg,
+        )
+        draw_text_binary(
+            canvas,
+            (sx0 + 8, sy0 + 6),
+            f"{idx + 1}",
+            font=get_font(14, role="mono", bold=True),
+            fg_rgb=slot_fg,
+            bg_rgb=slot_bg,
+            element=f"hud_slot_key_{idx}",
+            audit=audit,
+        )
+        draw_text_binary(
+            canvas,
+            ((sx0 + sx1) // 2, sy1 + 10),
+            copy["slots"][idx],
+            font=get_font(14, role="mono", bold=True),
+            fg_rgb=roles.text_on_surface_alt,
+            bg_rgb=roles.surface_alt,
+            element=f"hud_slot_label_{idx}",
+            audit=audit,
+            anchor="mt",
+        )
+
+    # 4. Bottom-Right Objective & Telemetry Panel
+    br_box = (SCREEN_SIZE[0] - SAFE_MARGIN - 480, SCREEN_SIZE[1] - SAFE_MARGIN - 162, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN)
+    draw_panel(
+        draw,
+        br_box,
+        fill=roles.surface_alt,
+        border=roles.ornament,
+        accent_bar=roles.ornament,
+        border_width=2,
+    )
+    draw_text_binary(
+        canvas,
+        (br_box[0] + 22, br_box[1] + 18),
+        copy["zone"],
+        font=get_font(16, role="mono", bold=True),
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_zone_label",
+        audit=audit,
+    )
+    draw_text_binary(
+        canvas,
+        (br_box[0] + 22, br_box[1] + 52),
+        f"OBJ: {copy['objective']}",
+        font=get_font(18, role="sans", bold=True),
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_objective_text",
+        audit=audit,
+    )
+    # 5-color micro-palette indicator bar
+    bar_y0, bar_y1 = br_box[1] + 100, br_box[1] + 120
+    total_bar_w = br_box[2] - br_box[0] - 44
+    cursor_x = br_box[0] + 22
+    for idx, item in enumerate(palette_entry["palette"]):
+        seg_w = int(round(total_bar_w * float(item["share"])))
+        if idx == len(palette_entry["palette"]) - 1:
+            seg_w = (br_box[0] + 22 + total_bar_w) - cursor_x
+        if seg_w > 0:
+            draw.rectangle((cursor_x, bar_y0, cursor_x + seg_w, bar_y1), fill=_rgb_tuple(item["rgb"]))
+            cursor_x += seg_w
+    draw.rectangle((br_box[0] + 22, bar_y0, br_box[0] + 22 + total_bar_w, bar_y1), outline=roles.ornament, width=1)
+    draw_text_binary(
+        canvas,
+        (br_box[0] + 22, br_box[1] + 130),
+        f"CMA #{artwork['id']} // STRICT 5-COLOR HUD",
+        font=get_font(13, role="mono", bold=False),
+        fg_rgb=roles.text_on_surface_alt,
+        bg_rgb=roles.surface_alt,
+        element="hud_footer_id",
+        audit=audit,
+    )
+
+    return canvas, audit, roles
+
+
+def render_basic_poster(
+    artwork: dict[str, Any],
+    palette_entry: dict[str, Any],
+    artwork_image: Image.Image,
+) -> tuple[Image.Image, list[ContrastEntry]]:
+    """Render a 1240x1754 chromatic poster showing full uncropped artwork & credits."""
+    canvas = Image.new("RGB", POSTER_SIZE, POSTER_BG)
+    draw = ImageDraw.Draw(canvas)
+    audit: list[ContrastEntry] = []
+
+    margin = 72
+    content_w = POSTER_SIZE[0] - 2 * margin  # 1096
+
+    def _draw_aa_text(
+        pos: tuple[int, int],
+        text: str,
+        font: ImageFont.FreeTypeFont | ImageFont.ImageFont,
+        fg: tuple[int, int, int],
+        bg: tuple[int, int, int],
+        element: str,
+        anchor: str = "lt",
+    ) -> None:
+        ratio = round(contrast_ratio(bg, fg), 4)
+        audit.append(
+            ContrastEntry(
+                element=element,
+                bg_hex=f"#{bg[0]:02X}{bg[1]:02X}{bg[2]:02X}",
+                fg_hex=f"#{fg[0]:02X}{fg[1]:02X}{fg[2]:02X}",
+                ratio=ratio,
+                passes_aa=ratio >= MIN_TEXT_CONTRAST,
+            )
+        )
+        draw.text(pos, text, font=font, fill=fg, anchor=anchor)
+
+    # Top editorial header
+    _draw_aa_text(
+        (margin, 52),
+        "PALETTE FORGE STUDIO // CHROMATIC SPECIMEN",
+        get_font(16, role="mono", bold=True),
+        POSTER_MUTED,
+        POSTER_BG,
+        "poster_kicker",
+    )
+    _draw_aa_text(
+        (POSTER_SIZE[0] - margin, 52),
+        f"ACC. {artwork.get('accession_number') or 'N/A'}",
+        get_font(16, role="mono", bold=False),
+        POSTER_MUTED,
+        POSTER_BG,
+        "poster_accession_top",
+        anchor="rt",
+    )
+    draw.line((margin, 86, POSTER_SIZE[0] - margin, 86), fill=POSTER_BORDER, width=2)
+
+    # Full uncropped artwork frame
+    frame_box = (margin, 112, POSTER_SIZE[0] - margin, 940)
+    draw.rectangle(frame_box, fill=POSTER_CARD, outline=POSTER_BORDER, width=2)
+    pad_img = 24
+    avail_w = (frame_box[2] - frame_box[0]) - 2 * pad_img
+    avail_h = (frame_box[3] - frame_box[1]) - 2 * pad_img
+    src = artwork_image.convert("RGB")
+    scale = min(avail_w / src.width, avail_h / src.height)
+    new_w = max(1, int(round(src.width * scale)))
+    new_h = max(1, int(round(src.height * scale)))
+    resized = src.resize((new_w, new_h), Image.Resampling.LANCZOS)
+    paste_x = frame_box[0] + (frame_box[2] - frame_box[0] - new_w) // 2
+    paste_y = frame_box[1] + (frame_box[3] - frame_box[1] - new_h) // 2
+    canvas.paste(resized, (paste_x, paste_y))
+
+    # Artwork metadata block
+    meta_y = 972
+    title_str = str(artwork.get("title") or "Untitled")
+    title_font, _ = fit_font_size(title_str, "serif", bold=True, start_size=38, min_size=24, max_width=content_w)
+    title_lines = wrap_text(title_str, title_font, max_width=content_w, max_lines=2)
+    for idx, line in enumerate(title_lines):
+        _draw_aa_text(
+            (margin, meta_y + idx * 44),
+            line,
+            title_font,
+            POSTER_TEXT,
+            POSTER_BG,
+            f"poster_title_{idx}",
+        )
+
+    artist_y = meta_y + len(title_lines) * 44 + 10
+    artist_str = str(artwork.get("artist") or "Unknown")
+    year_val = artwork.get("creation_date_earliest")
+    year_str = f"{int(year_val)}" if year_val is not None and str(year_val) != "nan" else "Date unknown"
+    dept_str = str(artwork.get("department") or "Collection")
+
+    sub_font = get_font(20, role="sans", bold=False)
+    artist_lines = wrap_text(f"{artist_str}  ·  {year_str}", sub_font, max_width=content_w, max_lines=2)
+    for idx, line in enumerate(artist_lines):
+        _draw_aa_text(
+            (margin, artist_y + idx * 28),
+            line,
+            sub_font,
+            POSTER_MUTED,
+            POSTER_BG,
+            f"poster_artist_{idx}",
+        )
+
+    dept_y = artist_y + len(artist_lines) * 28 + 6
+    _draw_aa_text(
+        (margin, dept_y),
+        f"Department: {dept_str}   |   ID: {artwork['id']}",
+        get_font(16, role="mono", bold=False),
+        POSTER_MUTED,
+        POSTER_BG,
+        "poster_dept",
+    )
+
+    # Proportional color strip
+    strip_y0 = 1210
+    strip_y1 = 1274
+    cursor_x = margin
+    for idx, item in enumerate(palette_entry["palette"]):
+        seg_w = int(round(content_w * float(item["share"])))
+        if idx == len(palette_entry["palette"]) - 1:
+            seg_w = (margin + content_w) - cursor_x
+        if seg_w > 0:
+            draw.rectangle((cursor_x, strip_y0, cursor_x + seg_w, strip_y1), fill=_rgb_tuple(item["rgb"]))
+            cursor_x += seg_w
+    draw.rectangle((margin, strip_y0, margin + content_w, strip_y1), outline=POSTER_BORDER, width=2)
+
+    # 5 Swatch cards with HEX + percentage + role tag
+    swatch_y0 = 1308
+    swatch_gap = 18
+    swatch_w = (content_w - 4 * swatch_gap) // 5
+    swatch_h = 256
+    roles_dict = palette_entry.get("roles", {})
+    inv_roles: dict[str, list[str]] = {}
+    for role_name, hex_val in roles_dict.items():
+        inv_roles.setdefault(str(hex_val).upper(), []).append(role_name.upper())
+
+    for idx, item in enumerate(palette_entry["palette"]):
+        sx0 = margin + idx * (swatch_w + swatch_gap)
+        sx1 = sx0 + swatch_w
+        sy1 = swatch_y0 + swatch_h
+        draw.rectangle((sx0, swatch_y0, sx1, sy1), fill=POSTER_CARD, outline=POSTER_BORDER, width=2)
+        draw.rectangle((sx0 + 12, swatch_y0 + 12, sx1 - 12, swatch_y0 + 148), fill=_rgb_tuple(item["rgb"]), outline=POSTER_BORDER, width=1)
+        hex_str = str(item["hex"]).upper()
+        pct_str = f"{float(item['share']) * 100:.1f}%"
+        role_tags = " / ".join(inv_roles.get(hex_str, ["SUPPORT"]))
+        _draw_aa_text((sx0 + 14, swatch_y0 + 164), hex_str, get_font(20, role="mono", bold=True), POSTER_TEXT, POSTER_CARD, f"poster_swatch_hex_{idx}")
+        _draw_aa_text((sx0 + 14, swatch_y0 + 194), pct_str, get_font(18, role="mono", bold=False), POSTER_MUTED, POSTER_CARD, f"poster_swatch_pct_{idx}")
+        _draw_aa_text((sx0 + 14, swatch_y0 + 224), role_tags, get_font(13, role="mono", bold=True), POSTER_MUTED, POSTER_CARD, f"poster_swatch_role_{idx}")
+
+    # Credits footer
+    draw.line((margin, 1624, POSTER_SIZE[0] - margin, 1624), fill=POSTER_BORDER, width=2)
+    _draw_aa_text(
+        (margin, 1648),
+        f"CREDIT: Cleveland Museum of Art Open Access ({artwork.get('share_license_status', 'CC0')})  ·  Accession {artwork.get('accession_number')}",
+        get_font(16, role="sans", bold=False),
+        POSTER_TEXT,
+        POSTER_BG,
+        "poster_credit_line",
+    )
+    _draw_aa_text(
+        (margin, 1680),
+        f"K-means RGB k=5 (seed=42, w=80)  ·  Roles: dark={roles_dict.get('dark')}  light={roles_dict.get('light')}  accent={roles_dict.get('accent')}",
+        get_font(15, role="mono", bold=False),
+        POSTER_MUTED,
+        POSTER_BG,
+        "poster_roles_footer",
+    )
+
+    return canvas, audit
+
+
+def image_to_png_bytes(img: Image.Image) -> bytes:
+    """Encode a PIL image to lossless PNG bytes in memory."""
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def save_png_atomic(img: Image.Image, dest_path: os.PathLike | str) -> None:
+    """Save a PIL image as PNG atomically."""
+    from pathlib import Path
+
+    path = Path(dest_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".png.tmp")
+    img.save(tmp_path, format="PNG")
+    os.replace(tmp_path, path)
+
+
+def verify_strict_palette_pixels(
+    img: Image.Image,
+    palette: Sequence[dict[str, Any]],
+) -> set[tuple[int, int, int]]:
+    """Return any RGB colors found in opaque pixels that are NOT in the 5-color palette."""
+    allowed = {_rgb_tuple(item["rgb"]) for item in palette}
+    if img.mode == "RGBA":
+        pixels = img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()
+        present = {
+            (r, g, b)
+            for (r, g, b, a) in pixels
+            if a != 0
+        }
+    else:
+        rgb_img = img.convert("RGB")
+        pixels = rgb_img.get_flattened_data() if hasattr(rgb_img, "get_flattened_data") else rgb_img.getdata()
+        present = set(pixels)
+    return present - allowed
