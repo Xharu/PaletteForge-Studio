@@ -6,7 +6,9 @@ from typing import Any
 
 import requests
 
-DEFAULT_API_URL: str = "http://127.0.0.1:8000"
+import os
+
+DEFAULT_API_URL: str = os.getenv("PALETTEFORGE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 DEFAULT_TIMEOUT_SECONDS: float = 15.0
 RENDER_TIMEOUT_SECONDS: float = 45.0
 
