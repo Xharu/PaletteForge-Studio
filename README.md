@@ -12,6 +12,8 @@
 
 El frontend oficial presenta las colecciones curadas. Creative Studio usa la API REST para explorar el catálogo y generar recursos. La configuración de Vercel está en [web/README.md](web/README.md).
 
+La ampliación Reference Studio dispone de un motor local de análisis en 10E.1. Su implementación y los hitos pendientes se describen en [el plan de Reference Studio](docs/REFERENCE_STUDIO_PLAN.md).
+
 ## Requisitos del entorno
 
 - **Python:** 3.12.10 (requiere `>= 3.10`)

@@ -1,10 +1,10 @@
 # Estado de desarrollo
-- Estado: Fases 00–08 completadas y verificadas (`65 passed` previo al despliegue cloud). Frontend oficial publicado desde `main`.
-- Última fase trabajada: `10D.5`, cierre funcional del despliegue.
-- Último resultado verificado: HTTP 200 en la portada, robots y sitemap de producción, con referencia y URL canónica correctas.
+- Estado: Fases 00–08 completadas y verificadas. Frontend oficial publicado desde `main`. Reference Studio se desarrolla en `feature/reference-guided-studio`.
+- Última fase trabajada: `10E.1`, motor local de análisis de referencias.
+- Último resultado verificado: 103 pruebas Python y 9 de frontend aprobadas en Windows.
 - Infraestructura: Next.js en Vercel, FastAPI en Render y Creative Studio en Streamlit Cloud. Opcionales 6, 8 y 10. El catálogo contiene 400 obras CC0 (240 compatibles estrictas y 160 requieren modo flexible).
 - Evaluación complementaria pendiente: Lighthouse y revisión con lector de pantalla. Mantenimiento futuro: advertencia de deprecación de ESLint.
-- Próximo prompt: `prompts/09_delivery.md`, pendiente.
+- Próximo prompt: `10E.2`, cuando se autorice. La fase 09 queda pendiente hasta completar la validación de 10E.
 
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
@@ -26,6 +26,8 @@
   - Chrome verificó reflujo a 1920, 1440, 1024, 768, 390 y 320 px, texto al 200 %, teclado, foco, portapapeles, cuatro descargas y cinco diálogos. axe-core 4.14.1 sin infracciones en tres estados comprobados. Chrome local observó LCP de 116–368 ms a 1440 px y 148–176 ms a 390 px, con CLS máximo de 0,00633.
   - Desde `web/`: `npm.cmd test` → 9/9, `npm.cmd run lint`, `npm.cmd run typecheck` y `npm.cmd run build` → exit 0. Configuración Vercel documentada en `web/README.md`.
 - `10D.5` (2026-12-01): completada funcionalmente. El propietario confirmó la página pública, el primer despliegue en 35 segundos y el segundo con `NEXT_PUBLIC_SITE_URL`. Las consultas HTTPS con `curl.exe` verificaron las tres rutas y el origen de producción.
+- `10E.0` (2026-12-01): base limpia `b2b9b84` en `main` y rama independiente creada. Regresión inicial: 73 pruebas Python y 9 de frontend.
+- `10E.1` (2026-12-01): análisis en memoria de PNG, JPEG y WebP, cinco colores y 38 features compartidas, descriptores heurísticos y límites de decodificación. La regresión posterior pasó 103 pruebas Python y 9 de frontend. La evaluación bajo carga en Linux queda pendiente de la integración. Véanse `docs/REFERENCE_STUDIO_PLAN.md` y `docs/REFERENCE_STUDIO_VALIDATION.md`.
 
 ## Pendientes de la fase 09
 

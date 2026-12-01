@@ -7,6 +7,7 @@ import math
 from typing import Any, Sequence
 
 import numpy as np
+from numpy.typing import NDArray
 from PIL import Image
 from sklearn.cluster import KMeans
 
@@ -182,6 +183,18 @@ def extract_palette_from_image(
     small = img.convert("RGB").resize((width, target_height), Image.Resampling.BILINEAR)
     pixels = np.asarray(small, dtype=np.float64).reshape(-1, 3)
 
+    result = extract_palette_from_pixels(pixels, k=k, random_state=random_state)
+    for item in result["palette"]:
+        item["share"] = round(item["share"], 8)
+    return result
+
+
+def extract_palette_from_pixels(
+    pixels: NDArray[np.float64],
+    k: int = K_CLUSTERS,
+    random_state: int = RANDOM_SEED,
+) -> dict[str, Any]:
+    """Fit a canonical palette to prepared RGB pixels and retain exact shares."""
     unique_pixels = np.unique(pixels, axis=0)
     if len(unique_pixels) < k:
         raise DegeneratePaletteError(
@@ -202,7 +215,7 @@ def extract_palette_from_image(
         {
             "hex": rgb_to_hex(rgb),
             "rgb": [rgb[0], rgb[1], rgb[2]],
-            "share": round(share, 8),
+            "share": share,
         }
         for rgb, share in zip(colors, shares)
     ]
