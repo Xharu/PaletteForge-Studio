@@ -1,0 +1,355 @@
+{
+  "artwork_id": 112626,
+  "variant": "NOCTURNE",
+  "asset_version": "1.0",
+  "palette_hex": [
+    "#2C2621",
+    "#46352C",
+    "#635044",
+    "#887968",
+    "#BFB19C"
+  ],
+  "functional_roles": {
+    "surface": "#2C2621",
+    "surface_alt": "#46352C",
+    "primary": "#BFB19C",
+    "text_on_surface": "#BFB19C",
+    "text_on_surface_alt": "#BFB19C",
+    "text_on_primary": "#2C2621"
+  },
+  "files": [
+    {
+      "filename": "card.png",
+      "width": 512,
+      "height": 768,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "filename": "loading.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "filename": "components.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "components": [
+        {
+          "name": "button_normal",
+          "kind": "button",
+          "x": 32,
+          "y": 32,
+          "width": 440,
+          "height": 72
+        },
+        {
+          "name": "button_focused",
+          "kind": "button",
+          "x": 32,
+          "y": 128,
+          "width": 440,
+          "height": 72
+        },
+        {
+          "name": "panel_primary",
+          "kind": "panel",
+          "x": 512,
+          "y": 32,
+          "width": 480,
+          "height": 220
+        },
+        {
+          "name": "stat_bar_primary",
+          "kind": "bar",
+          "x": 32,
+          "y": 240,
+          "width": 440,
+          "height": 80
+        },
+        {
+          "name": "stat_bar_secondary",
+          "kind": "bar",
+          "x": 32,
+          "y": 344,
+          "width": 440,
+          "height": 80
+        },
+        {
+          "name": "badge_pill",
+          "kind": "badge",
+          "x": 512,
+          "y": 284,
+          "width": 240,
+          "height": 56
+        },
+        {
+          "name": "slot_active",
+          "kind": "slot",
+          "x": 512,
+          "y": 372,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "slot_idle",
+          "kind": "slot",
+          "x": 664,
+          "y": 372,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_blade",
+          "kind": "icon",
+          "x": 32,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_sigil",
+          "kind": "icon",
+          "x": 184,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_ward",
+          "kind": "icon",
+          "x": 336,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_chalice",
+          "kind": "icon",
+          "x": 488,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        }
+      ]
+    }
+  ],
+  "contrast_summary": {
+    "elements_audited": 28,
+    "min_ratio": 5.5283,
+    "all_pass_4_5": true
+  },
+  "contrast_audit": [
+    {
+      "element": "card_header",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_title",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "card_class_tag",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_0",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_0",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_1",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_1",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_2",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_2",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "card_footer",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_title",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_subtitle",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_progress_bar_label",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_progress_bar_value",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_tip",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_normal",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_focused",
+      "bg_hex": "#BFB19C",
+      "fg_hex": "#2C2621",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_panel_header",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_panel_body",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_hp_label",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_hp_value",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_energy_label",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_energy_value",
+      "bg_hex": "#46352C",
+      "fg_hex": "#BFB19C",
+      "ratio": 5.5283,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_badge_pill",
+      "bg_hex": "#BFB19C",
+      "fg_hex": "#2C2621",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_0",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_1",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_2",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_3",
+      "bg_hex": "#2C2621",
+      "fg_hex": "#BFB19C",
+      "ratio": 7.0996,
+      "passes_aa": true
+    }
+  ],
+  "credits": {
+    "id": 112626,
+    "accession_number": "1931.245",
+    "title": "The Supper at Emmaus",
+    "artist": "Giovanni Battista Piazzetta (Italian, 1682–1754)",
+    "creation_date_earliest": 1715,
+    "department": "European Painting and Sculpture",
+    "culture": "Italy",
+    "license": "CC0",
+    "source": "Cleveland Museum of Art Open Access"
+  }
+}

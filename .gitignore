@@ -19,3 +19,5 @@ outputs/**/*.zip
 evidencias/*.png
 .pytest_tmp/
 .pytest_tmp*/
+
+.pytest_tmp*/

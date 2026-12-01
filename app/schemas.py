@@ -159,3 +159,24 @@ class PredictionResponse(BaseModel):
     predicted_department: str
     department_probabilities: dict[str, float]
     model_version: str
+
+
+class ContrastPairItem(BaseModel):
+    """Pairwise WCAG contrast evaluation between two palette swatches."""
+
+    bg: str
+    fg: str
+    ratio: float
+    passes_aa: bool
+
+
+class ArtworkContrastResponse(BaseModel):
+    """Response for GET /v1/artworks/{id}/contrast."""
+
+    id: int
+    accessible: bool
+    min_required: float
+    max_ratio: float
+    best_pair: ContrastPairItem | None = None
+    functional_roles: dict[str, str] | None = None
+    pairs: list[ContrastPairItem]

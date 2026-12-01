@@ -216,6 +216,13 @@ def test_openapi_docs_and_five_mandatory_routes(api_client: TestClient) -> None:
         "/v1/artworks/{artwork_id}/theme.png",
         "/v1/predictions",
     }
-    assert set(schema["paths"].keys()) == expected_paths
+    optional_asset_paths = {
+        "/v1/artworks/{artwork_id}/assets/{kind}.png",
+        "/v1/artworks/{artwork_id}/assets.zip",
+        "/v1/artworks/{artwork_id}/contrast",
+    }
+    schema_paths = set(schema["paths"].keys())
+    assert expected_paths.issubset(schema_paths)
+    assert optional_asset_paths.issubset(schema_paths)
     assert "image/png" in schema["paths"]["/v1/artworks/{artwork_id}/palette.png"]["get"]["responses"]["200"]["content"]
     assert "image/png" in schema["paths"]["/v1/artworks/{artwork_id}/theme.png"]["get"]["responses"]["200"]["content"]

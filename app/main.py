@@ -11,6 +11,14 @@ from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.assets import (
+    AssetKind,
+    build_asset_kit_bundle,
+    build_contrast_report,
+    render_components_atlas,
+    render_inventory_card,
+    render_loading_screen,
+)
 from app.models_service import ModelsService
 from app.render import (
     PaletteContrastError,
@@ -22,6 +30,7 @@ from app.render import (
 )
 from app.repository import ArtworkRepository
 from app.schemas import (
+    ArtworkContrastResponse,
     ArtworkListResponse,
     ArtworkPaletteResponse,
     ArtworkSummary,
@@ -261,3 +270,97 @@ def predict_from_palette(request: Request, payload: PaletteInput) -> PredictionR
     models: ModelsService = request.app.state.models
     result = models.predict(payload.colors, payload.shares)
     return PredictionResponse(**result)
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/assets/{kind}.png",
+    response_class=Response,
+    responses={
+        200: {"content": {"image/png": {}}, "description": "Game Asset Kit PNG (card/loading/components)"},
+        404: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+    },
+    summary="Render Game Asset Kit PNG (card 512x768 RGBA, loading 1920x1080, components 1024x1024 RGBA)",
+)
+def get_artwork_asset_png(
+    request: Request,
+    artwork_id: int,
+    kind: AssetKind,
+    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+) -> Response:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    try:
+        if kind == "card":
+            img, _, _ = render_inventory_card(artwork, palette, variant=variant)
+        elif kind == "loading":
+            img, _, _ = render_loading_screen(artwork, palette, variant=variant)
+        else:
+            img, _, _, _ = render_components_atlas(artwork, palette, variant=variant)
+    except PaletteContrastError as exc:
+        raise ApiError(
+            status_code=422,
+            code="PALETTE_CONTRAST_UNAVAILABLE",
+            message=str(exc),
+            details=[
+                {
+                    "field": "palette",
+                    "message": f"Maximum observed contrast ratio is {exc.max_ratio:.2f}:1 (< 4.5:1).",
+                }
+            ],
+        ) from exc
+
+    return Response(content=image_to_png_bytes(img), media_type="image/png")
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/assets.zip",
+    response_class=Response,
+    responses={
+        200: {"content": {"application/zip": {}}, "description": "Deterministic Game Asset Kit ZIP"},
+        404: {"model": ErrorResponse},
+        422: {"model": ErrorResponse},
+    },
+    summary="Download Game Asset Kit ZIP (card.png, loading.png, components.png, manifest.json, credits.json)",
+)
+def get_artwork_assets_zip(
+    request: Request,
+    artwork_id: int,
+    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+) -> Response:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    try:
+        bundle = build_asset_kit_bundle(artwork, palette, variant=variant)
+    except PaletteContrastError as exc:
+        raise ApiError(
+            status_code=422,
+            code="PALETTE_CONTRAST_UNAVAILABLE",
+            message=str(exc),
+            details=[
+                {
+                    "field": "palette",
+                    "message": f"Maximum observed contrast ratio is {exc.max_ratio:.2f}:1 (< 4.5:1).",
+                }
+            ],
+        ) from exc
+
+    filename = f"paletteforge_{artwork_id}_{variant.lower()}_kit.zip"
+    return Response(
+        content=bundle["zip_bytes"],
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/contrast",
+    response_model=ArtworkContrastResponse,
+    responses={404: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
+    summary="Get full WCAG 2.1 pairwise contrast report and functional role mapping",
+)
+def get_artwork_contrast(request: Request, artwork_id: int) -> ArtworkContrastResponse:
+    repo: ArtworkRepository = request.app.state.repo
+    _, palette = _get_artwork_and_palette(repo, artwork_id)
+    report = build_contrast_report(artwork_id, palette)
+    return ArtworkContrastResponse(**report)

@@ -1,8 +1,8 @@
 # Estado de desarrollo
-- Estado: Fase 05 (API FastAPI — D) completada; revisión visual de 04B aprobada (`E4` marcado).
-- Fase activa: 05_api (cerrada) -> siguiente: 06_asset_kit.
-- Último resultado verificado: 5 endpoints obligatorios (`/v1/artworks`, `/v1/artworks/{id}/palette`, `/palette.png`, `/theme.png`, `/v1/predictions`) con `lifespan` único, validación Pydantic v2, errores unificados (`404`/`422`/`503`/`500`) y OpenAPI `/docs`; `40 passed, 1 warning in 6.54s` (`19` pruebas en `tests/test_api.py`).
-- Próximo prompt: prompts/06_asset_kit.md.
+- Estado: Fase 06 (Creative Studio 6 — Game Asset Kit) implementada; pendiente de validación local (`pytest`, `generate_asset_kits`) y revisión visual humana.
+- Fase activa: 06_asset_kit (pendiente verificación local) -> siguiente: 07_studio.
+- Último resultado verificado: Fase 05 (`40 passed in 6.54s`). En Fase 06 se implementaron `app/assets.py`, `scripts/generate_asset_kits.py`, `tests/test_assets.py` y las rutas `/v1/artworks/{id}/assets/{kind}.png`, `/assets.zip` y `/contrast` en `app/main.py` y `app/schemas.py` (sin ejecutar aún por restricción de pruebas locales).
+- Próximo prompt: prompts/07_studio.md (tras validación local y revisión visual de 06).
 - Modelos disponibles/cuota: no aplica en fase 05.
 - Decisiones iniciales: arquitectura modular local; opcionales 6, 8 y 10; 300–600 obras como objetivo flexible, mínimo 150; dirección artística sobria, assets PNG por Pillow.
 - Bloqueos: ninguno (quedan pendientes capturas reales `S01`–`S12` en `evidencias/`).
@@ -41,3 +41,11 @@
   - Criterios verificados: `D1`, `D2`, `D3`, `Tests mínimos D` (básicos) marcados (`D4` pendiente de capturas reales `S01`–`S09`; extras de `ZIP/manifest`/`impresión dpi` para fases posteriores).
   - Bloqueos pendientes: ninguno.
   - Siguiente prompt: `prompts/06_asset_kit.md`.
+- Fase y fecha: `06_asset_kit` — 2026-11-30 (pendiente validación local)
+  - Archivos: `app/assets.py`, `app/schemas.py`, `app/main.py`, `scripts/generate_asset_kits.py`, `tests/test_assets.py`, `tests/test_api.py`, `PROGRESS.md`
+  - Comandos pendientes de ejecución local:
+    - `.\.venv\Scripts\python.exe -m scripts.generate_asset_kits`
+    - `.\.venv\Scripts\python.exe -m pytest tests/ -v`
+  - Criterios verificados: ninguno marcado aún (`O6` pendiente de ejecución de pruebas y revisión visual humana de `outputs/opcionales/asset_kits_montage.png`).
+  - Bloqueos pendientes: ninguno (pruebas locales delegadas al usuario por restricción de `TestClient`/`socketpair` en sandbox).
+  - Siguiente prompt: `prompts/07_studio.md`.

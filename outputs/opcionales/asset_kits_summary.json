@@ -1,0 +1,45 @@
+{
+  "kits_generated": 3,
+  "montage_path": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\asset_kits_montage.png",
+  "kits": [
+    {
+      "artwork_id": 112626,
+      "variant": "NOCTURNE",
+      "dir": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\112626",
+      "zip_path": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\112626\\paletteforge_112626_nocturne_kit.zip",
+      "zip_size_bytes": 34176,
+      "contrast_summary": {
+        "elements_audited": 28,
+        "min_ratio": 5.5283,
+        "all_pass_4_5": true
+      },
+      "atlas_components_count": 12
+    },
+    {
+      "artwork_id": 141168,
+      "variant": "ATLAS",
+      "dir": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\141168",
+      "zip_path": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\141168\\paletteforge_141168_atlas_kit.zip",
+      "zip_size_bytes": 42388,
+      "contrast_summary": {
+        "elements_audited": 28,
+        "min_ratio": 5.8934,
+        "all_pass_4_5": true
+      },
+      "atlas_components_count": 12
+    },
+    {
+      "artwork_id": 135420,
+      "variant": "ORBIT",
+      "dir": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\135420",
+      "zip_path": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\opcionales\\kits\\135420\\paletteforge_135420_orbit_kit.zip",
+      "zip_size_bytes": 36165,
+      "contrast_summary": {
+        "elements_audited": 30,
+        "min_ratio": 8.254,
+        "all_pass_4_5": true
+      },
+      "atlas_components_count": 12
+    }
+  ]
+}

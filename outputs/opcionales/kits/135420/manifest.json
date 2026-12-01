@@ -1,0 +1,369 @@
+{
+  "artwork_id": 135420,
+  "variant": "ORBIT",
+  "asset_version": "1.0",
+  "palette_hex": [
+    "#D6D9D6",
+    "#C4C9C7",
+    "#B2B9B8",
+    "#1F1F20",
+    "#5D636B"
+  ],
+  "functional_roles": {
+    "surface": "#1F1F20",
+    "surface_alt": "#B2B9B8",
+    "primary": "#D6D9D6",
+    "text_on_surface": "#D6D9D6",
+    "text_on_surface_alt": "#1F1F20",
+    "text_on_primary": "#1F1F20"
+  },
+  "files": [
+    {
+      "filename": "card.png",
+      "width": 512,
+      "height": 768,
+      "format": "PNG",
+      "mode": "RGBA"
+    },
+    {
+      "filename": "loading.png",
+      "width": 1920,
+      "height": 1080,
+      "format": "PNG",
+      "mode": "RGB"
+    },
+    {
+      "filename": "components.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "mode": "RGBA",
+      "components": [
+        {
+          "name": "button_normal",
+          "kind": "button",
+          "x": 32,
+          "y": 32,
+          "width": 440,
+          "height": 72
+        },
+        {
+          "name": "button_focused",
+          "kind": "button",
+          "x": 32,
+          "y": 128,
+          "width": 440,
+          "height": 72
+        },
+        {
+          "name": "panel_primary",
+          "kind": "panel",
+          "x": 512,
+          "y": 32,
+          "width": 480,
+          "height": 220
+        },
+        {
+          "name": "stat_bar_primary",
+          "kind": "bar",
+          "x": 32,
+          "y": 240,
+          "width": 440,
+          "height": 80
+        },
+        {
+          "name": "stat_bar_secondary",
+          "kind": "bar",
+          "x": 32,
+          "y": 344,
+          "width": 440,
+          "height": 80
+        },
+        {
+          "name": "badge_pill",
+          "kind": "badge",
+          "x": 512,
+          "y": 284,
+          "width": 240,
+          "height": 56
+        },
+        {
+          "name": "slot_active",
+          "kind": "slot",
+          "x": 512,
+          "y": 372,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "slot_idle",
+          "kind": "slot",
+          "x": 664,
+          "y": 372,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_thrust",
+          "kind": "icon",
+          "x": 32,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_scan",
+          "kind": "icon",
+          "x": 184,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_core",
+          "kind": "icon",
+          "x": 336,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        },
+        {
+          "name": "icon_pulse",
+          "kind": "icon",
+          "x": 488,
+          "y": 540,
+          "width": 128,
+          "height": 128
+        }
+      ]
+    }
+  ],
+  "contrast_summary": {
+    "elements_audited": 30,
+    "min_ratio": 8.254,
+    "all_pass_4_5": true
+  },
+  "contrast_audit": [
+    {
+      "element": "card_header",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_title",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "card_class_tag",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#C4C9C7",
+      "ratio": 9.8238,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_0",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_0",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_1",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_1",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_label_2",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_stat_value_2",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "card_footer",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#C4C9C7",
+      "ratio": 9.8238,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_title",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_subtitle",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#C4C9C7",
+      "ratio": 9.8238,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_progress_bar_label",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_progress_bar_value",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "loading_tip",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_normal_idx",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_normal",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_focused_idx",
+      "bg_hex": "#D6D9D6",
+      "fg_hex": "#1F1F20",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_button_focused",
+      "bg_hex": "#D6D9D6",
+      "fg_hex": "#1F1F20",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_panel_header",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_panel_body",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_hp_label",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_hp_value",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_energy_label",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_bar_energy_value",
+      "bg_hex": "#B2B9B8",
+      "fg_hex": "#1F1F20",
+      "ratio": 8.254,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_badge_pill",
+      "bg_hex": "#D6D9D6",
+      "fg_hex": "#1F1F20",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_0",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_1",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_2",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    },
+    {
+      "element": "atlas_icon_label_3",
+      "bg_hex": "#1F1F20",
+      "fg_hex": "#D6D9D6",
+      "ratio": 11.5718,
+      "passes_aa": true
+    }
+  ],
+  "credits": {
+    "id": 135420,
+    "accession_number": "1958.42",
+    "title": "Morning Glory with Black",
+    "artist": "Georgia O'Keeffe (American, 1887–1986)",
+    "creation_date_earliest": 1926,
+    "department": "American Painting and Sculpture",
+    "culture": "United States",
+    "license": "CC0",
+    "source": "Cleveland Museum of Art Open Access"
+  }
+}
