@@ -16,6 +16,7 @@ from app.render import (
     SCREEN_SIZE,
     ContrastEntry,
     FunctionalRoles,
+    GenerationMode,
     PaletteContrastError,
     StyleVariant,
     _variant_copy,
@@ -92,9 +93,10 @@ def render_inventory_card(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
-    """Render a strict 5-color 512x768 RGBA inventory card with real transparency."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    """Render a 512x768 RGBA inventory card with real transparency."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
     canvas = Image.new("RGBA", CARD_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -241,9 +243,10 @@ def render_loading_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
-    """Render a strict 5-color 1920x1080 static 72% mockup loading screen."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    """Render a 1920x1080 static 72% mockup loading screen."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -348,9 +351,10 @@ def render_components_atlas(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles, list[dict[str, Any]]]:
     """Render a 1024x1024 RGBA UI component atlas with >=16px separation and declared bboxes."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
     canvas = Image.new("RGBA", ATLAS_SIZE, (0, 0, 0, 0))
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -604,19 +608,28 @@ def build_asset_kit_bundle(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> dict[str, Any]:
-    """Render all 3 kit assets in memory, verify strict 5-color & contrast, and pack deterministic ZIP."""
-    card_img, card_audit, roles = render_inventory_card(artwork, palette_entry, variant=variant)
-    loading_img, loading_audit, _ = render_loading_screen(artwork, palette_entry, variant=variant)
+    """Render all 3 kit assets in memory, verify palette & contrast, and pack deterministic ZIP."""
+    card_img, card_audit, roles = render_inventory_card(artwork, palette_entry, variant=variant, mode=mode)
+    loading_img, loading_audit, _ = render_loading_screen(artwork, palette_entry, variant=variant, mode=mode)
     atlas_img, atlas_audit, _, components_manifest = render_components_atlas(
-        artwork, palette_entry, variant=variant
+        artwork, palette_entry, variant=variant, mode=mode
     )
 
+    allowed_extra = tuple(
+        (int(h[1:3], 16), int(h[3:5], 16), int(h[5:7], 16))
+        for h in roles.auxiliary_colors
+    )
     for label, img in (("card", card_img), ("loading", loading_img), ("components", atlas_img)):
-        extra = verify_strict_palette_pixels(img, palette_entry["palette"])
+        extra = verify_strict_palette_pixels(
+            img,
+            palette_entry["palette"],
+            allowed_extra_rgbs=allowed_extra,
+        )
         if extra:
             raise AssertionError(
-                f"Strict 5-color violation in {label} for artwork {artwork['id']}: {len(extra)} extra RGBs"
+                f"Palette violation ({mode}) in {label} for artwork {artwork['id']}: {len(extra)} extra RGBs"
             )
 
     card_bytes = image_to_png_bytes(card_img)
@@ -628,8 +641,11 @@ def build_asset_kit_bundle(
     manifest = {
         "artwork_id": int(artwork["id"]),
         "variant": variant,
+        "generation_mode": mode,
+        "strict_five_colors": mode == "strict" and len(roles.auxiliary_colors) == 0,
         "asset_version": ASSET_VERSION,
         "palette_hex": [str(item["hex"]).upper() for item in palette_entry["palette"]],
+        "auxiliary_colors": list(roles.auxiliary_colors),
         "functional_roles": {
             "surface": roles.to_hex(roles.surface),
             "surface_alt": roles.to_hex(roles.surface_alt),

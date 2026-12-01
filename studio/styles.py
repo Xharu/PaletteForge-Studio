@@ -99,6 +99,10 @@ def get_studio_css() -> str:
         border-color: {TOKENS["accent"]};
         color: {TOKENS["accent"]};
     }}
+    .pf-badge-warn {{
+        border-color: #C9975B;
+        color: #E5B77C;
+    }}
     .pf-swatch-strip {{
         display: flex;
         width: 100%;
@@ -156,16 +160,45 @@ def get_studio_css() -> str:
         object-fit: contain;
         display: block;
     }}
-    button[kind="primary"],
-    button[data-testid="stBaseButton-primary"] {{
+    button[kind="primary"]:not(:disabled),
+    button[data-testid="stBaseButton-primary"]:not(:disabled) {{
         background-color: {TOKENS["accent"]} !important;
         color: {TOKENS["canvas"]} !important;
         border-color: {TOKENS["accent"]} !important;
         font-weight: 600 !important;
     }}
-    button[kind="primary"] p,
-    button[data-testid="stBaseButton-primary"] p {{
+    button[kind="primary"]:not(:disabled) p,
+    button[data-testid="stBaseButton-primary"]:not(:disabled) p {{
         color: {TOKENS["canvas"]} !important;
+    }}
+    button:disabled,
+    button[disabled],
+    button[kind="primary"]:disabled,
+    button[kind="secondary"]:disabled,
+    button[data-testid="stBaseButton-primary"]:disabled,
+    button[data-testid="stBaseButton-secondary"]:disabled {{
+        background-color: {TOKENS["surface_raised"]} !important;
+        color: #7D8490 !important;
+        border-color: {TOKENS["border"]} !important;
+        cursor: not-allowed !important;
+        opacity: 0.72 !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }}
+    button:disabled:hover,
+    button[disabled]:hover,
+    button[kind="primary"]:disabled:hover,
+    button[data-testid="stBaseButton-primary"]:disabled:hover {{
+        background-color: {TOKENS["surface_raised"]} !important;
+        color: #7D8490 !important;
+        border-color: {TOKENS["border"]} !important;
+        cursor: not-allowed !important;
+    }}
+    button:disabled p,
+    button[disabled] p,
+    button[kind="primary"]:disabled p,
+    button[data-testid="stBaseButton-primary"]:disabled p {{
+        color: #7D8490 !important;
     }}
 </style>
 """

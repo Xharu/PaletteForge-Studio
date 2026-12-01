@@ -69,6 +69,8 @@ class ArtworkSummary(BaseModel):
     department: str | None = None
     culture: str | None = None
     license: str = "CC0"
+    wcag_accessible: bool | None = None
+    max_contrast_ratio: float | None = None
 
 
 class ArtworkListResponse(BaseModel):

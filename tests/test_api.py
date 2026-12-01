@@ -245,3 +245,34 @@ def test_print_png_unknown_artwork_404(api_client: TestClient) -> None:
     assert resp.status_code == 404
     body = resp.json()
     assert body["error"]["code"] == "ARTWORK_NOT_FOUND"
+
+
+def test_artworks_accessibility_filter_and_creative_mode_endpoints(api_client: TestClient) -> None:
+    comp = api_client.get("/v1/artworks?accessibility=compatible&limit=10")
+    flex = api_client.get("/v1/artworks?accessibility=flexible&limit=10")
+    assert comp.status_code == 200
+    assert flex.status_code == 200
+    assert comp.json()["total"] == 240
+    assert flex.json()["total"] == 160
+
+    # Strict mode rejects CMA 92844 (3.39:1 < 4.5:1)
+    strict_resp = api_client.get("/v1/artworks/92844/theme.png?screen=title&variant=NOCTURNE")
+    assert strict_resp.status_code == 422
+    assert strict_resp.json()["error"]["code"] == "PALETTE_CONTRAST_UNAVAILABLE"
+
+    # Flexible mode succeeds for CMA 92844
+    flex_theme = api_client.get("/v1/artworks/92844/theme.png?screen=title&variant=NOCTURNE&mode=flexible")
+    assert flex_theme.status_code == 200
+    assert flex_theme.headers["content-type"] == "image/png"
+
+    flex_card = api_client.get("/v1/artworks/92844/assets/card.png?variant=ATLAS&mode=flexible")
+    assert flex_card.status_code == 200
+    assert flex_card.headers["content-type"] == "image/png"
+
+    flex_zip = api_client.get("/v1/artworks/92844/assets.zip?variant=ORBIT&mode=flexible")
+    assert flex_zip.status_code == 200
+    assert "flexible_kit.zip" in flex_zip.headers.get("content-disposition", "")
+
+    invalid_mode = api_client.get("/v1/artworks/112626/theme.png?mode=invalid")
+    assert invalid_mode.status_code == 422
+    assert invalid_mode.json()["error"]["code"] == "INVALID_INPUT"

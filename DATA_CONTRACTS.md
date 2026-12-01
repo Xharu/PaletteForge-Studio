@@ -19,10 +19,10 @@ Join por id validado 1:1. Regresión: rango inicial 1300–1950 inclusive, elimi
 ## D · API obligatoria
 | Método/ruta | Entrada | Salida 200 |
 |---|---|---|
-| GET /v1/artworks | page>=1, limit 1..50 (default 20), department opcional | items, page, limit, total (tras filtro) |
+| GET /v1/artworks | page>=1, limit 1..50 (default 20), department opcional, accessibility opcional (all/compatible/flexible) | items (con wcag_accessible, max_contrast_ratio), page, limit, total (tras filtro) |
 | GET /v1/artworks/{id}/palette | id entero | id, accession_number, title, artist, license, palette, roles; año/cultura/departamento opcionales |
 | GET /v1/artworks/{id}/palette.png | id | image/png |
-| GET /v1/artworks/{id}/theme.png | screen=title/hud | image/png |
+| GET /v1/artworks/{id}/theme.png | screen=title/hud, variant, mode=strict/flexible (default strict) | image/png |
 | POST /v1/predictions | colors[5] HEX, shares[5] finitos en [0,1], suma dentro de ±0.05 inclusive, normalizar | predicted_year, predicted_department, department_probabilities, model_version |
 
 Paginación estable por id, page fuera de rango devuelve items=[]; filtro exacto sin distinguir mayúsculas y con trim. Campos metadata no usados para predecir. Orden de payload puede variar: canonizar colores y shares juntos antes de construir features. Pydantic valida longitud, HEX, tipo y finitud; no aceptar NaN/Inf ni bool como share, no permitir suma cero. No restringir colores repetidos del payload sin autorización (modelo se entrenó con cinco distintos; advertencia si se requiere). `{"error":{"code":"INVALID_INPUT","message":"...","details":[{"field":"colors.2","message":"..."}]}}`; 404 ARTWORK_NOT_FOUND; 422 INVALID_INPUT; manejar también HTTPException/404 de rutas en formato común; 503 CACHE_UNAVAILABLE si falta imagen requerida; 500 INTERNAL_ERROR sin exponer trace. Modelos se cargan una vez con lifespan; errores de artefactos al iniciar explícitos. Respuestas PNG documentadas en OpenAPI, no JSON base64.
@@ -30,9 +30,9 @@ Paginación estable por id, page fuera de rango devuelve items=[]; filtro exacto
 ## Creative Studio · rutas adicionales (después de S01 con cinco rutas)
 | Ruta | Resultado |
 |---|---|
-| GET /v1/artworks/{id}/assets/{kind}.png | kind=card/loading/components; PNG |
-| GET /v1/artworks/{id}/assets.zip | ZIP de los assets, manifest.json y credits.json |
+| GET /v1/artworks/{id}/assets/{kind}.png | kind=card/loading/components, variant, mode=strict/flexible (default strict); PNG |
+| GET /v1/artworks/{id}/assets.zip | ZIP de los assets, manifest.json y credits.json (mode=strict/flexible) |
 | GET /v1/artworks/{id}/print.png | poster A4 2480×3508, 300 dpi, PNG |
 | GET /v1/artworks/{id}/contrast | pares y verificación de roles; JSON |
 
-Añadir rutas optativas solo después de aprobar API obligatoria. S01 puede mostrar las 5 obligatorias antes de ampliar; documentar versión y repetir pruebas después. `manifest.json`: artwork_id, palette_hex, asset_version, files con ancho/alto/formato, pares de texto/contraste y créditos. ZIP nombres internos fijos sin rutas arbitrarias. Assets generados en memoria, sin escritura a rutas de usuario. Si ninguna pareja de los cinco colores alcanza 4.5:1, devolver 422 `PALETTE_CONTRAST_UNAVAILABLE` en pantallas/assets con texto, con máximo contraste y explicación; no modificar paleta ni ocultar defecto. Elegir tres obras con contraste válido para galería y dejar documentada la incompatibilidad para otras. Poster editorial no está limitado a cinco colores fuera de muestras/obra: usar neutros accesibles. Validar texto de todos los productos.
+Añadir rutas optativas solo después de aprobar API obligatoria. S01 puede mostrar las 5 obligatorias antes de ampliar; documentar versión y repetir pruebas después. `manifest.json`: artwork_id, variant, generation_mode, strict_five_colors, palette_hex, auxiliary_colors, asset_version, files con ancho/alto/formato, pares de texto/contraste y créditos. ZIP nombres internos fijos sin rutas arbitrarias. Assets generados en memoria, sin escritura a rutas de usuario. En `mode=strict` (predeterminado), si ninguna pareja de los cinco colores alcanza 4.5:1, devolver 422 `PALETTE_CONTRAST_UNAVAILABLE` en pantallas/assets con texto, con máximo contraste y explicación; no modificar paleta ni ocultar defecto. En `mode=flexible`, se conservan los 5 colores en superficies/ornamentos y se permite `#000000`/`#FFFFFF` exclusivamente en texto cuando haga falta para alcanzar >=4.5:1. Elegir tres obras con contraste válido para galería y dejar documentada la incompatibilidad para otras. Poster editorial no está limitado a cinco colores fuera de muestras/obra: usar neutros accesibles. Validar texto de todos los productos.

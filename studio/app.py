@@ -15,11 +15,16 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from studio.client import DEFAULT_API_URL, ApiClientError, PaletteForgeClient
 from studio.presentation import (
+    ACCESSIBILITY_FILTER_OPTIONS,
     ASSET_SPECS,
+    GENERATION_MODES,
+    MODE_LABELS,
     SHOWCASE_ARTWORKS,
     STYLE_VARIANTS,
     VARIANT_DESCRIPTIONS,
+    build_asset_filename,
     build_contrast_matrix,
+    filter_artworks_catalog,
     format_artwork_label,
     get_thumbnail_path,
     validate_custom_palette_input,
@@ -49,10 +54,12 @@ def _init_session_state() -> None:
         "api_url": DEFAULT_API_URL,
         "selected_artwork_id": 112626,
         "selected_variant": "NOCTURNE",
+        "generation_mode": "strict",
         "active_module": "Art Gallery",
         "gallery_page": 1,
         "gallery_limit": 12,
         "gallery_department": "Todos",
+        "gallery_accessibility": "all",
         "gallery_search": "",
         "render_cache": {},
         "prediction_result": None,
@@ -78,11 +85,13 @@ def _fetch_artworks_page(
     page: int,
     limit: int,
     department: str | None,
+    accessibility: str | None = None,
 ) -> dict[str, Any]:
     return PaletteForgeClient(base_url=api_url).list_artworks(
         page=page,
         limit=limit,
         department=department,
+        accessibility=accessibility,
     )
 
 
@@ -180,6 +189,19 @@ def _render_sidebar() -> str:
         st.session_state["selected_variant"] = variant
         st.caption(VARIANT_DESCRIPTIONS[variant])
 
+        mode = st.selectbox(
+            "Modo de generación",
+            GENERATION_MODES,
+            index=GENERATION_MODES.index(st.session_state["generation_mode"]),
+            format_func=lambda m: MODE_LABELS[m],
+            key="sidebar_mode_select",
+        )
+        st.session_state["generation_mode"] = mode
+        if mode == "strict":
+            st.caption("Strict: exige 5 colores exactos de la obra (>= 4.5:1).")
+        else:
+            st.caption("Flexible: conserva los 5 colores y habilita texto #000000/#FFFFFF si falta contraste.")
+
         st.markdown("**Colección curada (aprobada)**")
         for item in SHOWCASE_ARTWORKS:
             label = f"CMA {item['id']} · {item['variant']}"
@@ -246,7 +268,7 @@ def _render_art_gallery() -> None:
         }
     )
 
-    col_dept, col_search, col_limit = st.columns([2, 2, 1])
+    col_dept, col_acc, col_search, col_limit = st.columns([2, 2, 2, 1])
     with col_dept:
         dept_options = ["Todos", *departments]
         current_dept = st.session_state["gallery_department"]
@@ -254,6 +276,20 @@ def _render_art_gallery() -> None:
         chosen_dept = st.selectbox("Departamento", dept_options, index=dept_idx)
         if chosen_dept != st.session_state["gallery_department"]:
             st.session_state["gallery_department"] = chosen_dept
+            st.session_state["gallery_page"] = 1
+
+    with col_acc:
+        acc_keys = list(ACCESSIBILITY_FILTER_OPTIONS.keys())
+        current_acc = st.session_state["gallery_accessibility"]
+        acc_idx = acc_keys.index(current_acc) if current_acc in acc_keys else 0
+        chosen_acc = st.selectbox(
+            "Compatibilidad WCAG",
+            acc_keys,
+            index=acc_idx,
+            format_func=lambda k: ACCESSIBILITY_FILTER_OPTIONS[k],
+        )
+        if chosen_acc != st.session_state["gallery_accessibility"]:
+            st.session_state["gallery_accessibility"] = chosen_acc
             st.session_state["gallery_page"] = 1
 
     with col_search:
@@ -275,25 +311,23 @@ def _render_art_gallery() -> None:
             st.session_state["gallery_page"] = 1
 
     dept_filter = None if chosen_dept == "Todos" else chosen_dept
+    acc_filter = None if chosen_acc == "all" else chosen_acc
     needle = search_query.strip().lower()
 
     if needle:
         st.caption(
-            f"Alcance de búsqueda: filtro textual local sobre las {len(catalog)} obras "
+            f"Alcance de búsqueda: filtro global sobre las {len(catalog)} obras "
             "recuperadas desde GET /v1/artworks"
-            + (f" en departamento '{dept_filter}'." if dept_filter else ".")
+            + (f" en departamento '{dept_filter}'" if dept_filter else "")
+            + (f" ({ACCESSIBILITY_FILTER_OPTIONS[chosen_acc]})" if acc_filter else "")
+            + "."
         )
-        filtered = [
-            item
-            for item in catalog
-            if (dept_filter is None or (item.get("department") or "").strip().lower() == dept_filter.lower())
-            and (
-                needle in str(item.get("id", "")).lower()
-                or needle in str(item.get("title") or "").lower()
-                or needle in str(item.get("artist") or "").lower()
-                or needle in str(item.get("accession_number") or "").lower()
-            )
-        ]
+        filtered = filter_artworks_catalog(
+            catalog,
+            department=dept_filter,
+            accessibility=acc_filter,
+            search_query=search_query,
+        )
         total = len(filtered)
         page_items = filtered[:limit]
         if total > limit:
@@ -301,7 +335,13 @@ def _render_art_gallery() -> None:
     else:
         page = int(st.session_state["gallery_page"])
         try:
-            page_payload = _fetch_artworks_page(api_url, page=page, limit=limit, department=dept_filter)
+            page_payload = _fetch_artworks_page(
+                api_url,
+                page=page,
+                limit=limit,
+                department=dept_filter,
+                accessibility=acc_filter,
+            )
         except ApiClientError as exc:
             _render_api_error(exc, f"gallery_page_{page}")
             return
@@ -353,12 +393,20 @@ def _render_art_gallery() -> None:
                     year = item.get("creation_date_earliest")
                     year_str = str(year) if year is not None else "s/f"
                     dept_str = item.get("department") or "Sin departamento"
+                    wcag_ok = item.get("wcag_accessible")
+                    max_c = item.get("max_contrast_ratio")
+                    ratio_txt = f"{float(max_c):.2f}:1" if max_c is not None else "N/A"
+                    if wcag_ok:
+                        wcag_badge = f'<span class="pf-badge pf-badge-ok">Compatible estricta · {ratio_txt}</span>'
+                    else:
+                        wcag_badge = f'<span class="pf-badge pf-badge-warn">Requiere modo flexible · {ratio_txt}</span>'
                     st.markdown(
                         f'<div class="pf-gallery-meta">'
                         f'CMA {art_id} · {item.get("accession_number", "")}<br>'
                         f'{item.get("artist", "Unknown")}<br>'
                         f'{dept_str} · {year_str} · CC0'
-                        f'</div>',
+                        f'</div>'
+                        f'<div style="margin:6px 0 10px 0;">{wcag_badge}</div>',
                         unsafe_allow_html=True,
                     )
                     btn_label = "Seleccionada" if is_selected else "Seleccionar obra"
@@ -499,10 +547,12 @@ def _render_game_themes() -> None:
     art_id = int(palette_data["id"])
     accessible = bool(contrast_data["accessible"])
     max_ratio = float(contrast_data["max_ratio"])
+    mode = str(st.session_state["generation_mode"])
+    can_generate = accessible or (mode == "flexible")
 
     col_info, col_var = st.columns([2, 1])
     with col_info:
-        st.write(f"**Obra activa:** {format_artwork_label(palette_data)}")
+        st.write(f"**Obra activa:** {format_artwork_label(palette_data)} · **{MODE_LABELS[mode]}**")
         st.markdown(render_swatch_strip(palette_data["palette"]), unsafe_allow_html=True)
     with col_var:
         variant = st.selectbox(
@@ -513,9 +563,18 @@ def _render_game_themes() -> None:
         )
         st.session_state["selected_variant"] = variant
 
-    if not accessible:
-        st.error(
-            f"Generación estricta deshabilitada: el contraste máximo de esta paleta es {max_ratio:.2f}:1 (< 4.5:1)."
+    if not accessible and mode == "strict":
+        st.info(
+            f"La paleta de esta obra alcanza un contraste máximo de {max_ratio:.2f}:1 (< 4.5:1) y no es compatible "
+            "con la generación estricta de 5 colores. Puedes activar **Flexible — Creative Mode** o elegir otra obra en Art Gallery."
+        )
+        if st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_themes"):
+            st.session_state["generation_mode"] = "flexible"
+            st.rerun()
+    elif not accessible and mode == "flexible":
+        st.info(
+            f"Modo flexible activo (contraste original {max_ratio:.2f}:1): se conservan los 5 colores de la obra "
+            "y se habilita negro/blanco auxiliar exclusivamente en textos para garantizar >= 4.5:1."
         )
 
     client = _get_client()
@@ -523,48 +582,48 @@ def _render_game_themes() -> None:
 
     with col_title:
         st.markdown("**Title Screen (1920×1080)**")
-        title_key = f"theme_title:{art_id}:{variant}"
+        title_key = f"theme_title:{art_id}:{variant}:{mode}"
         if st.button(
             "Generar Title Screen",
             key="btn_gen_title",
-            disabled=not accessible,
+            disabled=not can_generate,
             use_container_width=True,
         ):
             _get_or_render_asset(
                 title_key,
-                lambda: client.get_theme_png(art_id, screen="title", variant=variant),
+                lambda: client.get_theme_png(art_id, screen="title", variant=variant, mode=mode),
             )
         title_bytes = st.session_state["render_cache"].get(title_key)
         if title_bytes:
-            st.image(title_bytes, caption=f"Title Screen · {variant}", use_container_width=True)
+            st.image(title_bytes, caption=f"Title Screen · {variant} ({mode})", use_container_width=True)
             st.download_button(
                 "Descargar Title PNG",
                 data=title_bytes,
-                file_name=f"paletteforge_{art_id}_{variant.lower()}_title.png",
+                file_name=build_asset_filename(art_id, variant, "title.png", mode=mode),
                 mime="image/png",
                 use_container_width=True,
             )
 
     with col_hud:
         st.markdown("**HUD Screen (1920×1080)**")
-        hud_key = f"theme_hud:{art_id}:{variant}"
+        hud_key = f"theme_hud:{art_id}:{variant}:{mode}"
         if st.button(
             "Generar HUD Screen",
             key="btn_gen_hud",
-            disabled=not accessible,
+            disabled=not can_generate,
             use_container_width=True,
         ):
             _get_or_render_asset(
                 hud_key,
-                lambda: client.get_theme_png(art_id, screen="hud", variant=variant),
+                lambda: client.get_theme_png(art_id, screen="hud", variant=variant, mode=mode),
             )
         hud_bytes = st.session_state["render_cache"].get(hud_key)
         if hud_bytes:
-            st.image(hud_bytes, caption=f"HUD Screen · {variant}", use_container_width=True)
+            st.image(hud_bytes, caption=f"HUD Screen · {variant} ({mode})", use_container_width=True)
             st.download_button(
                 "Descargar HUD PNG",
                 data=hud_bytes,
-                file_name=f"paletteforge_{art_id}_{variant.lower()}_hud.png",
+                file_name=build_asset_filename(art_id, variant, "hud.png", mode=mode),
                 mime="image/png",
                 use_container_width=True,
             )
@@ -587,13 +646,15 @@ def _render_game_asset_kit() -> None:
     art_id = int(palette_data["id"])
     accessible = bool(contrast_data["accessible"])
     max_ratio = float(contrast_data["max_ratio"])
+    mode = str(st.session_state["generation_mode"])
+    can_generate = accessible or (mode == "flexible")
 
     col_meta, col_var = st.columns([2, 1])
     with col_meta:
-        st.write(f"**Obra activa:** {format_artwork_label(palette_data)}")
+        st.write(f"**Obra activa:** {format_artwork_label(palette_data)} · **{MODE_LABELS[mode]}**")
         st.caption(
             f"Contraste máximo verificado: {max_ratio:.2f}:1 · "
-            f"Estado: {'Apto para generación estricta' if accessible else 'No apto (< 4.5:1)'}"
+            f"Estado: {'Apto para generación estricta' if accessible else 'Requiere modo flexible (< 4.5:1)'}"
         )
     with col_var:
         variant = st.selectbox(
@@ -604,26 +665,35 @@ def _render_game_asset_kit() -> None:
         )
         st.session_state["selected_variant"] = variant
 
-    if not accessible:
-        st.error(
-            f"Exportación de kit deshabilitada: ningún par de colores alcanza 4.5:1 (máximo {max_ratio:.2f}:1)."
+    if not accessible and mode == "strict":
+        st.info(
+            f"Exportación estricta deshabilitada: ningún par de los 5 colores alcanza 4.5:1 (máximo {max_ratio:.2f}:1). "
+            "Activa **Flexible — Creative Mode** para habilitar texto auxiliar accesible o selecciona otra obra."
+        )
+        if st.button("Activar Flexible — Creative Mode", key="btn_enable_flex_kit"):
+            st.session_state["generation_mode"] = "flexible"
+            st.rerun()
+    elif not accessible and mode == "flexible":
+        st.info(
+            f"Modo flexible activo (contraste original {max_ratio:.2f}:1): el manifiesto del ZIP registrará "
+            "los colores auxiliares empleados y conservará la paleta original de 5 colores."
         )
 
     client = _get_client()
 
-    zip_key = f"kit_zip:{art_id}:{variant}"
+    zip_key = f"kit_zip:{art_id}:{variant}:{mode}"
     col_zip_btn, col_zip_dl = st.columns(2)
     with col_zip_btn:
         if st.button(
             "Preparar paquete ZIP completo",
             key="btn_gen_zip",
             type="primary",
-            disabled=not accessible,
+            disabled=not can_generate,
             use_container_width=True,
         ):
             _get_or_render_asset(
                 zip_key,
-                lambda: client.get_assets_zip(art_id, variant=variant),
+                lambda: client.get_assets_zip(art_id, variant=variant, mode=mode),
             )
     with col_zip_dl:
         zip_bytes = st.session_state["render_cache"].get(zip_key)
@@ -631,7 +701,7 @@ def _render_game_asset_kit() -> None:
             st.download_button(
                 f"Descargar ZIP ({len(zip_bytes) / 1024:.1f} KB)",
                 data=zip_bytes,
-                file_name=f"paletteforge_{art_id}_{variant.lower()}_kit.zip",
+                file_name=build_asset_filename(art_id, variant, "kit.zip", mode=mode),
                 mime="application/zip",
                 use_container_width=True,
             )
@@ -642,7 +712,7 @@ def _render_game_asset_kit() -> None:
     cols = st.columns(3)
     for idx, kind in enumerate(("card", "loading", "components")):
         spec = ASSET_SPECS[kind]
-        asset_key = f"asset_{kind}:{art_id}:{variant}"
+        asset_key = f"asset_{kind}:{art_id}:{variant}:{mode}"
         with cols[idx]:
             with st.container(border=True):
                 st.markdown(f"**{spec['label']}**")
@@ -651,12 +721,12 @@ def _render_game_asset_kit() -> None:
                 if st.button(
                     f"Generar {spec['label']}",
                     key=f"btn_asset_{kind}",
-                    disabled=not accessible,
+                    disabled=not can_generate,
                     use_container_width=True,
                 ):
                     _get_or_render_asset(
                         asset_key,
-                        lambda k=kind: client.get_asset_png(art_id, kind=k, variant=variant),
+                        lambda k=kind: client.get_asset_png(art_id, kind=k, variant=variant, mode=mode),
                     )
                 asset_bytes = st.session_state["render_cache"].get(asset_key)
                 if asset_bytes:
@@ -664,7 +734,7 @@ def _render_game_asset_kit() -> None:
                     st.download_button(
                         f"Descargar {kind}.png",
                         data=asset_bytes,
-                        file_name=f"paletteforge_{art_id}_{variant.lower()}_{kind}.png",
+                        file_name=build_asset_filename(art_id, variant, f"{kind}.png", mode=mode),
                         mime="image/png",
                         use_container_width=True,
                     )

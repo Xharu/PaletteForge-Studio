@@ -9,6 +9,7 @@ from typing import Any
 import pandas as pd
 
 from app.config import ARTWORKS_CSV, CACHE_DIR, PALETTES_JSON
+from app.contrast import evaluate_palette_contrast
 
 
 def _clean_optional_str(value: Any) -> str | None:
@@ -42,6 +43,16 @@ class ArtworkRepository:
         }
         self._palettes_by_id: dict[int, dict[str, Any]] = palettes_by_id
         self.cache_dir: Path = Path(cache_dir)
+
+        for art in self._artworks:
+            pal_entry = self._palettes_by_id.get(int(art["id"]))
+            if pal_entry and pal_entry.get("palette"):
+                eval_res = evaluate_palette_contrast(pal_entry["palette"])
+                art["wcag_accessible"] = bool(eval_res["accessible"])
+                art["max_contrast_ratio"] = float(eval_res["max_ratio"])
+            else:
+                art["wcag_accessible"] = False
+                art["max_contrast_ratio"] = 0.0
 
     @classmethod
     def from_files(
@@ -87,6 +98,7 @@ class ArtworkRepository:
         page: int = 1,
         limit: int = 20,
         department: str | None = None,
+        accessibility: str | None = None,
     ) -> tuple[list[dict[str, Any]], int]:
         """Return stably ordered (by id) paginated artworks and filtered total count."""
         filtered = self._artworks
@@ -98,6 +110,13 @@ class ArtworkRepository:
                     for a in filtered
                     if (a.get("department") or "").strip().lower() == needle
                 ]
+
+        if accessibility is not None:
+            acc_mode = accessibility.strip().lower()
+            if acc_mode in ("compatible", "strict"):
+                filtered = [a for a in filtered if bool(a.get("wcag_accessible"))]
+            elif acc_mode in ("flexible", "incompatible"):
+                filtered = [a for a in filtered if not bool(a.get("wcag_accessible"))]
 
         total = len(filtered)
         start = (page - 1) * limit
