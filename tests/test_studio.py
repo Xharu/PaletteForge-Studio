@@ -222,3 +222,37 @@ def test_client_get_print_png_and_thumbnail_html(tmp_path: Path) -> None:
     assert "pf-thumb-box" in html_ok
     html_missing = render_gallery_thumbnail_html(None, alt="Missing")
     assert "Miniatura no disponible" in html_missing
+
+
+def test_client_accessibility_and_mode_parameters(monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib
+    import studio.client as client_mod
+
+    monkeypatch.setenv("PALETTEFORGE_API_URL", "https://paletteforge-api.onrender.com/")
+    reloaded = importlib.reload(client_mod)
+    assert reloaded.DEFAULT_API_URL == "https://paletteforge-api.onrender.com"
+
+    session = MagicMock(spec=requests.Session)
+    session.request.side_effect = [
+        _mock_response(200, json_data={"items": [], "page": 1, "limit": 12, "total": 160}),
+        _mock_response(200, content=b"\x89PNGflex"),
+        _mock_response(200, content=b"\x89PNGassetflex"),
+        _mock_response(200, content=b"PK\x03\x04flexzip"),
+    ]
+    client = reloaded.PaletteForgeClient(session=session)
+    res = client.list_artworks(page=1, limit=12, accessibility="flexible")
+    assert res["total"] == 160
+    assert session.request.call_args_list[0].kwargs["params"] == {
+        "page": 1,
+        "limit": 12,
+        "accessibility": "flexible",
+    }
+
+    assert client.get_theme_png(92844, screen="title", variant="NOCTURNE", mode="flexible") == b"\x89PNGflex"
+    assert session.request.call_args_list[1].kwargs["params"]["mode"] == "flexible"
+
+    assert client.get_asset_png(92844, kind="card", variant="ATLAS", mode="flexible") == b"\x89PNGassetflex"
+    assert session.request.call_args_list[2].kwargs["params"]["mode"] == "flexible"
+
+    assert client.get_assets_zip(92844, variant="ORBIT", mode="flexible") == b"PK\x03\x04flexzip"
+    assert session.request.call_args_list[3].kwargs["params"]["mode"] == "flexible"

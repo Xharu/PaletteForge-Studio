@@ -121,11 +121,14 @@ class PaletteForgeClient:
         page: int = 1,
         limit: int = 20,
         department: str | None = None,
+        accessibility: str | None = None,
     ) -> dict[str, Any]:
         """Fetch paginated artwork metadata from GET /v1/artworks."""
         params: dict[str, Any] = {"page": page, "limit": limit}
         if department and department.strip():
             params["department"] = department.strip()
+        if accessibility and accessibility.strip() and accessibility.strip().lower() != "all":
+            params["accessibility"] = accessibility.strip().lower()
         resp = self._request("GET", "/v1/artworks", params=params)
         return resp.json()
 
@@ -163,12 +166,13 @@ class PaletteForgeClient:
         artwork_id: int,
         screen: str = "title",
         variant: str = "NOCTURNE",
+        mode: str = "strict",
     ) -> bytes:
-        """Fetch strict 5-color game screen PNG (title or hud)."""
+        """Fetch game screen PNG (title or hud) in strict or flexible mode."""
         resp = self._request(
             "GET",
             f"/v1/artworks/{int(artwork_id)}/theme.png",
-            params={"screen": screen, "variant": variant},
+            params={"screen": screen, "variant": variant, "mode": mode},
             timeout=RENDER_TIMEOUT_SECONDS,
         )
         return resp.content
@@ -178,12 +182,13 @@ class PaletteForgeClient:
         artwork_id: int,
         kind: str,
         variant: str = "NOCTURNE",
+        mode: str = "strict",
     ) -> bytes:
-        """Fetch Game Asset Kit PNG (card, loading, components)."""
+        """Fetch Game Asset Kit PNG (card, loading, components) in strict or flexible mode."""
         resp = self._request(
             "GET",
             f"/v1/artworks/{int(artwork_id)}/assets/{kind}.png",
-            params={"variant": variant},
+            params={"variant": variant, "mode": mode},
             timeout=RENDER_TIMEOUT_SECONDS,
         )
         return resp.content
@@ -192,12 +197,13 @@ class PaletteForgeClient:
         self,
         artwork_id: int,
         variant: str = "NOCTURNE",
+        mode: str = "strict",
     ) -> bytes:
-        """Fetch deterministic Game Asset Kit ZIP bundle."""
+        """Fetch deterministic Game Asset Kit ZIP bundle in strict or flexible mode."""
         resp = self._request(
             "GET",
             f"/v1/artworks/{int(artwork_id)}/assets.zip",
-            params={"variant": variant},
+            params={"variant": variant, "mode": mode},
             timeout=RENDER_TIMEOUT_SECONDS,
         )
         return resp.content

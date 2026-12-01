@@ -12,6 +12,18 @@ DEFAULT_CACHE_DIR: Path = REPO_ROOT / "cache"
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
 STYLE_VARIANTS: tuple[str, ...] = ("NOCTURNE", "ATLAS", "ORBIT")
+GENERATION_MODES: tuple[str, ...] = ("strict", "flexible")
+
+MODE_LABELS: dict[str, str] = {
+    "strict": "Strict — Academic Mode",
+    "flexible": "Flexible — Creative Mode",
+}
+
+ACCESSIBILITY_FILTER_OPTIONS: dict[str, str] = {
+    "all": "Todas las obras",
+    "compatible": "Compatibles con videojuegos",
+    "flexible": "Requieren modo flexible",
+}
 
 VARIANT_DESCRIPTIONS: dict[str, str] = {
     "NOCTURNE": "Fantasía oscura, arquitectura gótica y reliquias (VESPERA: NOCTURNE).",
@@ -146,3 +158,46 @@ def validate_custom_palette_input(
                 )
 
     return len(errors) == 0, errors, normalized_colors
+
+
+def build_asset_filename(
+    artwork_id: int,
+    variant: str,
+    suffix: str,
+    mode: str = "strict",
+) -> str:
+    """Build differentiated download filename for strict vs flexible mode."""
+    mode_tag = "_flexible" if mode == "flexible" else ""
+    return f"paletteforge_{int(artwork_id)}_{variant.lower()}{mode_tag}_{suffix}"
+
+
+def filter_artworks_catalog(
+    items: list[dict[str, Any]],
+    *,
+    department: str | None = None,
+    accessibility: str | None = None,
+    search_query: str = "",
+) -> list[dict[str, Any]]:
+    """Filter full artwork catalog by department, WCAG accessibility, and search query."""
+    dept_needle = department.strip().lower() if department else ""
+    acc_mode = accessibility.strip().lower() if accessibility else "all"
+    needle = search_query.strip().lower()
+
+    results: list[dict[str, Any]] = []
+    for item in items:
+        if dept_needle and (item.get("department") or "").strip().lower() != dept_needle:
+            continue
+        is_acc = bool(item.get("wcag_accessible"))
+        if acc_mode in ("compatible", "strict") and not is_acc:
+            continue
+        if acc_mode in ("flexible", "incompatible") and is_acc:
+            continue
+        if needle and not (
+            needle in str(item.get("id", "")).lower()
+            or needle in str(item.get("title") or "").lower()
+            or needle in str(item.get("artist") or "").lower()
+            or needle in str(item.get("accession_number") or "").lower()
+        ):
+            continue
+        results.append(item)
+    return results

@@ -14,6 +14,10 @@ from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio, evaluate_palette_con
 
 StyleVariant = Literal["NOCTURNE", "ATLAS", "ORBIT"]
 ScreenKind = Literal["title", "hud"]
+GenerationMode = Literal["strict", "flexible"]
+
+AUX_BLACK: tuple[int, int, int] = (0, 0, 0)
+AUX_WHITE: tuple[int, int, int] = (255, 255, 255)
 
 POSTER_SIZE = (1240, 1754)
 SCREEN_SIZE = (1920, 1080)
@@ -50,6 +54,8 @@ class FunctionalRoles:
     text_on_surface_alt: tuple[int, int, int]
     text_on_primary: tuple[int, int, int]
     hex_map: dict[tuple[int, int, int], str]
+    generation_mode: GenerationMode = "strict"
+    auxiliary_colors: tuple[str, ...] = ()
 
     def to_hex(self, rgb: tuple[int, int, int]) -> str:
         """Return uppercase HEX for a palette RGB tuple."""
@@ -75,10 +81,19 @@ def resolve_functional_roles(
     palette: Sequence[dict[str, Any]],
     roles: dict[str, str] | None = None,
     min_ratio: float = MIN_TEXT_CONTRAST,
+    mode: GenerationMode = "strict",
 ) -> FunctionalRoles:
-    """Select strict functional UI roles from a 5-color palette with WCAG >= 4.5:1."""
+    """Select functional UI roles from a 5-color palette with WCAG >= 4.5:1.
+
+    In ``strict`` mode, only the 5 original palette colors are allowed and
+    ``PaletteContrastError`` is raised if no pair reaches ``min_ratio``.
+    In ``flexible`` mode, if the 5 colors alone cannot reach ``min_ratio``,
+    pure black (``#000000``) and/or white (``#FFFFFF``) are used exclusively
+    for text roles that need legibility while preserving the 5 original colors
+    for surfaces and ornaments.
+    """
     eval_res = evaluate_palette_contrast(palette, min_ratio=min_ratio)
-    if not eval_res["accessible"]:
+    if not eval_res["accessible"] and mode == "strict":
         raise PaletteContrastError(
             f"No palette color pair reaches WCAG {min_ratio:.1f}:1 "
             f"(max observed: {eval_res['max_ratio']:.2f}:1).",
@@ -102,6 +117,8 @@ def resolve_functional_roles(
     # Prefer semantic dark role as surface if it supports >= 4.5:1 text
     dark_rgb = hex_to_rgb.get((roles or {}).get("dark", "").upper())
     candidates = [c for c in rgbs if _valid_partners(c)]
+    if not candidates and mode == "flexible":
+        return _resolve_flexible_roles(rgbs, hex_map, hex_to_rgb, roles, min_ratio)
     if dark_rgb and dark_rgb in candidates:
         surface = dark_rgb
     else:
@@ -163,6 +180,79 @@ def resolve_functional_roles(
         text_on_surface_alt=text_on_surface_alt,
         text_on_primary=text_on_primary,
         hex_map=hex_map,
+        generation_mode=mode,
+        auxiliary_colors=(),
+    )
+
+
+def _resolve_flexible_roles(
+    rgbs: list[tuple[int, int, int]],
+    hex_map: dict[tuple[int, int, int], str],
+    hex_to_rgb: dict[str, tuple[int, int, int]],
+    roles: dict[str, str] | None,
+    min_ratio: float,
+) -> FunctionalRoles:
+    """Preserve original palette for surfaces/ornaments and fall back to #000000/#FFFFFF for text."""
+    dark_rgb = hex_to_rgb.get((roles or {}).get("dark", "").upper())
+    accent_rgb = hex_to_rgb.get((roles or {}).get("accent", "").upper())
+
+    surface = dark_rgb if dark_rgb else rgbs[0]
+    other_rgbs = [c for c in rgbs if c != surface]
+    surface_alt = (
+        min(other_rgbs, key=lambda c: contrast_ratio(surface, c))
+        if other_rgbs
+        else surface
+    )
+    primary_pool = [c for c in rgbs if c not in (surface, surface_alt)]
+    if accent_rgb and accent_rgb in primary_pool:
+        primary = accent_rgb
+    elif primary_pool:
+        primary = max(primary_pool, key=lambda c: contrast_ratio(surface, c))
+    else:
+        primary = surface_alt
+
+    used = {surface, surface_alt, primary}
+    remaining = [c for c in rgbs if c not in used]
+    ornament = accent_rgb if (accent_rgb and accent_rgb not in used) else (remaining[0] if remaining else primary)
+    remaining_alt = [c for c in remaining if c != ornament]
+    ornament_alt = remaining_alt[0] if remaining_alt else surface_alt
+
+    used_aux: list[str] = []
+    full_hex_map = dict(hex_map)
+
+    def _pick_text(bg: tuple[int, int, int]) -> tuple[tuple[int, int, int], tuple[int, int, int]]:
+        valid_orig = sorted(
+            [(c, contrast_ratio(bg, c)) for c in rgbs if c != bg and contrast_ratio(bg, c) >= min_ratio],
+            key=lambda item: -item[1],
+        )
+        if valid_orig:
+            primary_txt = valid_orig[0][0]
+            muted_txt = valid_orig[1][0] if len(valid_orig) > 1 else primary_txt
+            return primary_txt, muted_txt
+        aux = max((AUX_WHITE, AUX_BLACK), key=lambda cand: contrast_ratio(bg, cand))
+        aux_hex = f"#{aux[0]:02X}{aux[1]:02X}{aux[2]:02X}"
+        full_hex_map[aux] = aux_hex
+        if aux_hex not in used_aux:
+            used_aux.append(aux_hex)
+        return aux, aux
+
+    text_on_surface, text_muted_on_surface = _pick_text(surface)
+    text_on_surface_alt, _ = _pick_text(surface_alt)
+    text_on_primary, _ = _pick_text(primary)
+
+    return FunctionalRoles(
+        surface=surface,
+        surface_alt=surface_alt,
+        primary=primary,
+        ornament=ornament,
+        ornament_alt=ornament_alt,
+        text_on_surface=text_on_surface,
+        text_muted_on_surface=text_muted_on_surface,
+        text_on_surface_alt=text_on_surface_alt,
+        text_on_primary=text_on_primary,
+        hex_map=full_hex_map,
+        generation_mode="flexible",
+        auxiliary_colors=tuple(used_aux),
     )
 
 
@@ -905,9 +995,10 @@ def render_title_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
-    """Render a strict 5-color 1920x1080 title screen with variant-distinct composition."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    """Render a 1920x1080 title screen with variant-distinct composition."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -1169,9 +1260,10 @@ def render_hud_screen(
     artwork: dict[str, Any],
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
+    mode: GenerationMode = "strict",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
-    """Render a strict 5-color 1920x1080 HUD screen keeping center clear."""
-    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
+    """Render a 1920x1080 HUD screen keeping center clear."""
+    roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"), mode=mode)
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
     audit: list[ContrastEntry] = []
@@ -1616,9 +1708,10 @@ def save_png_atomic(img: Image.Image, dest_path: os.PathLike | str) -> None:
 def verify_strict_palette_pixels(
     img: Image.Image,
     palette: Sequence[dict[str, Any]],
+    allowed_extra_rgbs: Sequence[tuple[int, int, int]] = (),
 ) -> set[tuple[int, int, int]]:
-    """Return any RGB colors found in opaque pixels that are NOT in the 5-color palette."""
-    allowed = {_rgb_tuple(item["rgb"]) for item in palette}
+    """Return any RGB colors found in opaque pixels that are NOT in the allowed palette."""
+    allowed = {_rgb_tuple(item["rgb"]) for item in palette} | set(allowed_extra_rgbs)
     if img.mode == "RGBA":
         pixels = img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()
         present = {

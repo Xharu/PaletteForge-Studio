@@ -26,6 +26,7 @@ from app.print_poster import (
     render_print_poster,
 )
 from app.render import (
+    GenerationMode,
     PaletteContrastError,
     StyleVariant,
     image_to_png_bytes,
@@ -156,9 +157,18 @@ def list_artworks(
     page: int = Query(1, ge=1, description="1-based page index"),
     limit: int = Query(20, ge=1, le=50, description="Items per page (1..50)"),
     department: str | None = Query(None, description="Exact department filter (case-insensitive)"),
+    accessibility: Literal["all", "compatible", "flexible"] | None = Query(
+        None,
+        description="Optional WCAG 4.5:1 strict compatibility filter (all, compatible, flexible)",
+    ),
 ) -> ArtworkListResponse:
     repo: ArtworkRepository = request.app.state.repo
-    items, total = repo.list_artworks(page=page, limit=limit, department=department)
+    items, total = repo.list_artworks(
+        page=page,
+        limit=limit,
+        department=department,
+        accessibility=accessibility,
+    )
     return ArtworkListResponse(
         items=[ArtworkSummary(**item) for item in items],
         page=page,
@@ -241,14 +251,15 @@ def get_artwork_theme_png(
     artwork_id: int,
     screen: Literal["title", "hud"] = Query("title", description="Screen kind: title or hud"),
     variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
     artwork, palette = _get_artwork_and_palette(repo, artwork_id)
     try:
         if screen == "title":
-            img, _, _ = render_title_screen(artwork, palette, variant=variant)
+            img, _, _ = render_title_screen(artwork, palette, variant=variant, mode=mode)
         else:
-            img, _, _ = render_hud_screen(artwork, palette, variant=variant)
+            img, _, _ = render_hud_screen(artwork, palette, variant=variant, mode=mode)
     except PaletteContrastError as exc:
         raise ApiError(
             status_code=422,
@@ -292,16 +303,17 @@ def get_artwork_asset_png(
     artwork_id: int,
     kind: AssetKind,
     variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
     artwork, palette = _get_artwork_and_palette(repo, artwork_id)
     try:
         if kind == "card":
-            img, _, _ = render_inventory_card(artwork, palette, variant=variant)
+            img, _, _ = render_inventory_card(artwork, palette, variant=variant, mode=mode)
         elif kind == "loading":
-            img, _, _ = render_loading_screen(artwork, palette, variant=variant)
+            img, _, _ = render_loading_screen(artwork, palette, variant=variant, mode=mode)
         else:
-            img, _, _, _ = render_components_atlas(artwork, palette, variant=variant)
+            img, _, _, _ = render_components_atlas(artwork, palette, variant=variant, mode=mode)
     except PaletteContrastError as exc:
         raise ApiError(
             status_code=422,
@@ -332,11 +344,12 @@ def get_artwork_assets_zip(
     request: Request,
     artwork_id: int,
     variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
     artwork, palette = _get_artwork_and_palette(repo, artwork_id)
     try:
-        bundle = build_asset_kit_bundle(artwork, palette, variant=variant)
+        bundle = build_asset_kit_bundle(artwork, palette, variant=variant, mode=mode)
     except PaletteContrastError as exc:
         raise ApiError(
             status_code=422,
@@ -350,7 +363,8 @@ def get_artwork_assets_zip(
             ],
         ) from exc
 
-    filename = f"paletteforge_{artwork_id}_{variant.lower()}_kit.zip"
+    suffix = "kit.zip" if mode == "strict" else "flexible_kit.zip"
+    filename = f"paletteforge_{artwork_id}_{variant.lower()}_{suffix}"
     return Response(
         content=bundle["zip_bytes"],
         media_type="application/zip",
