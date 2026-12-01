@@ -24,9 +24,9 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 - [ ] D3 lifespan una sola carga, /docs esquemas y respuestas, >=8 pytest TestClient.
 - [ ] D4 Evidencias S01–S09 reales y legibles.
 ## E — 18 pts
-- [ ] E1 Poster vertical con obra completa, metadatos, muestras HEX y %, créditos.
-- [ ] E2 Title y HUD únicamente con colores exactos de la paleta; texto >=4.5:1.
-- [ ] E3 Tres obras de estilos distintos, 9 PNG mínimo, montaje y tabla contraste S12.
+- [x] E1 Poster vertical con obra completa, metadatos, muestras HEX y %, créditos.
+- [x] E2 Title y HUD únicamente con colores exactos de la paleta; texto >=4.5:1.
+- [x] E3 Tres obras de estilos distintos, 9 PNG mínimo, montaje y tabla contraste S12.
 - [ ] E4 Justificación artística 1 párrafo por obra, legibilidad comprobada.
 ## F — 10 pts
 - [ ] F1 README reproducible desde carpeta limpia (rehidratación sin caché), versión y comandos.
