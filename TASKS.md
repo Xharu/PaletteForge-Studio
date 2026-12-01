@@ -2,10 +2,10 @@
 Marcar solo si se verificó. Esta lista no calcula una nota docente.
 
 ## A — 8 pts
-- [ ] A1 Consulta paginada limit/skip, timeout, raise_for_status, campos exactos.
-- [ ] A2 >=150 pinturas con imagen válida, CC0 comprobado por registro, sin duplicados.
-- [ ] A3 artworks.csv completo (id, accesión, título, artista, año, departamento, cultura, URL; licencia adicional).
-- [ ] A4 Caché local sin redescarga, máximo 6 hilos, créditos completos, fallos registrados.
+- [x] A1 Consulta paginada limit/skip, timeout, raise_for_status, campos exactos.
+- [x] A2 >=150 pinturas con imagen válida, CC0 comprobado por registro, sin duplicados.
+- [x] A3 artworks.csv completo (id, accesión, título, artista, año, departamento, cultura, URL; licencia adicional).
+- [x] A4 Caché local sin redescarga, máximo 6 hilos, créditos completos, fallos registrados.
 ## B — 12 pts
 - [ ] B1 K-means RGB k=5, ancho ≈80, semilla 42, shares ordenados.
 - [ ] B2 features.csv: RGB HSV share de 5 colores + mean_s mean_v std_v, 38 columnas de features.
