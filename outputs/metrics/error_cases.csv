@@ -1,0 +1,11 @@
+problem,id,title,artist,actual,predicted,detail
+regression,128074,Café Wepler,"Édouard Vuillard (French, 1868–1940)",1908,1564.7,abs_error=343.3 years
+regression,113164,A Bridal Couple,Unknown,1465,1740.2,abs_error=275.2 years
+regression,129220,The Mass of Saint Gregory,"Hans Baldung (German, 1484/85–1545)",1511,1782.9,abs_error=271.9 years
+regression,148301,The Birth and Naming of John the Baptist,"Juan de Flandes (Netherlandish, c. 1460–1519)",1496,1756.4,abs_error=260.4 years
+regression,141220,Calvary with a Carthusian Monk,"Jean de Beaumetz (French, c. 1335–1396)",1389,1640.3,abs_error=251.3 years
+classification,172784,White Flower,"Georgia O'Keeffe (American, 1887–1986)",American Painting and Sculpture,Japanese Art,top_prob=0.9894
+classification,153374,"King Bana in his court, from an Usha-Aniruddha",Unknown,Other,Japanese Art,top_prob=0.8666
+classification,172828,Holiday on the Hudson,"George Luks (American, 1866–1933)",American Painting and Sculpture,Modern European Painting and Sculpture,top_prob=0.8059
+classification,128459,The Beach at Sumiyoshi from the Tales of Ise,"Tawaraya Sōtatsu (Japanese, c. 1570–c. 1640)",Japanese Art,Medieval Art,top_prob=0.7475
+classification,142384,Predella Panel from an Altarpiece: St. Catherine of Siena Invested with the Dominican Habit,"Giovanni di Paolo (Italian, c. 1403–1482)",Medieval Art,Japanese Art,top_prob=0.7467

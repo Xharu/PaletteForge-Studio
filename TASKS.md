@@ -12,12 +12,12 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 - [x] B3 Roles dark/light/accent explícitos, prueba de equivalencia con entrada API.
 - [x] B4 Justificación de k, limitación de promedio y aproximación global ponderada; notebook con salidas.
 ## C — 20 pts
-- [ ] C1 Rango regresión justificado, clasificación >=20/Other, conteos y factibilidad.
-- [ ] C2 Split 80/20, semilla 42, stratify clasificación; CV 5 folds solo train, sin leakage.
-- [ ] C3 DummyRegressor, LinearRegression + scaler, RandomForestRegressor; R² y MAE.
-- [ ] C4 DummyClassifier, LogisticRegression + scaler, RandomForestClassifier; accuracy y macro-F1.
+- [x] C1 Rango regresión justificado, clasificación >=20/Other, conteos y factibilidad.
+- [x] C2 Split 80/20, semilla 42, stratify clasificación; CV 5 folds solo train, sin leakage.
+- [x] C3 DummyRegressor, LinearRegression + scaler, RandomForestRegressor; R² y MAE.
+- [x] C4 DummyClassifier, LogisticRegression + scaler, RandomForestClassifier; accuracy y macro-F1.
 - [ ] C5 Tabla 6 modelos, test + media/std CV, real vs predicho, confusión; S10/S11.
-- [ ] C6 Selección predefinida, 2 joblib y 2 meta JSON; versiones y features, error concreto y análisis.
+- [x] C6 Selección predefinida, 2 joblib y 2 meta JSON; versiones y features, error concreto y análisis.
 ## D — 17 pts
 - [ ] D1 GET artworks (paginación/filter/limit), palette JSON, palette.png, theme.png title/hud, POST predictions.
 - [ ] D2 Pydantic 5 HEX/5 shares/finite/suma/limit; errores únicos 404/422 con details.

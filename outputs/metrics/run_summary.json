@@ -1,0 +1,203 @@
+{
+  "dataset_info": {
+    "total_joined": 400,
+    "dataset_hash": "245fbad66371e13352ce3faaefa47ba7e8818727d8384506ae29e8cf1488c993"
+  },
+  "regression_stats": {
+    "total_before_filter": 400,
+    "excluded_null_year": 0,
+    "excluded_out_of_range": 30,
+    "retained_count": 370,
+    "training_range": [
+      1300,
+      1950
+    ],
+    "observed_min_year": -300,
+    "observed_max_year": 1929
+  },
+  "classification_stats": {
+    "raw_department_counts": {
+      "European Painting and Sculpture": 114,
+      "Modern European Painting and Sculpture": 90,
+      "American Painting and Sculpture": 66,
+      "Medieval Art": 46,
+      "Chinese Art": 32,
+      "Japanese Art": 27,
+      "Indian and Southeast Asian Art": 17,
+      "Korean Art": 6,
+      "Art of the Americas": 1,
+      "Egyptian and Ancient Near Eastern Art": 1
+    },
+    "grouped_class_counts": {
+      "European Painting and Sculpture": 114,
+      "Modern European Painting and Sculpture": 90,
+      "American Painting and Sculpture": 66,
+      "Medieval Art": 46,
+      "Chinese Art": 32,
+      "Japanese Art": 27,
+      "Other": 25
+    },
+    "min_class_count_threshold": 20,
+    "class_labels": [
+      "American Painting and Sculpture",
+      "Chinese Art",
+      "European Painting and Sculpture",
+      "Japanese Art",
+      "Medieval Art",
+      "Modern European Painting and Sculpture",
+      "Other"
+    ]
+  },
+  "selected_regression_model": "RandomForestRegressor",
+  "regression_selection_reason": "Selected RandomForestRegressor (CV MAE=123.08 vs LinearRegression=135.97; relative improvement=10.47% > 5%).",
+  "baseline_outperforms_regression": false,
+  "selected_classification_model": "LogisticRegression",
+  "classification_selection_reason": "Selected LogisticRegression (CV macro-F1=0.3394 vs RandomForest=0.3514; abs diff=0.0120 <= 0.02 or simpler model better).",
+  "baseline_outperforms_classification": false,
+  "comparison": [
+    {
+      "problem": "regression",
+      "model": "DummyRegressor",
+      "selected": false,
+      "primary_metric_name": "MAE",
+      "cv_primary_mean": 139.9843,
+      "cv_primary_std": 9.7498,
+      "test_primary": 143.6333,
+      "secondary_metric_name": "R2",
+      "cv_secondary_mean": -0.0048,
+      "cv_secondary_std": 0.0025,
+      "test_secondary": -0.0057
+    },
+    {
+      "problem": "regression",
+      "model": "LinearRegression",
+      "selected": false,
+      "primary_metric_name": "MAE",
+      "cv_primary_mean": 135.9744,
+      "cv_primary_std": 7.9039,
+      "test_primary": 132.8238,
+      "secondary_metric_name": "R2",
+      "cv_secondary_mean": -0.048,
+      "cv_secondary_std": 0.0823,
+      "test_secondary": 0.0289
+    },
+    {
+      "problem": "regression",
+      "model": "RandomForestRegressor",
+      "selected": true,
+      "primary_metric_name": "MAE",
+      "cv_primary_mean": 123.0833,
+      "cv_primary_std": 7.8817,
+      "test_primary": 129.8476,
+      "secondary_metric_name": "R2",
+      "cv_secondary_mean": 0.1634,
+      "cv_secondary_std": 0.0665,
+      "test_secondary": 0.1337
+    },
+    {
+      "problem": "classification",
+      "model": "DummyClassifier",
+      "selected": false,
+      "primary_metric_name": "macro_f1",
+      "cv_primary_mean": 0.0633,
+      "cv_primary_std": 0.0011,
+      "test_primary": 0.0638,
+      "secondary_metric_name": "accuracy",
+      "cv_secondary_mean": 0.2844,
+      "cv_secondary_std": 0.0062,
+      "test_secondary": 0.2875
+    },
+    {
+      "problem": "classification",
+      "model": "LogisticRegression",
+      "selected": true,
+      "primary_metric_name": "macro_f1",
+      "cv_primary_mean": 0.3394,
+      "cv_primary_std": 0.0378,
+      "test_primary": 0.2687,
+      "secondary_metric_name": "accuracy",
+      "cv_secondary_mean": 0.3844,
+      "cv_secondary_std": 0.051,
+      "test_secondary": 0.375
+    },
+    {
+      "problem": "classification",
+      "model": "RandomForestClassifier",
+      "selected": false,
+      "primary_metric_name": "macro_f1",
+      "cv_primary_mean": 0.3514,
+      "cv_primary_std": 0.0743,
+      "test_primary": 0.4247,
+      "secondary_metric_name": "accuracy",
+      "cv_secondary_mean": 0.4469,
+      "cv_secondary_std": 0.063,
+      "test_secondary": 0.5125
+    }
+  ],
+  "sample_error_cases": [
+    {
+      "problem": "regression",
+      "id": 128074,
+      "title": "Café Wepler",
+      "artist": "Édouard Vuillard (French, 1868–1940)",
+      "actual": "1908",
+      "predicted": "1564.7",
+      "detail": "abs_error=343.3 years"
+    },
+    {
+      "problem": "regression",
+      "id": 113164,
+      "title": "A Bridal Couple",
+      "artist": "Unknown",
+      "actual": "1465",
+      "predicted": "1740.2",
+      "detail": "abs_error=275.2 years"
+    },
+    {
+      "problem": "regression",
+      "id": 129220,
+      "title": "The Mass of Saint Gregory",
+      "artist": "Hans Baldung (German, 1484/85–1545)",
+      "actual": "1511",
+      "predicted": "1782.9",
+      "detail": "abs_error=271.9 years"
+    },
+    {
+      "problem": "regression",
+      "id": 148301,
+      "title": "The Birth and Naming of John the Baptist",
+      "artist": "Juan de Flandes (Netherlandish, c. 1460–1519)",
+      "actual": "1496",
+      "predicted": "1756.4",
+      "detail": "abs_error=260.4 years"
+    },
+    {
+      "problem": "regression",
+      "id": 141220,
+      "title": "Calvary with a Carthusian Monk",
+      "artist": "Jean de Beaumetz (French, c. 1335–1396)",
+      "actual": "1389",
+      "predicted": "1640.3",
+      "detail": "abs_error=251.3 years"
+    },
+    {
+      "problem": "classification",
+      "id": 172784,
+      "title": "White Flower",
+      "artist": "Georgia O'Keeffe (American, 1887–1986)",
+      "actual": "American Painting and Sculpture",
+      "predicted": "Japanese Art",
+      "detail": "top_prob=0.9894"
+    }
+  ],
+  "artifacts": {
+    "year_regressor": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\models\\year_regressor.joblib",
+    "year_regressor_meta": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\models\\year_regressor_meta.json",
+    "department_classifier": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\models\\department_classifier.joblib",
+    "department_classifier_meta": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\models\\department_classifier_meta.json",
+    "model_comparison_csv": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\metrics\\model_comparison.csv",
+    "real_vs_predicted_png": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\metrics\\real_vs_predicted.png",
+    "confusion_matrix_png": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\metrics\\confusion_matrix.png",
+    "error_cases_csv": "P:\\IA\\proyecto final\\PaletteForge_Studio_Starter\\PaletteForge_Studio\\outputs\\metrics\\error_cases.csv"
+  }
+}

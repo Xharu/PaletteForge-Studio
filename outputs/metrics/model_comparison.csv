@@ -1,0 +1,7 @@
+problem,model,selected,primary_metric_name,cv_primary_mean,cv_primary_std,test_primary,secondary_metric_name,cv_secondary_mean,cv_secondary_std,test_secondary
+regression,DummyRegressor,False,MAE,139.9843,9.7498,143.6333,R2,-0.0048,0.0025,-0.0057
+regression,LinearRegression,False,MAE,135.9744,7.9039,132.8238,R2,-0.048,0.0823,0.0289
+regression,RandomForestRegressor,True,MAE,123.0833,7.8817,129.8476,R2,0.1634,0.0665,0.1337
+classification,DummyClassifier,False,macro_f1,0.0633,0.0011,0.0638,accuracy,0.2844,0.0062,0.2875
+classification,LogisticRegression,True,macro_f1,0.3394,0.0378,0.2687,accuracy,0.3844,0.051,0.375
+classification,RandomForestClassifier,False,macro_f1,0.3514,0.0743,0.4247,accuracy,0.4469,0.063,0.5125

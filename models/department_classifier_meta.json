@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "model_name": "LogisticRegression",
+  "feature_names": [
+    "c0_r",
+    "c0_g",
+    "c0_b",
+    "c0_h",
+    "c0_s",
+    "c0_v",
+    "c0_share",
+    "c1_r",
+    "c1_g",
+    "c1_b",
+    "c1_h",
+    "c1_s",
+    "c1_v",
+    "c1_share",
+    "c2_r",
+    "c2_g",
+    "c2_b",
+    "c2_h",
+    "c2_s",
+    "c2_v",
+    "c2_share",
+    "c3_r",
+    "c3_g",
+    "c3_b",
+    "c3_h",
+    "c3_s",
+    "c3_v",
+    "c3_share",
+    "c4_r",
+    "c4_g",
+    "c4_b",
+    "c4_h",
+    "c4_s",
+    "c4_v",
+    "c4_share",
+    "mean_s",
+    "mean_v",
+    "std_v"
+  ],
+  "feature_version": "1.0",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.12.10",
+  "random_state": 42,
+  "selection_rule": "Select non-dummy model with highest 5-fold CV macro-F1 on train; prefer LogisticRegression if absolute macro-F1 difference <= 0.02.",
+  "selection_reason": "Selected LogisticRegression (CV macro-F1=0.3394 vs RandomForest=0.3514; abs diff=0.0120 <= 0.02 or simpler model better).",
+  "train_count": 320,
+  "test_count": 80,
+  "cv_metrics": {
+    "macro_f1": {
+      "mean": 0.33940410192109133,
+      "std": 0.03777247307201749
+    },
+    "accuracy": {
+      "mean": 0.384375,
+      "std": 0.050967207594687786
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.375,
+    "macro_f1": 0.2686943352625415
+  },
+  "dataset_hash": "245fbad66371e13352ce3faaefa47ba7e8818727d8384506ae29e8cf1488c993",
+  "class_labels": [
+    "American Painting and Sculpture",
+    "Chinese Art",
+    "European Painting and Sculpture",
+    "Japanese Art",
+    "Medieval Art",
+    "Modern European Painting and Sculpture",
+    "Other"
+  ],
+  "baseline_outperforms_selected": false
+}

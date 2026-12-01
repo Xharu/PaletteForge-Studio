@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "model_name": "RandomForestRegressor",
+  "feature_names": [
+    "c0_r",
+    "c0_g",
+    "c0_b",
+    "c0_h",
+    "c0_s",
+    "c0_v",
+    "c0_share",
+    "c1_r",
+    "c1_g",
+    "c1_b",
+    "c1_h",
+    "c1_s",
+    "c1_v",
+    "c1_share",
+    "c2_r",
+    "c2_g",
+    "c2_b",
+    "c2_h",
+    "c2_s",
+    "c2_v",
+    "c2_share",
+    "c3_r",
+    "c3_g",
+    "c3_b",
+    "c3_h",
+    "c3_s",
+    "c3_v",
+    "c3_share",
+    "c4_r",
+    "c4_g",
+    "c4_b",
+    "c4_h",
+    "c4_s",
+    "c4_v",
+    "c4_share",
+    "mean_s",
+    "mean_v",
+    "std_v"
+  ],
+  "feature_version": "1.0",
+  "sklearn_version": "1.9.1",
+  "python_version": "3.12.10",
+  "random_state": 42,
+  "selection_rule": "Select non-dummy model with lowest 5-fold CV MAE on train; prefer LinearRegression if relative MAE difference <= 5%.",
+  "selection_reason": "Selected RandomForestRegressor (CV MAE=123.08 vs LinearRegression=135.97; relative improvement=10.47% > 5%).",
+  "train_count": 296,
+  "test_count": 74,
+  "cv_metrics": {
+    "mae": {
+      "mean": 123.08334538606405,
+      "std": 7.881687339597251
+    },
+    "r2": {
+      "mean": 0.16335461495704,
+      "std": 0.06654348848196999
+    }
+  },
+  "test_metrics": {
+    "r2": 0.1337467594891003,
+    "mae": 129.8476126126126
+  },
+  "dataset_hash": "245fbad66371e13352ce3faaefa47ba7e8818727d8384506ae29e8cf1488c993",
+  "training_range": [
+    1300,
+    1950
+  ],
+  "baseline_outperforms_selected": false
+}
