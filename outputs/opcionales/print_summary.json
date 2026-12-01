@@ -1,0 +1,60 @@
+{
+  "posters": [
+    {
+      "artwork_id": 112626,
+      "variant": "NOCTURNE",
+      "title": "The Supper at Emmaus",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "dpi": [
+        300,
+        300
+      ],
+      "text_elements": 22,
+      "min_contrast_ratio": 6.3651,
+      "all_pass_aa": true,
+      "output_path": "P:/IA/proyecto final/PaletteForge_Studio_Starter/PaletteForge_Studio/outputs/opcionales/print/112626_nocturne_print.png"
+    },
+    {
+      "artwork_id": 141168,
+      "variant": "ATLAS",
+      "title": "Panoramic View of the Alps, Les Dents du Midi",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "dpi": [
+        300,
+        300
+      ],
+      "text_elements": 26,
+      "min_contrast_ratio": 6.0857,
+      "all_pass_aa": true,
+      "output_path": "P:/IA/proyecto final/PaletteForge_Studio_Starter/PaletteForge_Studio/outputs/opcionales/print/141168_atlas_print.png"
+    },
+    {
+      "artwork_id": 135420,
+      "variant": "ORBIT",
+      "title": "Morning Glory with Black",
+      "dimensions": [
+        2480,
+        3508
+      ],
+      "dpi": [
+        300,
+        300
+      ],
+      "text_elements": 21,
+      "min_contrast_ratio": 8.8011,
+      "all_pass_aa": true,
+      "output_path": "P:/IA/proyecto final/PaletteForge_Studio_Starter/PaletteForge_Studio/outputs/opcionales/print/135420_orbit_print.png"
+    }
+  ],
+  "montage_path": "P:/IA/proyecto final/PaletteForge_Studio_Starter/PaletteForge_Studio/outputs/opcionales/print_montage.png",
+  "contrast_report_csv": "P:/IA/proyecto final/PaletteForge_Studio_Starter/PaletteForge_Studio/outputs/opcionales/print_contrast_report.csv",
+  "total_text_elements": 69,
+  "min_contrast_ratio": 6.0857,
+  "all_pass_aa": true
+}

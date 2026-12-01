@@ -226,3 +226,22 @@ def test_openapi_docs_and_five_mandatory_routes(api_client: TestClient) -> None:
     assert optional_asset_paths.issubset(schema_paths)
     assert "image/png" in schema["paths"]["/v1/artworks/{artwork_id}/palette.png"]["get"]["responses"]["200"]["content"]
     assert "image/png" in schema["paths"]["/v1/artworks/{artwork_id}/theme.png"]["get"]["responses"]["200"]["content"]
+    assert "image/png" in schema["paths"]["/v1/artworks/{artwork_id}/print.png"]["get"]["responses"]["200"]["content"]
+
+
+def test_print_png_endpoint_returns_a4_300dpi(api_client: TestClient) -> None:
+    resp = api_client.get("/v1/artworks/112626/print.png?variant=NOCTURNE")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"] == "image/png"
+    with Image.open(io.BytesIO(resp.content)) as img:
+        assert img.size == (2480, 3508)
+        dpi_x, dpi_y = img.info.get("dpi", (0, 0))
+        assert abs(dpi_x - 300.0) < 1.0
+        assert abs(dpi_y - 300.0) < 1.0
+
+
+def test_print_png_unknown_artwork_404(api_client: TestClient) -> None:
+    resp = api_client.get("/v1/artworks/999999999/print.png")
+    assert resp.status_code == 404
+    body = resp.json()
+    assert body["error"]["code"] == "ARTWORK_NOT_FOUND"

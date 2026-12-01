@@ -20,6 +20,11 @@ from app.assets import (
     render_loading_screen,
 )
 from app.models_service import ModelsService
+from app.print_poster import (
+    PRINT_DPI,
+    image_to_png_bytes_dpi,
+    render_print_poster,
+)
 from app.render import (
     PaletteContrastError,
     StyleVariant,
@@ -364,3 +369,48 @@ def get_artwork_contrast(request: Request, artwork_id: int) -> ArtworkContrastRe
     _, palette = _get_artwork_and_palette(repo, artwork_id)
     report = build_contrast_report(artwork_id, palette)
     return ArtworkContrastResponse(**report)
+
+
+@app.get(
+    "/v1/artworks/{artwork_id}/print.png",
+    response_class=Response,
+    responses={
+        200: {"content": {"image/png": {}}, "description": "A4 300 DPI editorial print poster PNG (2480x3508)"},
+        404: {"model": ErrorResponse},
+        503: {"model": ErrorResponse},
+    },
+    summary="Render high-resolution A4 300 DPI editorial print poster PNG (2480x3508)",
+)
+def get_artwork_print_png(
+    request: Request,
+    artwork_id: int,
+    variant: StyleVariant = Query("NOCTURNE", description="Editorial print style variant"),
+) -> Response:
+    repo: ArtworkRepository = request.app.state.repo
+    artwork, palette = _get_artwork_and_palette(repo, artwork_id)
+    img_path = repo.get_cached_image_path(artwork_id)
+    if not img_path.exists():
+        raise ApiError(
+            status_code=503,
+            code="CACHE_UNAVAILABLE",
+            message=(
+                f"Cached image for artwork {artwork_id} is unavailable. "
+                "Run scripts/hydrate_cache.py to restore local cache."
+            ),
+        )
+    try:
+        with Image.open(img_path) as src_img:
+            poster_img, _ = render_print_poster(artwork, palette, src_img, variant=variant)
+    except (OSError, UnidentifiedImageError) as exc:
+        raise ApiError(
+            status_code=503,
+            code="CACHE_UNAVAILABLE",
+            message=f"Cached image for artwork {artwork_id} could not be read.",
+        ) from exc
+
+    filename = f"paletteforge_{artwork_id}_{variant.lower()}_print_a4.png"
+    return Response(
+        content=image_to_png_bytes_dpi(poster_img, PRINT_DPI),
+        media_type="image/png",
+        headers={"Content-Disposition": f'inline; filename="{filename}"'},
+    )

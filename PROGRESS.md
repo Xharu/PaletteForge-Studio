@@ -1,51 +1,22 @@
 # Estado de desarrollo
-- Estado: Fase 06 (Creative Studio 6 — Game Asset Kit) implementada; pendiente de validación local (`pytest`, `generate_asset_kits`) y revisión visual humana.
-- Fase activa: 06_asset_kit (pendiente verificación local) -> siguiente: 07_studio.
-- Último resultado verificado: Fase 05 (`40 passed in 6.54s`). En Fase 06 se implementaron `app/assets.py`, `scripts/generate_asset_kits.py`, `tests/test_assets.py` y las rutas `/v1/artworks/{id}/assets/{kind}.png`, `/assets.zip` y `/contrast` en `app/main.py` y `app/schemas.py` (sin ejecutar aún por restricción de pruebas locales).
-- Próximo prompt: prompts/07_studio.md (tras validación local y revisión visual de 06).
-- Modelos disponibles/cuota: no aplica en fase 05.
-- Decisiones iniciales: arquitectura modular local; opcionales 6, 8 y 10; 300–600 obras como objetivo flexible, mínimo 150; dirección artística sobria, assets PNG por Pillow.
-- Bloqueos: ninguno (quedan pendientes capturas reales `S01`–`S12` en `evidencias/`).
+- Estado: Fase 07 (Streamlit Studio) cerrada funcionalmente (`57 passed, 1 warning in 13.30s` y 7 comprobaciones manuales confirmadas por usuario). Fase 08 (Creative Studio 10 — Print Studio A4 300 DPI) implementada, pendiente de generación local de muestras, suite completa y revisión visual.
+- Fase activa: `08_print` (implementada, pendiente validación local) -> siguiente: `09_delivery`.
+- Último resultado verificado en sesión: `tests/test_print.py` + `tests/test_studio.py` -> `17 passed in 2.08s` + `py_compile` OK.
+- Próximo prompt: `prompts/09_delivery.md` (tras validación local de Fase 08).
+- Decisiones iniciales: arquitectura modular local; opcionales 6, 8 y 10; 400 obras CC0; dirección artística sobria (`design/tokens.json`); frontend desacoplado vía HTTP.
+- Bloqueos: ninguno técnico. Pendientes capturas académicas reales `S01`–`S12`, `SO1`–`SO3` e informe final.
 
 ## Registro de fases
-- Fase y fecha: `00_bootstrap` — 2026-11-30
-  - Archivos: `app/__init__.py`, `scripts/__init__.py`, `app/config.py`, `tests/test_bootstrap.py`, `README.md`
-  - Resultado: smoke test OK; `pytest` -> `3 passed in 0.11s`.
-- Fase y fecha: `01_collect` — 2026-11-30
-  - Archivos: `scripts/collect.py`, `scripts/hydrate_cache.py`, `tests/test_collect.py`, `notebooks/01_recoleccion.ipynb`, `data/artworks.csv`, `data/creditos_obras.csv`
-  - Resultado: 400 pinturas CC0 válidas (`0` fallos), `7 passed in 4.29s`, notebook 01 ejecutado.
-- Fase y fecha: `02_palettes` — 2026-11-30
-  - Archivos: `app/contrast.py`, `app/palette.py`, `scripts/extract.py`, `tests/test_palette_contrast.py`, `notebooks/02_palettes.ipynb`, `data/features.csv`, `data/palettes.json`, `data/contrast_report.json`
-  - Resultado: 400/400 paletas válidas, 38 features finitas, 240 accesibles (>=4.5:1) y 160 incompatibles; `12 passed in 5.13s`, notebook 02 ejecutado.
-- Fase y fecha: `03_train` — 2026-11-30
-  - Archivos modificados: `scripts/train.py`, `tests/test_models.py`, `notebooks/03_modelos.ipynb`, `models/year_regressor.joblib`, `models/year_regressor_meta.json`, `models/department_classifier.joblib`, `models/department_classifier_meta.json`, `outputs/metrics/*`, `TASKS.md`, `PROGRESS.md`
-  - Comandos y resultados reales:
-    - `.\.venv\Scripts\python.exe -m scripts.train` -> exit 0; join 1:1 (400); regresión `[1300..1950]` (296 train / 74 test, 30 excluidas <1300); clasificación 7 clases (320 train / 80 test)
-    - `.\.venv\Scripts\python.exe -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_modelos.ipynb` -> exit 0 (`209272 bytes`)
-    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp2 -v` -> `15 passed in 5.01s`
-  - Criterios verificados: `C1`, `C2`, `C3`, `C4`, `C6` marcados (`C5` pendiente solo por capturas S10/S11).
-  - Bloqueos pendientes: ninguno.
-  - Siguiente prompt: `prompts/04_render.md`.
-- Fase y fecha: `04_render` (incl. `04B`) — 2026-11-30
-  - Archivos: `app/render.py`, `scripts/generate_gallery.py`, `tests/test_render.py`, `outputs/posters/{112626,141168,135420}_poster.png`, `outputs/themes/{112626,141168,135420}_{title,hud}.png`, `outputs/gallery_montage.png`, `outputs/gallery_contrast_report.csv`, `outputs/gallery_summary.json`, `TASKS.md`, `PROGRESS.md`
-  - Comandos y resultados reales:
-    - `.\.venv\Scripts\python.exe -m scripts.generate_gallery` -> exit 0; 9 PNG (`3×1240×1754`, `6×1920×1080`), montaje `1800×1326`, 144 elementos textuales auditados con 100% `>=4.5:1` (mínimo `5.5283:1`), `0` píxeles fuera de paleta.
-    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_04b -v` -> `21 passed in 7.08s`
-  - Criterios verificados: `E1`, `E2`, `E3`, `E4` marcados (pendiente captura `S12` en evidencias).
-  - Bloqueos pendientes: ninguno.
-  - Siguiente prompt: `prompts/05_api.md`.
-- Fase y fecha: `05_api` — 2026-11-30
-  - Archivos: `app/schemas.py`, `app/repository.py`, `app/models_service.py`, `app/main.py`, `tests/test_api.py`, `README.md`, `TASKS.md`, `PROGRESS.md`
-  - Comandos y resultados reales:
-    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_05 -v` (fuera de sandbox por socketpair asyncio en Windows `TestClient`) -> `40 passed, 1 warning in 6.54s` (`19` tests API + `21` previos).
-  - Criterios verificados: `D1`, `D2`, `D3`, `Tests mínimos D` (básicos) marcados (`D4` pendiente de capturas reales `S01`–`S09`; extras de `ZIP/manifest`/`impresión dpi` para fases posteriores).
-  - Bloqueos pendientes: ninguno.
-  - Siguiente prompt: `prompts/06_asset_kit.md`.
-- Fase y fecha: `06_asset_kit` — 2026-11-30 (pendiente validación local)
-  - Archivos: `app/assets.py`, `app/schemas.py`, `app/main.py`, `scripts/generate_asset_kits.py`, `tests/test_assets.py`, `tests/test_api.py`, `PROGRESS.md`
-  - Comandos pendientes de ejecución local:
-    - `.\.venv\Scripts\python.exe -m scripts.generate_asset_kits`
-    - `.\.venv\Scripts\python.exe -m pytest tests/ -v`
-  - Criterios verificados: ninguno marcado aún (`O6` pendiente de ejecución de pruebas y revisión visual humana de `outputs/opcionales/asset_kits_montage.png`).
-  - Bloqueos pendientes: ninguno (pruebas locales delegadas al usuario por restricción de `TestClient`/`socketpair` en sandbox).
-  - Siguiente prompt: `prompts/07_studio.md`.
+- `00_bootstrap` (2026-11-30): estructura, `app/config.py`, `3 passed in 0.11s`.
+- `01_collect` (2026-11-30): 400 pinturas CC0, créditos y caché local; `7 passed in 4.29s`.
+- `02_palettes` (2026-11-30): 400 paletas K-means (k=5), 38 features, WCAG (240 accesibles / 160 incompatibles); `12 passed in 5.13s`.
+- `03_train` (2026-11-30): 6 modelos + CV 5 folds; `RandomForestRegressor` y `LogisticRegression` en `models/`; `15 passed in 5.01s`.
+- `04_render` + `04B` (2026-11-30): posters 1240×1754, title/HUD 1920×1080, 144 textos >=4.5:1 (mín. `5.5283:1`); `21 passed in 7.08s`.
+- `05_api` (2026-11-30): FastAPI + Pydantic + `lifespan` + 5 endpoints obligatorios; `40 passed, 1 warning in 6.54s`.
+- `06_asset_kit` (2026-11-30): cerrada técnicamente y aprobada visualmente (`46 passed, 1 warning in 10.63s`). Pendiente `SO1` y justificación.
+- `07_studio` (2026-12-01): **Cerrada funcionalmente** (`57 passed, 1 warning in 13.30s` + 7 comprobaciones manuales confirmadas). Pendiente `SO2` y justificación.
+- `08_print` (2026-12-01): **Implementada, pendiente de validación local**.
+  - Archivos: `app/print_poster.py`, `app/main.py`, `scripts/generate_print_gallery.py`, `studio/client.py`, `studio/styles.py`, `studio/app.py`, `tests/test_print.py`, `tests/test_api.py`, `tests/test_studio.py`.
+  - Funcionalidades: posters editoriales A4 300 DPI (`2480×3508`) diferenciados (`NOCTURNE`, `ATLAS`, `ORBIT`), endpoint `/v1/artworks/{id}/print.png`, integración en Print Studio Streamlit y ajustes de contraste en botones primarios y miniaturas homogéneas.
+  - Pruebas ejecutadas en sesión: `tests/test_print.py` + `tests/test_studio.py` -> `17 passed in 2.08s`; `py_compile` OK.
+  - Pendiente: ejecutar `scripts.generate_print_gallery`, suite completa `pytest`, revisión visual y captura `SO3`.

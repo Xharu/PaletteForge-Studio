@@ -1,0 +1,210 @@
+"""Centralized HTTP client for Palette Forge Studio REST API."""
+
+from __future__ import annotations
+
+from typing import Any
+
+import requests
+
+DEFAULT_API_URL: str = "http://127.0.0.1:8000"
+DEFAULT_TIMEOUT_SECONDS: float = 15.0
+RENDER_TIMEOUT_SECONDS: float = 45.0
+
+
+class ApiClientError(Exception):
+    """Structured error raised when an API request fails or returns >= 400."""
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        status_code: int | None = None,
+        code: str = "API_ERROR",
+        details: list[dict[str, Any]] | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.message = message
+        self.status_code = status_code
+        self.code = code
+        self.details = details or []
+
+
+class PaletteForgeClient:
+    """Thin HTTP client consuming only FastAPI endpoints."""
+
+    def __init__(
+        self,
+        base_url: str = DEFAULT_API_URL,
+        session: requests.Session | None = None,
+        timeout: float = DEFAULT_TIMEOUT_SECONDS,
+    ) -> None:
+        self.base_url = base_url.strip().rstrip("/") or DEFAULT_API_URL
+        self.session = session or requests.Session()
+        self.timeout = timeout
+
+    def _url(self, path: str) -> str:
+        clean_path = path if path.startswith("/") else f"/{path}"
+        return f"{self.base_url}{clean_path}"
+
+    def _request(
+        self,
+        method: str,
+        path: str,
+        *,
+        params: dict[str, Any] | None = None,
+        json_body: dict[str, Any] | None = None,
+        timeout: float | None = None,
+    ) -> requests.Response:
+        url = self._url(path)
+        req_timeout = self.timeout if timeout is None else timeout
+        try:
+            response = self.session.request(
+                method=method,
+                url=url,
+                params=params,
+                json=json_body,
+                timeout=req_timeout,
+            )
+        except requests.Timeout as exc:
+            raise ApiClientError(
+                f"Tiempo de espera agotado al conectar con {url}.",
+                code="TIMEOUT_ERROR",
+            ) from exc
+        except requests.ConnectionError as exc:
+            raise ApiClientError(
+                f"No se pudo conectar con la API en {self.base_url}. Verifica que FastAPI esté activo.",
+                code="CONNECTION_ERROR",
+            ) from exc
+        except requests.RequestException as exc:
+            raise ApiClientError(
+                f"Error de red al consultar {url}: {exc}",
+                code="REQUEST_ERROR",
+            ) from exc
+
+        if response.status_code >= 400:
+            raise self._parse_error_response(response)
+        return response
+
+    @staticmethod
+    def _parse_error_response(response: requests.Response) -> ApiClientError:
+        code = f"HTTP_{response.status_code}"
+        message = f"La API respondió con estado {response.status_code}."
+        details: list[dict[str, Any]] | None = None
+        try:
+            payload = response.json()
+        except ValueError:
+            payload = None
+
+        if isinstance(payload, dict) and isinstance(payload.get("error"), dict):
+            err = payload["error"]
+            code = str(err.get("code") or code)
+            message = str(err.get("message") or message)
+            raw_details = err.get("details")
+            if isinstance(raw_details, list):
+                details = raw_details
+
+        return ApiClientError(
+            message=message,
+            status_code=response.status_code,
+            code=code,
+            details=details,
+        )
+
+    def check_connection(self) -> dict[str, Any]:
+        """Verify API availability using a minimal paginated request."""
+        return self.list_artworks(page=1, limit=1)
+
+    def list_artworks(
+        self,
+        page: int = 1,
+        limit: int = 20,
+        department: str | None = None,
+    ) -> dict[str, Any]:
+        """Fetch paginated artwork metadata from GET /v1/artworks."""
+        params: dict[str, Any] = {"page": page, "limit": limit}
+        if department and department.strip():
+            params["department"] = department.strip()
+        resp = self._request("GET", "/v1/artworks", params=params)
+        return resp.json()
+
+    def get_artwork_palette(self, artwork_id: int) -> dict[str, Any]:
+        """Fetch 5-color palette, semantic roles, and metadata."""
+        resp = self._request("GET", f"/v1/artworks/{int(artwork_id)}/palette")
+        return resp.json()
+
+    def get_artwork_contrast(self, artwork_id: int) -> dict[str, Any]:
+        """Fetch WCAG 2.1 pairwise contrast report (20 ordered pairs)."""
+        resp = self._request("GET", f"/v1/artworks/{int(artwork_id)}/contrast")
+        return resp.json()
+
+    def get_poster_png(self, artwork_id: int) -> bytes:
+        """Fetch basic chromatic poster PNG (1240x1754)."""
+        resp = self._request(
+            "GET",
+            f"/v1/artworks/{int(artwork_id)}/palette.png",
+            timeout=RENDER_TIMEOUT_SECONDS,
+        )
+        return resp.content
+
+    def get_print_png(self, artwork_id: int, variant: str = "NOCTURNE") -> bytes:
+        """Fetch high-resolution A4 300 DPI editorial print poster PNG (2480x3508)."""
+        resp = self._request(
+            "GET",
+            f"/v1/artworks/{int(artwork_id)}/print.png",
+            params={"variant": variant},
+            timeout=RENDER_TIMEOUT_SECONDS,
+        )
+        return resp.content
+
+    def get_theme_png(
+        self,
+        artwork_id: int,
+        screen: str = "title",
+        variant: str = "NOCTURNE",
+    ) -> bytes:
+        """Fetch strict 5-color game screen PNG (title or hud)."""
+        resp = self._request(
+            "GET",
+            f"/v1/artworks/{int(artwork_id)}/theme.png",
+            params={"screen": screen, "variant": variant},
+            timeout=RENDER_TIMEOUT_SECONDS,
+        )
+        return resp.content
+
+    def get_asset_png(
+        self,
+        artwork_id: int,
+        kind: str,
+        variant: str = "NOCTURNE",
+    ) -> bytes:
+        """Fetch Game Asset Kit PNG (card, loading, components)."""
+        resp = self._request(
+            "GET",
+            f"/v1/artworks/{int(artwork_id)}/assets/{kind}.png",
+            params={"variant": variant},
+            timeout=RENDER_TIMEOUT_SECONDS,
+        )
+        return resp.content
+
+    def get_assets_zip(
+        self,
+        artwork_id: int,
+        variant: str = "NOCTURNE",
+    ) -> bytes:
+        """Fetch deterministic Game Asset Kit ZIP bundle."""
+        resp = self._request(
+            "GET",
+            f"/v1/artworks/{int(artwork_id)}/assets.zip",
+            params={"variant": variant},
+            timeout=RENDER_TIMEOUT_SECONDS,
+        )
+        return resp.content
+
+    def predict(self, colors: list[str], shares: list[float]) -> dict[str, Any]:
+        """Run experimental year and department prediction via POST /v1/predictions."""
+        resp = self._request(
+            "POST",
+            "/v1/predictions",
+            json_body={"colors": colors, "shares": shares},
+        )
+        return resp.json()
