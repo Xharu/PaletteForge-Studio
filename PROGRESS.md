@@ -1,8 +1,8 @@
 # Estado de desarrollo
-- Estado: Fase 04 (Motor gráfico — E) completada en verificación técnica; pendiente confirmación visual del usuario antes de fijar estilo.
-- Fase activa: 04_render (cerrada) -> siguiente: 05_api.
-- Último resultado verificado: `app/render.py`, `scripts/generate_gallery.py`, `tests/test_render.py` verificados; 9 PNG (`outputs/posters/*`, `outputs/themes/*`), montaje `outputs/gallery_montage.png` (1800x1326) y `outputs/gallery_contrast_report.csv` (159 elementos, 100% >= 4.5:1, mínimo `5.5283:1`); `0` píxeles fuera de paleta en los 6 title/HUD; `21 passed in 6.42s`.
-- Próximo prompt: prompts/05_api.md.
+- Estado: Fase 04B (Art Direction Refinement) completada; pendiente revisión visual humana antes de pasar a Fase 05.
+- Fase activa: 04_render / 04B (cerrada) -> siguiente: 05_api.
+- Último resultado verificado: `app/render.py` refinado (3 composiciones distintas: `NOCTURNE` simétrica ceremonial, `ATLAS` asimétrica con montañas/brújula/ruta, `ORBIT` técnica con planeta/órbitas/botones biselados numerados; soporte `resources/fonts/` con fallback; sin HEX ni etiquetas de preproducción en pantallas); 9 PNG regenerados, montaje `gallery_montage.png` y `gallery_contrast_report.csv` (144 elementos, 100% >=4.5:1, mínimo `5.5283:1`); `21 passed in 7.08s`.
+- Próximo prompt: prompts/05_api.md (tras confirmación visual).
 - Modelos disponibles/cuota: no aplica en fase 04.
 - Decisiones iniciales: arquitectura modular local; opcionales 6, 8 y 10; 300–600 obras como objetivo flexible, mínimo 150; dirección artística sobria, assets PNG por Pillow.
 - Bloqueos: ninguno (pendiente confirmación visual del usuario sobre estilo/E4 y captura final S12 en evidencias).
@@ -26,11 +26,11 @@
   - Criterios verificados: `C1`, `C2`, `C3`, `C4`, `C6` marcados (`C5` pendiente solo por capturas S10/S11).
   - Bloqueos pendientes: ninguno.
   - Siguiente prompt: `prompts/04_render.md`.
-- Fase y fecha: `04_render` — 2026-11-30
+- Fase y fecha: `04_render` (incl. `04B`) — 2026-11-30
   - Archivos: `app/render.py`, `scripts/generate_gallery.py`, `tests/test_render.py`, `outputs/posters/{112626,141168,135420}_poster.png`, `outputs/themes/{112626,141168,135420}_{title,hud}.png`, `outputs/gallery_montage.png`, `outputs/gallery_contrast_report.csv`, `outputs/gallery_summary.json`, `TASKS.md`, `PROGRESS.md`
   - Comandos y resultados reales:
-    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_p4 -v` -> `21 passed in 6.42s`
-    - Verificación directa PNG y CSV: 9 PNG (`3×1240×1754`, `6×1920×1080`), montaje `1800×1326`, `0` píxeles fuera de paleta en los 6 title/HUD, 159 elementos textuales auditados con 100% `>=4.5:1` (mínimo `5.5283:1`).
-  - Criterios verificados: `E1`, `E2`, `E3` marcados (`E4` pendiente de confirmación visual del usuario y captura S12 en evidencias).
-  - Bloqueos pendientes: ninguno (esperando revisión visual del usuario antes de fijar estilo).
+    - `.\.venv\Scripts\python.exe -m scripts.generate_gallery` -> exit 0; 9 PNG (`3×1240×1754`, `6×1920×1080`), montaje `1800×1326`, 144 elementos textuales auditados con 100% `>=4.5:1` (mínimo `5.5283:1`), `0` píxeles fuera de paleta.
+    - `.\.venv\Scripts\python.exe -m pytest tests/ --basetemp=.pytest_tmp_04b -v` -> `21 passed in 7.08s`
+  - Criterios verificados: `E1`, `E2`, `E3` marcados (`E4` pendiente de confirmación visual humana y captura S12 en evidencias).
+  - Bloqueos pendientes: ninguno (esperando revisión visual humana de 04B).
   - Siguiente prompt: `prompts/05_api.md`.

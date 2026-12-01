@@ -170,8 +170,31 @@ def get_font(
     size: int,
     role: Literal["sans", "serif", "mono"] = "sans",
     bold: bool = False,
+    family: str | None = None,
 ) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Load an OS/system font with multi-platform fallback and never download at runtime."""
+    """Load a local resources/fonts font or OS fallback, never downloading at runtime."""
+    from pathlib import Path
+
+    local_family_map: dict[tuple[str, bool], list[str]] = {
+        ("cinzel", True): ["Cinzel-Bold.ttf", "Cinzel-SemiBold.ttf", "Cinzel[wght].ttf", "Cinzel.ttf"],
+        ("cinzel", False): ["Cinzel-Regular.ttf", "Cinzel-Medium.ttf", "Cinzel[wght].ttf", "Cinzel.ttf"],
+        ("cormorant", True): ["CormorantGaramond-Bold.ttf", "CormorantGaramond-SemiBold.ttf", "CormorantGaramond.ttf"],
+        ("cormorant", False): ["CormorantGaramond-Regular.ttf", "CormorantGaramond-Medium.ttf", "CormorantGaramond.ttf"],
+        ("space_grotesk", True): ["SpaceGrotesk-Bold.ttf", "SpaceGrotesk-SemiBold.ttf", "SpaceGrotesk[wght].ttf"],
+        ("space_grotesk", False): ["SpaceGrotesk-Regular.ttf", "SpaceGrotesk-Medium.ttf", "SpaceGrotesk[wght].ttf"],
+        ("ibm_plex_mono", True): ["IBMPlexMono-Bold.ttf", "IBMPlexMono-SemiBold.ttf", "IBMPlexMono.ttf"],
+        ("ibm_plex_mono", False): ["IBMPlexMono-Regular.ttf", "IBMPlexMono-Medium.ttf", "IBMPlexMono.ttf"],
+    }
+    fonts_root = Path(__file__).resolve().parent.parent / "resources" / "fonts"
+    if family and fonts_root.exists():
+        for fname in local_family_map.get((family.lower(), bold), []):
+            matches = list(fonts_root.rglob(fname))
+            for match in matches:
+                try:
+                    return ImageFont.truetype(str(match), size=size)
+                except OSError:
+                    continue
+
     candidates_map = {
         ("serif", True): ["georgiab.ttf", "DejaVuSerif-Bold.ttf", "timesbd.ttf", "arialbd.ttf"],
         ("serif", False): ["georgia.ttf", "DejaVuSerif.ttf", "times.ttf", "arial.ttf"],
@@ -191,6 +214,15 @@ def get_font(
             except OSError:
                 continue
     return ImageFont.load_default(size=size)
+
+
+def _variant_fonts(variant: StyleVariant) -> dict[str, tuple[Literal["sans", "serif", "mono"], str]]:
+    """Return display, body, and mono font role+family pairs per style variant."""
+    if variant == "NOCTURNE":
+        return {"display": ("serif", "cinzel"), "body": ("serif", "cinzel"), "mono": ("mono", "ibm_plex_mono")}
+    if variant == "ATLAS":
+        return {"display": ("serif", "cormorant"), "body": ("sans", "cormorant"), "mono": ("mono", "ibm_plex_mono")}
+    return {"display": ("sans", "space_grotesk"), "body": ("sans", "space_grotesk"), "mono": ("mono", "ibm_plex_mono")}
 
 
 def measure_text(
@@ -250,14 +282,15 @@ def fit_font_size(
     start_size: int,
     min_size: int,
     max_width: int,
+    family: str | None = None,
 ) -> tuple[ImageFont.FreeTypeFont | ImageFont.ImageFont, int]:
     """Shrink font size until single-line text fits max_width or min_size is reached."""
     for size in range(start_size, min_size - 1, -2):
-        font = get_font(size=size, role=role, bold=bold)
+        font = get_font(size=size, role=role, bold=bold, family=family)
         w, _ = measure_text(text, font)
         if w <= max_width:
             return font, size
-    return get_font(size=min_size, role=role, bold=bold), min_size
+    return get_font(size=min_size, role=role, bold=bold, family=family), min_size
 
 
 def draw_text_binary(
@@ -339,36 +372,114 @@ def draw_button(
     variant: StyleVariant,
     audit: list[ContrastEntry],
     element: str,
+    index_tag: str | None = None,
 ) -> None:
-    """Draw a game menu button with visible focus state and verified contrast."""
+    """Draw a variant-styled game menu button with visible focus state and verified contrast."""
     x0, y0, x1, y1 = box
+    mid_y = (y0 + y1) // 2
     bg = roles.primary if focused else roles.surface_alt
     fg = roles.text_on_primary if focused else roles.text_on_surface_alt
     border = roles.text_on_surface if focused else roles.ornament
+    vfonts = _variant_fonts(variant)
 
+    if variant == "NOCTURNE":
+        # Medieval ceremonial pointed-arch / chamfered banner button, centered typography
+        tip = 18
+        pts = [
+            (x0 + tip, y0),
+            (x1 - tip, y0),
+            (x1, mid_y),
+            (x1 - tip, y1),
+            (x0 + tip, y1),
+            (x0, mid_y),
+        ]
+        draw.polygon(pts, fill=bg, outline=border, width=3 if focused else 2)
+        inset = 6
+        inner_pts = [
+            (x0 + tip + 2, y0 + inset),
+            (x1 - tip - 2, y0 + inset),
+            (x1 - inset - 2, mid_y),
+            (x1 - tip - 2, y1 - inset),
+            (x0 + tip + 2, y1 - inset),
+            (x0 + inset + 2, mid_y),
+        ]
+        draw.polygon(inner_pts, outline=fg if focused else roles.ornament_alt, width=1)
+        if focused:
+            # Symmetrical diamond sigils flanking the centered label
+            for sx in (x0 + 34, x1 - 34):
+                draw.polygon([(sx, mid_y - 7), (sx + 7, mid_y), (sx, mid_y + 7), (sx - 7, mid_y)], fill=fg)
+        disp_role, disp_fam = vfonts["display"]
+        font, _ = fit_font_size(label, disp_role, bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 110), family=disp_fam)
+        draw_text_binary(
+            canvas,
+            ((x0 + x1) // 2, mid_y),
+            label,
+            font=font,
+            fg_rgb=fg,
+            bg_rgb=bg,
+            element=element,
+            audit=audit,
+            anchor="mm",
+        )
+        return
+
+    if variant == "ORBIT":
+        # Sci-fi cut-corner chamfered plate with numeric index tag
+        cut = 16
+        pts = [
+            (x0, y0),
+            (x1 - cut, y0),
+            (x1, y0 + cut),
+            (x1, y1),
+            (x0 + cut, y1),
+            (x0, y1 - cut),
+        ]
+        draw.polygon(pts, fill=bg, outline=border, width=3 if focused else 2)
+        if focused:
+            draw.rectangle((x0 + 6, y0 + 6, x0 + 14, y1 - cut), fill=fg)
+            draw.polygon([(x1 - 24, y0 + 14), (x1 - 12, y0 + 14), (x1 - 12, y0 + 26)], fill=fg)
+        text_x = x0 + 30
+        if index_tag:
+            mono_role, mono_fam = vfonts["mono"]
+            idx_font = get_font(16, role=mono_role, bold=True, family=mono_fam)
+            draw_text_binary(
+                canvas,
+                (text_x, mid_y),
+                index_tag,
+                font=idx_font,
+                fg_rgb=fg,
+                bg_rgb=bg,
+                element=f"{element}_idx",
+                audit=audit,
+                anchor="lm",
+            )
+            text_x += 44
+        disp_role, disp_fam = vfonts["display"]
+        font, _ = fit_font_size(label, disp_role, bold=focused, start_size=23, min_size=16, max_width=(x1 - text_x - 36), family=disp_fam)
+        draw_text_binary(
+            canvas,
+            (text_x, mid_y),
+            label,
+            font=font,
+            fg_rgb=fg,
+            bg_rgb=bg,
+            element=element,
+            audit=audit,
+            anchor="lm",
+        )
+        return
+
+    # ATLAS: Asymmetric cartographic survey bar with waypoint diamond
     draw.rectangle(box, fill=bg, outline=border, width=3 if focused else 2)
+    draw.rectangle((x0, y0, x0 + 6, y1), fill=fg if focused else roles.ornament)
     if focused:
-        # Left focus indicator bar + notch
-        draw.rectangle((x0 + 6, y0 + 6, x0 + 16, y1 - 6), fill=fg)
-        if variant == "NOCTURNE":
-            mid_y = (y0 + y1) // 2
-            draw.polygon(
-                [(x1 - 24, mid_y), (x1 - 14, mid_y - 7), (x1 - 14, mid_y + 7)],
-                fill=fg,
-            )
-        elif variant == "ATLAS":
-            mid_y = (y0 + y1) // 2
-            draw.polygon(
-                [(x1 - 26, mid_y - 6), (x1 - 12, mid_y), (x1 - 26, mid_y + 6)],
-                fill=fg,
-            )
-        else:  # ORBIT
-            draw.rectangle((x1 - 24, y0 + 14, x1 - 12, y1 - 14), fill=fg)
-
-    font, _ = fit_font_size(label, "sans", bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 72))
+        draw.polygon([(x0 + 22, mid_y - 6), (x0 + 28, mid_y), (x0 + 22, mid_y + 6), (x0 + 16, mid_y)], fill=fg)
+        draw.polygon([(x1 - 24, mid_y - 6), (x1 - 12, mid_y), (x1 - 24, mid_y + 6)], fill=fg)
+    disp_role, disp_fam = vfonts["display"]
+    font, _ = fit_font_size(label, disp_role, bold=focused, start_size=24, min_size=16, max_width=(x1 - x0 - 80), family=disp_fam)
     draw_text_binary(
         canvas,
-        (x0 + 34, (y0 + y1) // 2),
+        (x0 + 40, mid_y),
         label,
         font=font,
         fg_rgb=fg,
@@ -500,6 +611,75 @@ def draw_procedural_icon(
                 draw.rectangle((bx, cy + r - 4 - h_b, bx + 6, cy + r - 4), fill=color)
 
 
+def _draw_pointed_arch(
+    draw: ImageDraw.ImageDraw,
+    cx: int,
+    base_y: int,
+    half_w: int,
+    height: int,
+    outline: tuple[int, int, int],
+    fill: tuple[int, int, int] | None = None,
+    width: int = 2,
+) -> None:
+    """Draw a Gothic pointed lancet arch using polyline/polygon approximation."""
+    spring_y = base_y - int(height * 0.62)
+    apex_y = base_y - height
+    pts: list[tuple[int, int]] = [(cx - half_w, base_y), (cx - half_w, spring_y)]
+    steps = 10
+    for i in range(1, steps + 1):
+        t = i / steps
+        x = int(round((cx - half_w) + half_w * (t ** 0.78)))
+        y = int(round(spring_y - (spring_y - apex_y) * math.sin(t * math.pi / 2)))
+        pts.append((x, y))
+    for i in range(steps - 1, -1, -1):
+        t = i / steps
+        x = int(round((cx + half_w) - half_w * (t ** 0.78)))
+        y = int(round(spring_y - (spring_y - apex_y) * math.sin(t * math.pi / 2)))
+        pts.append((x, y))
+    pts.append((cx + half_w, base_y))
+    if fill is not None:
+        draw.polygon(pts, fill=fill, outline=outline, width=width)
+    else:
+        draw.polygon(pts, outline=outline, width=width)
+
+
+def _draw_compass_rose(
+    draw: ImageDraw.ImageDraw,
+    cx: int,
+    cy: int,
+    outer_r: int,
+    c_main: tuple[int, int, int],
+    c_alt: tuple[int, int, int],
+    c_fill: tuple[int, int, int],
+) -> None:
+    """Draw a multi-layered cartographic compass rose with cardinal star points."""
+    for r, col in ((outer_r, c_alt), (int(outer_r * 0.82), c_main), (int(outer_r * 0.42), c_alt)):
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=2)
+    for deg in range(0, 360, 15):
+        rad = math.radians(deg)
+        r_in = outer_r - (16 if deg % 45 == 0 else 8)
+        draw.line(
+            (cx + int(r_in * math.cos(rad)), cy + int(r_in * math.sin(rad)),
+             cx + int(outer_r * math.cos(rad)), cy + int(outer_r * math.sin(rad))),
+            fill=c_main if deg % 45 == 0 else c_alt,
+            width=2,
+        )
+    # 8-point star
+    for deg in range(0, 360, 45):
+        rad = math.radians(deg)
+        tip_r = int(outer_r * (0.78 if deg % 90 == 0 else 0.52))
+        side_r = int(outer_r * 0.14)
+        tx = cx + int(tip_r * math.cos(rad))
+        ty = cy + int(tip_r * math.sin(rad))
+        lx = cx + int(side_r * math.cos(rad + math.pi / 2))
+        ly = cy + int(side_r * math.sin(rad + math.pi / 2))
+        rx = cx + int(side_r * math.cos(rad - math.pi / 2))
+        ry = cy + int(side_r * math.sin(rad - math.pi / 2))
+        draw.polygon([(cx, cy), (tx, ty), (lx, ly)], fill=c_main)
+        draw.polygon([(cx, cy), (tx, ty), (rx, ry)], fill=c_fill, outline=c_main, width=1)
+    draw.ellipse((cx - 8, cy - 8, cx + 8, cy + 8), fill=c_fill, outline=c_main, width=2)
+
+
 def draw_background_ornament(
     draw: ImageDraw.ImageDraw,
     width: int,
@@ -508,107 +688,216 @@ def draw_background_ornament(
     roles: FunctionalRoles,
     mode: ScreenKind,
 ) -> None:
-    """Draw variant-specific procedural geometry using exclusively strict palette colors."""
+    """Draw variant-specific procedural illustrations using exclusively strict palette colors."""
     c1 = roles.ornament
     c2 = roles.ornament_alt
     c3 = roles.surface_alt if roles.surface_alt != roles.surface else roles.ornament
 
     if variant == "NOCTURNE":
-        # Dramatic architectural arches, diagonal light planes, and octagonal sigil
         if mode == "title":
-            cx, cy = int(width * 0.70), int(height * 0.50)
-            draw.polygon([(width, 0), (width - 420, 0), (width - 900, height), (width - 560, height)], fill=c3)
-            for rad in (360, 290, 210, 130):
+            # Ceremonial symmetrical Gothic cathedral nave & rose window
+            cx = width // 2
+            # Side buttress silhouettes
+            for sx0, sx1 in ((SAFE_MARGIN, 340), (width - 340, width - SAFE_MARGIN)):
+                draw.rectangle((sx0, SAFE_MARGIN, sx1, height - SAFE_MARGIN), fill=c3, outline=c2, width=1)
+            # Symmetrical twin pointed lancet windows flanking center
+            for arch_x in (202, 410, width - 410, width - 202):
+                _draw_pointed_arch(draw, arch_x, height - SAFE_MARGIN, 74, 720, outline=c1, fill=roles.surface, width=2)
+                _draw_pointed_arch(draw, arch_x, height - SAFE_MARGIN - 20, 48, 590, outline=c2, width=1)
+                draw.line((arch_x, 300, arch_x, height - SAFE_MARGIN), fill=c2, width=1)
+            # Central rose-window tracery behind upper ceremonial emblem
+            rose_y = 260
+            for rad, col in ((340, c2), (275, c1), (200, c2), (125, c1)):
                 pts = [
-                    (cx + int(rad * math.cos(math.radians(45 * k + 22.5))), cy + int(rad * math.sin(math.radians(45 * k + 22.5))))
-                    for k in range(8)
+                    (cx + int(rad * math.cos(math.radians(22.5 * k))), rose_y + int(rad * math.sin(math.radians(22.5 * k))))
+                    for k in range(16)
                 ]
-                draw.polygon(pts, outline=c1 if rad in (360, 210) else c2, width=2)
-            draw.line((cx, 80, cx, height - 80), fill=c2, width=2)
-            draw.line((cx - 420, cy, cx + 420, cy), fill=c2, width=2)
+                draw.polygon(pts, outline=col, width=2)
+            for deg in range(0, 360, 30):
+                rad_a = math.radians(deg)
+                draw.line(
+                    (cx + int(70 * math.cos(rad_a)), rose_y + int(70 * math.sin(rad_a)),
+                     cx + int(340 * math.cos(rad_a)), rose_y + int(340 * math.sin(rad_a))),
+                    fill=c2,
+                    width=1,
+                )
+            # Ceremonial vertical axis spires
+            draw.line((cx, SAFE_MARGIN, cx, height - SAFE_MARGIN), fill=c2, width=1)
         else:
-            # Subtle corner gothic framing for HUD without cluttering center
-            draw.line((SAFE_MARGIN, SAFE_MARGIN, width - SAFE_MARGIN, SAFE_MARGIN), fill=c2, width=1)
-            draw.line((SAFE_MARGIN, height - SAFE_MARGIN, width - SAFE_MARGIN, height - SAFE_MARGIN), fill=c2, width=1)
-            cx, cy = width // 2, height // 2
-            draw.line((cx - 16, cy, cx - 6, cy), fill=c1, width=2)
-            draw.line((cx + 6, cy, cx + 16, cy), fill=c1, width=2)
-            draw.line((cx, cy - 16, cx, cy - 6), fill=c1, width=2)
-            draw.line((cx, cy + 6, cx, cy + 16), fill=c1, width=2)
+            # Atmospheric cathedral nave & vaulted arches behind HUD without cluttering center
+            cx = width // 2
+            # Subtle vaulted ceiling ribs & distant nave colonnade
+            for arch_x in (290, 560, width - 560, width - 290):
+                _draw_pointed_arch(draw, arch_x, height - 110, 96, 620, outline=c3, width=2)
+                _draw_pointed_arch(draw, arch_x, height - 110, 62, 500, outline=c2, width=1)
+            # Distant altar arch in background
+            _draw_pointed_arch(draw, cx, height - 180, 190, 560, outline=c3, width=2)
+            _draw_pointed_arch(draw, cx, height - 180, 130, 440, outline=c2, width=1)
+            # Floor perspective flagstones
+            horizon_y = height - 180
+            draw.line((SAFE_MARGIN, horizon_y, width - SAFE_MARGIN, horizon_y), fill=c3, width=1)
+            for fx in range(-600, width + 601, 220):
+                draw.line((cx + (fx - cx) // 4, horizon_y, fx, height - SAFE_MARGIN), fill=c3, width=1)
+            # Subtle gothic crosshair
+            cy = height // 2
+            draw.polygon([(cx, cy - 18), (cx + 10, cy), (cx, cy + 18), (cx - 10, cy)], outline=c1, width=1)
 
     elif variant == "ATLAS":
-        # Topographic stepped rings, meridian lines, and compass astrolabe
         if mode == "title":
-            cx, cy = int(width * 0.71), int(height * 0.49)
-            for rx, ry, col in ((420, 300, c3), (330, 235, c2), (240, 170, c1), (140, 100, c2)):
-                draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), outline=col, width=2)
-            draw.ellipse((cx - 260, cy - 260, cx + 260, cy + 260), outline=c1, width=2)
-            # Compass rose rays
-            for deg in range(0, 360, 45):
-                rad_len = 310 if deg % 90 == 0 else 190
-                ex = cx + int(rad_len * math.cos(math.radians(deg)))
-                ey = cy + int(rad_len * math.sin(math.radians(deg)))
-                draw.line((cx, cy, ex, ey), fill=c1 if deg % 90 == 0 else c2, width=2)
-            # Coordinate ruler ticks along top and bottom
+            # Procedural layered alpine mountain ranges + topographic contours + compass rose + expedition trail
+            # Distant topographic contour arcs in upper sky
+            for rx, ry in ((760, 420), (620, 340), (480, 260)):
+                draw.ellipse((1360 - rx, 420 - ry, 1360 + rx, 420 + ry), outline=c3, width=1)
+            # Far mountain ridge (silhouette)
+            far_ridge = [
+                (0, 820), (240, 690), (490, 740), (760, 570), (980, 650),
+                (1210, 470), (1440, 590), (1680, 440), (1920, 560), (1920, 1080), (0, 1080),
+            ]
+            draw.polygon(far_ridge, fill=c3, outline=c2, width=2)
+            # Mid-ground ridge with faceted light edge
+            mid_ridge = [
+                (0, 910), (320, 790), (620, 845), (890, 680), (1140, 755),
+                (1390, 595), (1640, 705), (1920, 630), (1920, 1080), (0, 1080),
+            ]
+            draw.polygon(mid_ridge, fill=roles.surface, outline=c1, width=2)
+            # Ridge crest shadow/sunlight facets
+            for px, py, bx, by in ((1210, 470, 1320, 640), (1680, 440, 1780, 620), (1390, 595, 1480, 790)):
+                draw.line((px, py, bx, by), fill=c1, width=2)
+            # Foreground dark alpine slope
+            fore_ridge = [
+                (0, 990), (420, 900), (840, 955), (1220, 820), (1560, 890), (1920, 790), (1920, 1080), (0, 1080),
+            ]
+            draw.polygon(fore_ridge, fill=c3, outline=c2, width=2)
+            # Dashed expedition route across mountains with waypoint diamonds
+            route_pts = [(860, 860), (1020, 780), (1180, 745), (1350, 620), (1540, 645), (1690, 520)]
+            for i in range(len(route_pts) - 1):
+                x0, y0 = route_pts[i]
+                x1, y1 = route_pts[i + 1]
+                segs = 8
+                for s in range(0, segs, 2):
+                    sx0 = x0 + (x1 - x0) * s // segs
+                    sy0 = y0 + (y1 - y0) * s // segs
+                    sx1 = x0 + (x1 - x0) * (s + 1) // segs
+                    sy1 = y0 + (y1 - y0) * (s + 1) // segs
+                    draw.line((sx0, sy0, sx1, sy1), fill=roles.primary, width=3)
+            for wx, wy in (route_pts[0], route_pts[3], route_pts[-1]):
+                draw.polygon([(wx, wy - 9), (wx + 9, wy), (wx, wy + 9), (wx - 9, wy)], fill=roles.primary, outline=roles.surface, width=2)
+            # Detailed compass rose in upper-right sky
+            _draw_compass_rose(draw, 1520, 290, 160, c_main=c1, c_alt=c2, c_fill=roles.surface)
+            # Map coordinate ruler ticks
             for tx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 80):
-                draw.line((tx, 36, tx, 50), fill=c2, width=2)
-                draw.line((tx, height - 50, tx, height - 36), fill=c2, width=2)
+                draw.line((tx, 34, tx, 48), fill=c1, width=2)
+                draw.line((tx, height - 48, tx, height - 34), fill=c1, width=2)
         else:
-            for tx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 120):
-                draw.line((tx, 24, tx, 38), fill=c2, width=2)
+            # HUD: Alpine horizon silhouette & cartographic grid
+            far_ridge = [
+                (0, 780), (260, 680), (520, 730), (820, 610), (1100, 690),
+                (1420, 580), (1700, 660), (1920, 620), (1920, 1080), (0, 1080),
+            ]
+            draw.polygon(far_ridge, fill=c3, outline=c2, width=2)
+            mid_ridge = [
+                (0, 880), (380, 800), (740, 845), (1080, 745), (1480, 810), (1920, 750), (1920, 1080), (0, 1080),
+            ]
+            draw.polygon(mid_ridge, fill=roles.surface, outline=c1, width=1)
+            # Subtle topographic rings & reticle
             cx, cy = width // 2, height // 2
-            draw.ellipse((cx - 28, cy - 28, cx + 28, cy + 28), outline=c2, width=1)
-            draw.line((cx - 12, cy, cx + 12, cy), fill=c1, width=1)
-            draw.line((cx, cy - 12, cx, cy + 12), fill=c1, width=1)
+            draw.ellipse((cx - 32, cy - 32, cx + 32, cy + 32), outline=c1, width=1)
+            draw.line((cx - 16, cy, cx + 16, cy), fill=c1, width=1)
+            draw.line((cx, cy - 16, cx, cy + 16), fill=c1, width=1)
 
     else:  # ORBIT
-        # Technical modular grid, concentric orbital ellipses, and satellite markers
         if mode == "title":
-            for gx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 160):
+            # Procedural planet, orbital trajectories, and technical telemetry grid
+            for gx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 140):
                 draw.line((gx, SAFE_MARGIN, gx, height - SAFE_MARGIN), fill=c3, width=1)
-            for gy in range(SAFE_MARGIN, height - SAFE_MARGIN + 1, 160):
+            for gy in range(SAFE_MARGIN, height - SAFE_MARGIN + 1, 140):
                 draw.line((SAFE_MARGIN, gy, width - SAFE_MARGIN, gy), fill=c3, width=1)
-            cx, cy = int(width * 0.72), int(height * 0.50)
-            for r in (360, 260, 165, 70):
-                draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=c1 if r in (360, 165) else c2, width=2)
-            draw.ellipse((cx - 440, cy - 150, cx + 440, cy + 150), outline=c1, width=2)
-            for sx, sy in ((cx + 360, cy), (cx - 165, cy), (cx, cy - 260), (cx + 220, cy + 130)):
-                draw.rectangle((sx - 7, sy - 7, sx + 7, sy + 7), fill=c1)
+            px, py, pr = 1350, 540, 265
+            # Outer orbital rings & telemetry arcs
+            for rr, col in ((420, c2), (345, c1)):
+                draw.ellipse((px - rr, py - rr, px + rr, py + rr), outline=col, width=1)
+            # Procedural planet body + terminator shadow + latitude bands
+            draw.ellipse((px - pr, py - pr, px + pr, py + pr), fill=c3, outline=c1, width=2)
+            # Lit crescent / planetary continents & atmospheric rim
+            draw.pieslice((px - pr, py - pr, px + pr, py + pr), start=115, end=295, fill=roles.surface, outline=c1, width=2)
+            # Hatched terminator band (strict palette lines, no gradients)
+            for dy in range(-pr + 24, pr - 20, 16):
+                half_chord = int(math.sqrt(max(0, pr * pr - dy * dy)))
+                draw.line((px - min(half_chord, 42), py + dy, px + min(half_chord, 28), py + dy), fill=c2, width=2)
+            # Planetary latitude arcs
+            for lat_ry in (70, 145):
+                draw.ellipse((px - pr + 12, py - lat_ry, px + pr - 12, py + lat_ry), outline=c1, width=1)
+            # Tilted elliptical orbit trajectories
+            draw.ellipse((px - 470, py - 150, px + 470, py + 150), outline=c1, width=2)
+            draw.ellipse((px - 390, py - 240, px + 390, py + 240), outline=c2, width=1)
+            # Satellite nodes + callout lines
+            for sx, sy in ((px + 470, py), (px - 320, py - 110), (px + 180, py - 210), (px - 180, py + 220)):
+                draw.rectangle((sx - 7, sy - 7, sx + 7, sy + 7), fill=roles.primary, outline=roles.surface, width=2)
+                draw.line((sx, sy, sx + 38, sy - 24), fill=c1, width=1)
         else:
+            # HUD: Distant orbital planet limb along lower horizon + tactical reticle + perimeter ticks
+            for tx in range(SAFE_MARGIN, width - SAFE_MARGIN + 1, 80):
+                draw.line((tx, 34, tx, 44), fill=c2, width=1)
+                draw.line((tx, height - 44, tx, height - 34), fill=c2, width=1)
+            # Planet limb arc in background
+            limb_cx, limb_cy, limb_r = width // 2, height + 760, 1080
+            draw.ellipse((limb_cx - limb_r, limb_cy - limb_r, limb_cx + limb_r, limb_cy + limb_r), fill=c3, outline=c1, width=2)
+            draw.ellipse((limb_cx - limb_r - 28, limb_cy - limb_r - 28, limb_cx + limb_r + 28, limb_cy + limb_r + 28), outline=c2, width=1)
+            # Central telemetry reticle
             cx, cy = width // 2, height // 2
-            draw.ellipse((cx - 42, cy - 42, cx + 42, cy + 42), outline=c2, width=1)
-            for dx, dy in ((-42, 0), (42, 0), (0, -42), (0, 42)):
-                draw.rectangle((cx + dx - 3, cy + dy - 3, cx + dx + 3, cy + dy + 3), fill=c1)
+            for rr, col in ((64, c2), (24, c1)):
+                draw.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), outline=col, width=1)
+            for dx, dy in ((-76, 0), (54, 0), (0, -76), (0, 54)):
+                end_x = cx + dx + (22 if dy == 0 else 0)
+                end_y = cy + dy + (22 if dx == 0 else 0)
+                draw.line((cx + dx, cy + dy, end_x, end_y), fill=c1, width=2)
 
 
 def _variant_copy(variant: StyleVariant, artwork: dict[str, Any]) -> dict[str, Any]:
-    """Provide domain-coherent pre-production labels per style variant."""
-    title_short = str(artwork.get("title") or "Untitled").split(":")[0].split(",")[0].strip()[:26].upper()
+    """Provide domain-coherent in-world labels per style variant (no pre-production/HEX tags)."""
     if variant == "NOCTURNE":
         return {
             "game_title": "VESPERA: NOCTURNE",
-            "subtitle": f"DARK FANTASY PRE-PRODUCTION // INSPIRED BY {title_short}",
-            "buttons": ["ENTER SANCTUM", "PALETTE CODEX", "SYSTEM CONFIG"],
-            "zone": "SECTOR IV // CATHEDRAL CRYPT",
-            "objective": "RECOVER RELIC SHARDS (2/3)",
-            "slots": ["BLADE", "SIGIL", "WARD", "LIGHT"],
+            "subtitle": "OF ASH, STONE AND SANCTUARY",
+            "buttons": ["ENTER SANCTUM", "RELIC CODEX", "SANCTUM RITES"],
+            "status_title": "RELIC BEARER",
+            "level_badge": "OATH IV",
+            "bar_1": ("VITALITY", "840 / 1000"),
+            "bar_2": ("AETHER", "68 / 100"),
+            "minimap_title": "SANCTUM CRYPT",
+            "zone": "CATHEDRAL NAVE // CRYPT IV",
+            "objective": "RECOVER THREE RELIC SHARDS (2/3)",
+            "slots": ["BLADE", "SIGIL", "WARD", "CHALICE"],
+            "hint": "[ENTER] ASCEND    [UP/DOWN] SELECT",
         }
     if variant == "ATLAS":
         return {
             "game_title": "HORIZON ATLAS",
-            "subtitle": f"EXPEDITION CARTOGRAPHY // INSPIRED BY {title_short}",
-            "buttons": ["LAUNCH EXPEDITION", "SURVEY ARCHIVE", "FIELD SETTINGS"],
-            "zone": "RIDGE 2480M // ALPINE PASS",
+            "subtitle": "EXPEDITION CARTOGRAPHY  ·  HIGHLAND SURVEY",
+            "buttons": ["LAUNCH EXPEDITION", "FIELD JOURNAL", "SURVEY GEAR"],
+            "status_title": "EXPEDITION LEAD",
+            "level_badge": "ALT 2480M",
+            "bar_1": ("STAMINA", "840 / 1000"),
+            "bar_2": ("WARMTH", "68 / 100"),
+            "minimap_title": "TOPO SURVEY",
+            "zone": "ALPINE PASS // RIDGE 2480M",
             "objective": "CHART THREE HIGHLAND PEAKS",
             "slots": ["COMPASS", "SURVEY", "CHART", "BEACON"],
+            "hint": "46.16 N  ·  6.92 E    [ENTER] EMBARK    [UP/DOWN] SELECT",
         }
     return {
         "game_title": "ORBIT // VECTOR 09",
-        "subtitle": f"SCI-FI TELEMETRY DEMO // INSPIRED BY {title_short}",
-        "buttons": ["INITIATE ORBIT", "SPECTRUM LOG", "MODULE CONFIG"],
+        "subtitle": "ORBITAL TELEMETRY  //  SECTOR DELTA",
+        "buttons": ["INITIATE ORBIT", "TELEMETRY LOG", "SYSTEM ARRAY"],
+        "status_title": "SYS-01 // VECTOR 09",
+        "level_badge": "NODE 14",
+        "bar_1": ("HULL INTEGRITY", "840 / 1000"),
+        "bar_2": ("REACTOR OUTPUT", "68 / 100"),
+        "minimap_title": "ORBITAL RADAR",
         "zone": "APOGEE 412 KM // NODE DELTA",
         "objective": "STABILIZE SOLAR ARRAY",
         "slots": ["THRUST", "SCAN", "CORE", "PULSE"],
+        "hint": "[ENTER] ENGAGE    [UP/DOWN] SELECT",
     }
 
 
@@ -617,7 +906,7 @@ def render_title_screen(
     palette_entry: dict[str, Any],
     variant: StyleVariant = "NOCTURNE",
 ) -> tuple[Image.Image, list[ContrastEntry], FunctionalRoles]:
-    """Render a strict 5-color 1920x1080 title screen and verify pixel/contrast discipline."""
+    """Render a strict 5-color 1920x1080 title screen with variant-distinct composition."""
     roles = resolve_functional_roles(palette_entry["palette"], palette_entry.get("roles"))
     canvas = Image.new("RGB", SCREEN_SIZE, roles.surface)
     draw = ImageDraw.Draw(canvas)
@@ -625,7 +914,7 @@ def render_title_screen(
 
     draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="title")
 
-    # Outer safe-margin technical frame
+    # Outer safe-margin frame
     draw.rectangle(
         (SAFE_MARGIN, SAFE_MARGIN, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN),
         outline=roles.ornament,
@@ -633,40 +922,196 @@ def render_title_screen(
     )
 
     copy = _variant_copy(variant, artwork)
-    # Left solid content column so text never rests over background ornament lines
-    col_x0, col_y0 = SAFE_MARGIN + 40, SAFE_MARGIN + 64
-    col_x1, col_y1 = 920, SCREEN_SIZE[1] - SAFE_MARGIN - 56
-    draw_panel(
-        draw,
-        (col_x0, col_y0, col_x1, col_y1),
-        fill=roles.surface,
-        border=roles.ornament,
-        accent_bar=roles.primary,
-        border_width=2,
-        corner_ticks=True,
-    )
+    vfonts = _variant_fonts(variant)
+    disp_role, disp_fam = vfonts["display"]
+    body_role, body_fam = vfonts["body"]
+    mono_role, mono_fam = vfonts["mono"]
 
-    # Variant & Artwork tag
-    tag_text = f"PRE-PRODUCTION THEME // {variant} // CMA #{artwork['id']}"
-    tag_font = get_font(16, role="mono", bold=True)
+    if variant == "NOCTURNE":
+        # Ceremonial symmetrical center-axis sanctum composition
+        cx = SCREEN_SIZE[0] // 2
+        plaque_box = (cx - 430, 124, cx + 430, SCREEN_SIZE[1] - 110)
+        draw.rectangle(plaque_box, fill=roles.surface, outline=roles.ornament, width=2)
+        draw.rectangle(
+            (plaque_box[0] + 10, plaque_box[1] + 10, plaque_box[2] - 10, plaque_box[3] - 10),
+            outline=roles.ornament_alt,
+            width=1,
+        )
+        # Ceremonial chalice/sunburst diamond crest at top center
+        crest_y = 212
+        for r, col in ((46, roles.ornament), (30, roles.primary)):
+            draw.polygon([(cx, crest_y - r), (cx + r, crest_y), (cx, crest_y + r), (cx - r, crest_y)], outline=col, width=2)
+        draw.polygon([(cx, crest_y - 16), (cx + 12, crest_y), (cx, crest_y + 16), (cx - 12, crest_y)], fill=roles.primary)
+        draw.line((cx - 180, crest_y, cx - 58, crest_y), fill=roles.ornament, width=2)
+        draw.line((cx + 58, crest_y, cx + 180, crest_y), fill=roles.ornament, width=2)
+
+        title_font, _ = fit_font_size(
+            copy["game_title"], disp_role, bold=True, start_size=64, min_size=40, max_width=760, family=disp_fam
+        )
+        draw_text_binary(
+            canvas,
+            (cx, 286),
+            copy["game_title"],
+            font=title_font,
+            fg_rgb=roles.text_on_surface,
+            bg_rgb=roles.surface,
+            element="title_main_heading",
+            audit=audit,
+            anchor="mt",
+        )
+        # Symmetrical ornamental divider
+        draw.line((cx - 240, 382, cx + 240, 382), fill=roles.ornament, width=2)
+        draw.polygon([(cx, 374), (cx + 8, 382), (cx, 390), (cx - 8, 382)], fill=roles.primary)
+
+        sub_font = get_font(20, role=body_role, bold=False, family=body_fam)
+        draw_text_binary(
+            canvas,
+            (cx, 412),
+            copy["subtitle"],
+            font=sub_font,
+            fg_rgb=roles.text_muted_on_surface,
+            bg_rgb=roles.surface,
+            element="title_subtitle_0",
+            audit=audit,
+            anchor="mt",
+        )
+
+        btn_w, btn_h, btn_gap = 520, 68, 24
+        btn_y = 508
+        for idx, btn_label in enumerate(copy["buttons"]):
+            by0 = btn_y + idx * (btn_h + btn_gap)
+            draw_button(
+                canvas,
+                draw,
+                (cx - btn_w // 2, by0, cx + btn_w // 2, by0 + btn_h),
+                label=btn_label,
+                focused=(idx == 0),
+                roles=roles,
+                variant=variant,
+                audit=audit,
+                element=f"title_button_{idx}",
+            )
+
+        draw_text_binary(
+            canvas,
+            (cx, plaque_box[3] - 46),
+            copy["hint"],
+            font=get_font(15, role=mono_role, bold=False, family=mono_fam),
+            fg_rgb=roles.text_muted_on_surface,
+            bg_rgb=roles.surface,
+            element="title_footer_hint",
+            audit=audit,
+            anchor="mt",
+        )
+        return canvas, audit, roles
+
+    if variant == "ATLAS":
+        # Asymmetric left-anchored cartographic title block; right & lower vista stay open
+        col_x0, col_y0 = SAFE_MARGIN + 36, SAFE_MARGIN + 52
+        col_x1, col_y1 = 830, 790
+        draw_panel(
+            draw,
+            (col_x0, col_y0, col_x1, col_y1),
+            fill=roles.surface,
+            border=roles.ornament,
+            accent_bar=roles.primary,
+            border_width=2,
+            corner_ticks=True,
+        )
+        draw_text_binary(
+            canvas,
+            (col_x0 + 36, col_y0 + 36),
+            "CARTOGRAPHIC EXPEDITION",
+            font=get_font(15, role=mono_role, bold=True, family=mono_fam),
+            fg_rgb=roles.text_muted_on_surface,
+            bg_rgb=roles.surface,
+            element="title_kicker",
+            audit=audit,
+        )
+        title_font, _ = fit_font_size(
+            copy["game_title"], disp_role, bold=True, start_size=64, min_size=40, max_width=660, family=disp_fam
+        )
+        draw_text_binary(
+            canvas,
+            (col_x0 + 36, col_y0 + 82),
+            copy["game_title"],
+            font=title_font,
+            fg_rgb=roles.text_on_surface,
+            bg_rgb=roles.surface,
+            element="title_main_heading",
+            audit=audit,
+        )
+        draw.rectangle((col_x0 + 36, col_y0 + 172, col_x0 + 300, col_y0 + 176), fill=roles.primary)
+
+        sub_font = get_font(20, role=body_role, bold=False, family=body_fam)
+        sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=660, max_lines=2)
+        for idx, line in enumerate(sub_lines):
+            draw_text_binary(
+                canvas,
+                (col_x0 + 36, col_y0 + 198 + idx * 30),
+                line,
+                font=sub_font,
+                fg_rgb=roles.text_muted_on_surface,
+                bg_rgb=roles.surface,
+                element=f"title_subtitle_{idx}",
+                audit=audit,
+            )
+
+        btn_y = col_y0 + 298
+        btn_w, btn_h, btn_gap = 540, 68, 22
+        for idx, btn_label in enumerate(copy["buttons"]):
+            by0 = btn_y + idx * (btn_h + btn_gap)
+            draw_button(
+                canvas,
+                draw,
+                (col_x0 + 36, by0, col_x0 + 36 + btn_w, by0 + btn_h),
+                label=btn_label,
+                focused=(idx == 0),
+                roles=roles,
+                variant=variant,
+                audit=audit,
+                element=f"title_button_{idx}",
+            )
+
+        draw_text_binary(
+            canvas,
+            (col_x0 + 36, col_y1 - 44),
+            copy["hint"],
+            font=get_font(15, role=mono_role, bold=False, family=mono_fam),
+            fg_rgb=roles.text_muted_on_surface,
+            bg_rgb=roles.surface,
+            element="title_footer_hint",
+            audit=audit,
+        )
+        return canvas, audit, roles
+
+    # ORBIT: Left technical command column with cut-corner silhouette & numbered buttons
+    col_x0, col_y0 = SAFE_MARGIN + 36, SAFE_MARGIN + 64
+    col_x1, col_y1 = 810, SCREEN_SIZE[1] - SAFE_MARGIN - 64
+    cut = 28
+    draw.polygon(
+        [(col_x0, col_y0), (col_x1 - cut, col_y0), (col_x1, col_y0 + cut), (col_x1, col_y1), (col_x0 + cut, col_y1), (col_x0, col_y1 - cut)],
+        fill=roles.surface,
+        outline=roles.ornament,
+        width=2,
+    )
+    draw.rectangle((col_x0, col_y0, col_x0 + 6, col_y1 - cut), fill=roles.primary)
     draw_text_binary(
         canvas,
-        (col_x0 + 36, col_y0 + 36),
-        tag_text,
-        font=tag_font,
+        (col_x0 + 36, col_y0 + 38),
+        "NAV-SYSTEM // TELEMETRY",
+        font=get_font(15, role=mono_role, bold=True, family=mono_fam),
         fg_rgb=roles.text_muted_on_surface,
         bg_rgb=roles.surface,
-        element="title_header_tag",
+        element="title_kicker",
         audit=audit,
     )
-
-    # Game Title (serif editorial)
     title_font, _ = fit_font_size(
-        copy["game_title"], "serif", bold=True, start_size=64, min_size=36, max_width=740
+        copy["game_title"], disp_role, bold=True, start_size=60, min_size=36, max_width=640, family=disp_fam
     )
     draw_text_binary(
         canvas,
-        (col_x0 + 36, col_y0 + 96),
+        (col_x0 + 36, col_y0 + 84),
         copy["game_title"],
         font=title_font,
         fg_rgb=roles.text_on_surface,
@@ -674,17 +1119,14 @@ def render_title_screen(
         element="title_main_heading",
         audit=audit,
     )
+    draw.rectangle((col_x0 + 36, col_y0 + 172, col_x0 + 320, col_y0 + 176), fill=roles.ornament)
 
-    # Divider rule
-    draw.rectangle((col_x0 + 36, col_y0 + 184, col_x0 + 340, col_y0 + 188), fill=roles.ornament)
-
-    # Subtitle wrapped cleanly
-    sub_font = get_font(20, role="sans", bold=False)
-    sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=740, max_lines=2)
+    sub_font = get_font(19, role=mono_role, bold=False, family=mono_fam)
+    sub_lines = wrap_text(copy["subtitle"], sub_font, max_width=640, max_lines=2)
     for idx, line in enumerate(sub_lines):
         draw_text_binary(
             canvas,
-            (col_x0 + 36, col_y0 + 210 + idx * 30),
+            (col_x0 + 36, col_y0 + 202 + idx * 30),
             line,
             font=sub_font,
             fg_rgb=roles.text_muted_on_surface,
@@ -693,9 +1135,8 @@ def render_title_screen(
             audit=audit,
         )
 
-    # 3 Menu buttons
-    btn_y = col_y0 + 330
-    btn_w, btn_h, btn_gap = 560, 68, 22
+    btn_y = col_y0 + 332
+    btn_w, btn_h, btn_gap = 560, 70, 24
     for idx, btn_label in enumerate(copy["buttons"]):
         by0 = btn_y + idx * (btn_h + btn_gap)
         draw_button(
@@ -708,55 +1149,19 @@ def render_title_screen(
             variant=variant,
             audit=audit,
             element=f"title_button_{idx}",
+            index_tag=f"0{idx + 1}",
         )
 
-    # Bottom palette swatch strip inside column
-    sw_y0 = col_y1 - 146
-    sw_lbl_font = get_font(15, role="mono", bold=True)
     draw_text_binary(
         canvas,
-        (col_x0 + 36, sw_y0),
-        "STRICT 5-COLOR PALETTE",
-        font=sw_lbl_font,
-        fg_rgb=roles.text_muted_on_surface,
-        bg_rgb=roles.surface,
-        element="title_palette_caption",
-        audit=audit,
-    )
-    sw_box_y0, sw_box_y1 = sw_y0 + 30, sw_y0 + 66
-    sw_w = 136
-    for idx, item in enumerate(palette_entry["palette"]):
-        sx0 = col_x0 + 36 + idx * (sw_w + 12)
-        draw.rectangle(
-            (sx0, sw_box_y0, sx0 + sw_w, sw_box_y1),
-            fill=_rgb_tuple(item["rgb"]),
-            outline=roles.text_on_surface,
-            width=1,
-        )
-        draw_text_binary(
-            canvas,
-            (sx0, sw_box_y1 + 8),
-            str(item["hex"]).upper(),
-            font=get_font(14, role="mono", bold=False),
-            fg_rgb=roles.text_on_surface,
-            bg_rgb=roles.surface,
-            element=f"title_swatch_hex_{idx}",
-            audit=audit,
-        )
-
-    # Bottom hint bar on solid backing
-    hint_font = get_font(16, role="mono", bold=False)
-    draw_text_binary(
-        canvas,
-        (col_x0 + 36, col_y1 - 36),
-        "[ENTER] SELECT   [UP/DOWN] NAVIGATE   PALETTE FORGE STUDIO",
-        font=hint_font,
+        (col_x0 + 36, col_y1 - 46),
+        copy["hint"],
+        font=get_font(15, role=mono_role, bold=False, family=mono_fam),
         fg_rgb=roles.text_muted_on_surface,
         bg_rgb=roles.surface,
         element="title_footer_hint",
         audit=audit,
     )
-
     return canvas, audit, roles
 
 
@@ -773,8 +1178,28 @@ def render_hud_screen(
 
     draw_background_ornament(draw, SCREEN_SIZE[0], SCREEN_SIZE[1], variant, roles, mode="hud")
     copy = _variant_copy(variant, artwork)
+    vfonts = _variant_fonts(variant)
+    disp_role, disp_fam = vfonts["display"]
+    body_role, body_fam = vfonts["body"]
+    mono_role, mono_fam = vfonts["mono"]
 
-    # 1. Top-Left Status Panel (HP, Energy, Level)
+    # Optional top-center compass bearing tape for ATLAS
+    if variant == "ATLAS":
+        tape_box = (SCREEN_SIZE[0] // 2 - 220, SAFE_MARGIN, SCREEN_SIZE[0] // 2 + 220, SAFE_MARGIN + 44)
+        draw_panel(draw, tape_box, fill=roles.surface_alt, border=roles.ornament, border_width=2, corner_ticks=False)
+        draw_text_binary(
+            canvas,
+            (SCREEN_SIZE[0] // 2, SAFE_MARGIN + 22),
+            "NW   ·   N   ·   NE   ·   042°",
+            font=get_font(15, role=mono_role, bold=True, family=mono_fam),
+            fg_rgb=roles.text_on_surface_alt,
+            bg_rgb=roles.surface_alt,
+            element="hud_compass_tape",
+            audit=audit,
+            anchor="mm",
+        )
+
+    # 1. Top-Left Status Panel (Vitality, Energy, Rank/Altitude)
     tl_box = (SAFE_MARGIN, SAFE_MARGIN, SAFE_MARGIN + 460, SAFE_MARGIN + 196)
     draw_panel(
         draw,
@@ -783,12 +1208,15 @@ def render_hud_screen(
         border=roles.ornament,
         accent_bar=roles.primary,
         border_width=2,
+        corner_ticks=(variant != "ORBIT"),
     )
-    hdr_font = get_font(18, role="mono", bold=True)
+    if variant == "NOCTURNE":
+        draw.rectangle((tl_box[0] + 6, tl_box[1] + 6, tl_box[2] - 6, tl_box[3] - 6), outline=roles.ornament_alt, width=1)
+    hdr_font = get_font(17, role=disp_role if variant == "NOCTURNE" else mono_role, bold=True, family=disp_fam if variant == "NOCTURNE" else mono_fam)
     draw_text_binary(
         canvas,
         (tl_box[0] + 24, tl_box[1] + 18),
-        f"UNIT 01 // {variant}",
+        copy["status_title"],
         font=hdr_font,
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
@@ -798,8 +1226,8 @@ def render_hud_screen(
     draw_text_binary(
         canvas,
         (tl_box[2] - 20, tl_box[1] + 18),
-        "LVL 14",
-        font=hdr_font,
+        copy["level_badge"],
+        font=get_font(16, role=mono_role, bold=True, family=mono_fam),
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
         element="hud_level_badge",
@@ -811,8 +1239,8 @@ def render_hud_screen(
         draw,
         (tl_box[0] + 24, tl_box[1] + 58, tl_box[2] - 20, tl_box[1] + 106),
         ratio_value=0.84,
-        label="VITALITY",
-        value_text="840 / 1000",
+        label=copy["bar_1"][0],
+        value_text=copy["bar_1"][1],
         roles=roles,
         fill_color=roles.primary,
         audit=audit,
@@ -823,8 +1251,8 @@ def render_hud_screen(
         draw,
         (tl_box[0] + 24, tl_box[1] + 124, tl_box[2] - 20, tl_box[1] + 172),
         ratio_value=0.68,
-        label="ENERGY",
-        value_text="68 / 100",
+        label=copy["bar_2"][0],
+        value_text=copy["bar_2"][1],
         roles=roles,
         fill_color=roles.ornament,
         audit=audit,
@@ -841,12 +1269,13 @@ def render_hud_screen(
         border=roles.ornament,
         accent_bar=None,
         border_width=2,
+        corner_ticks=(variant != "ORBIT"),
     )
     draw_text_binary(
         canvas,
         (tr_box[0] + 16, tr_box[1] + 12),
-        "RADAR // MINIMAP",
-        font=get_font(15, role="mono", bold=True),
+        copy["minimap_title"],
+        font=get_font(15, role=mono_role, bold=True, family=mono_fam),
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
         element="hud_minimap_title",
@@ -857,23 +1286,26 @@ def render_hud_screen(
     mx = (map_box[0] + map_box[2]) // 2
     my = (map_box[1] + map_box[3]) // 2
     if variant == "NOCTURNE":
-        draw.rectangle((mx - 60, my - 50, mx + 10, my + 20), outline=roles.ornament, width=2)
-        draw.rectangle((mx + 10, my - 20, mx + 64, my + 48), outline=roles.ornament, width=2)
-        draw.line((mx - 60, my + 20, mx - 20, my + 60), fill=roles.ornament, width=2)
+        draw.rectangle((mx - 62, my - 52, mx + 12, my + 22), outline=roles.ornament, width=2)
+        draw.rectangle((mx + 12, my - 22, mx + 66, my + 50), outline=roles.ornament, width=2)
+        draw.line((mx - 62, my + 22, mx - 20, my + 62), fill=roles.ornament, width=2)
     elif variant == "ATLAS":
         for rad in (82, 54, 28):
             draw.ellipse((mx - rad, my - rad, mx + rad, my + rad), outline=roles.ornament, width=2)
+        draw.line((mx - 74, my + 44, mx + 52, my - 56), fill=roles.primary, width=2)
         draw.line((mx - 90, my, mx + 90, my), fill=roles.ornament_alt, width=1)
         draw.line((mx, my - 90, mx, my + 90), fill=roles.ornament_alt, width=1)
     else:
-        for r in (84, 52):
+        for r in (84, 52, 22):
             draw.ellipse((mx - r, my - r, mx + r, my + r), outline=roles.ornament, width=2)
         draw.line((mx - 88, my, mx + 88, my), fill=roles.ornament_alt, width=1)
         draw.line((mx, my - 88, mx, my + 88), fill=roles.ornament_alt, width=1)
+        for bx, by in ((mx + 50, my - 38), (mx - 64, my + 32)):
+            draw.rectangle((bx - 4, by - 4, bx + 4, by + 4), fill=roles.ornament)
     # Player marker
     draw.polygon([(mx, my - 9), (mx + 8, my + 7), (mx - 8, my + 7)], fill=roles.primary)
 
-    # 3. Bottom-Left 4 Ability / Item Slots
+    # 3. Bottom-Left 4 Relic / Gear / Module Slots
     slot_size = 104
     slot_gap = 16
     slots_w = 4 * slot_size + 3 * slot_gap + 40
@@ -885,6 +1317,7 @@ def render_hud_screen(
         border=roles.ornament,
         accent_bar=roles.primary,
         border_width=2,
+        corner_ticks=(variant != "ORBIT"),
     )
     for idx in range(4):
         sx0 = bl_box[0] + 22 + idx * (slot_size + slot_gap)
@@ -893,12 +1326,17 @@ def render_hud_screen(
         is_active = idx == 0
         slot_bg = roles.primary if is_active else roles.surface
         slot_fg = roles.text_on_primary if is_active else roles.text_on_surface
-        draw.rectangle(
-            (sx0, sy0, sx1, sy1),
-            fill=slot_bg,
-            outline=roles.text_on_surface if is_active else roles.ornament,
-            width=3 if is_active else 2,
-        )
+        slot_outline = roles.text_on_surface if is_active else roles.ornament
+        if variant == "ORBIT":
+            cut_s = 12
+            draw.polygon(
+                [(sx0, sy0), (sx1 - cut_s, sy0), (sx1, sy0 + cut_s), (sx1, sy1), (sx0 + cut_s, sy1), (sx0, sy1 - cut_s)],
+                fill=slot_bg,
+                outline=slot_outline,
+                width=3 if is_active else 2,
+            )
+        else:
+            draw.rectangle((sx0, sy0, sx1, sy1), fill=slot_bg, outline=slot_outline, width=3 if is_active else 2)
         draw_procedural_icon(
             draw,
             (sx0 + sx1) // 2,
@@ -909,11 +1347,12 @@ def render_hud_screen(
             color=slot_fg,
             bg_color=slot_bg,
         )
+        key_txt = f"0{idx + 1}" if variant == "ORBIT" else f"{idx + 1}"
         draw_text_binary(
             canvas,
             (sx0 + 8, sy0 + 6),
-            f"{idx + 1}",
-            font=get_font(14, role="mono", bold=True),
+            key_txt,
+            font=get_font(13, role=mono_role, bold=True, family=mono_fam),
             fg_rgb=slot_fg,
             bg_rgb=slot_bg,
             element=f"hud_slot_key_{idx}",
@@ -923,7 +1362,7 @@ def render_hud_screen(
             canvas,
             ((sx0 + sx1) // 2, sy1 + 10),
             copy["slots"][idx],
-            font=get_font(14, role="mono", bold=True),
+            font=get_font(14, role=mono_role, bold=True, family=mono_fam),
             fg_rgb=roles.text_on_surface_alt,
             bg_rgb=roles.surface_alt,
             element=f"hud_slot_label_{idx}",
@@ -931,7 +1370,7 @@ def render_hud_screen(
             anchor="mt",
         )
 
-    # 4. Bottom-Right Objective & Telemetry Panel
+    # 4. Bottom-Right Objective & Telemetry Panel (no HEX / CMA # tags)
     br_box = (SCREEN_SIZE[0] - SAFE_MARGIN - 480, SCREEN_SIZE[1] - SAFE_MARGIN - 162, SCREEN_SIZE[0] - SAFE_MARGIN, SCREEN_SIZE[1] - SAFE_MARGIN)
     draw_panel(
         draw,
@@ -940,12 +1379,13 @@ def render_hud_screen(
         border=roles.ornament,
         accent_bar=roles.ornament,
         border_width=2,
+        corner_ticks=(variant != "ORBIT"),
     )
     draw_text_binary(
         canvas,
         (br_box[0] + 22, br_box[1] + 18),
         copy["zone"],
-        font=get_font(16, role="mono", bold=True),
+        font=get_font(16, role=mono_role, bold=True, family=mono_fam),
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
         element="hud_zone_label",
@@ -955,32 +1395,30 @@ def render_hud_screen(
         canvas,
         (br_box[0] + 22, br_box[1] + 52),
         f"OBJ: {copy['objective']}",
-        font=get_font(18, role="sans", bold=True),
+        font=get_font(18, role=body_role, bold=True, family=body_fam),
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
         element="hud_objective_text",
         audit=audit,
     )
-    # 5-color micro-palette indicator bar
-    bar_y0, bar_y1 = br_box[1] + 100, br_box[1] + 120
+    # Variant-styled telemetry / progress divider bar (no HEX / CMA metadata)
+    bar_y0, bar_y1 = br_box[1] + 102, br_box[1] + 122
     total_bar_w = br_box[2] - br_box[0] - 44
-    cursor_x = br_box[0] + 22
-    for idx, item in enumerate(palette_entry["palette"]):
-        seg_w = int(round(total_bar_w * float(item["share"])))
-        if idx == len(palette_entry["palette"]) - 1:
-            seg_w = (br_box[0] + 22 + total_bar_w) - cursor_x
-        if seg_w > 0:
-            draw.rectangle((cursor_x, bar_y0, cursor_x + seg_w, bar_y1), fill=_rgb_tuple(item["rgb"]))
-            cursor_x += seg_w
-    draw.rectangle((br_box[0] + 22, bar_y0, br_box[0] + 22 + total_bar_w, bar_y1), outline=roles.ornament, width=1)
+    draw.rectangle((br_box[0] + 22, bar_y0, br_box[0] + 22 + total_bar_w, bar_y1), fill=roles.surface, outline=roles.ornament, width=1)
+    fill_frac = 0.67 if variant == "NOCTURNE" else (0.54 if variant == "ATLAS" else 0.78)
+    draw.rectangle((br_box[0] + 25, bar_y0 + 3, br_box[0] + 25 + int((total_bar_w - 6) * fill_frac), bar_y1 - 3), fill=roles.primary)
+    status_footer = (
+        "SANCTUM SEAL // ACTIVE" if variant == "NOCTURNE"
+        else ("BEARING 042° NE // WIND 12 KT" if variant == "ATLAS" else "LINK NOMINAL // SIGNAL 98%")
+    )
     draw_text_binary(
         canvas,
         (br_box[0] + 22, br_box[1] + 130),
-        f"CMA #{artwork['id']} // STRICT 5-COLOR HUD",
-        font=get_font(13, role="mono", bold=False),
+        status_footer,
+        font=get_font(13, role=mono_role, bold=False, family=mono_fam),
         fg_rgb=roles.text_on_surface_alt,
         bg_rgb=roles.surface_alt,
-        element="hud_footer_id",
+        element="hud_footer_status",
         audit=audit,
     )
 
