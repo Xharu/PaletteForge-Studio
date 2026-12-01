@@ -7,10 +7,10 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 - [x] A3 artworks.csv completo (id, accesión, título, artista, año, departamento, cultura, URL; licencia adicional).
 - [x] A4 Caché local sin redescarga, máximo 6 hilos, créditos completos, fallos registrados.
 ## B — 12 pts
-- [ ] B1 K-means RGB k=5, ancho ≈80, semilla 42, shares ordenados.
-- [ ] B2 features.csv: RGB HSV share de 5 colores + mean_s mean_v std_v, 38 columnas de features.
-- [ ] B3 Roles dark/light/accent explícitos, prueba de equivalencia con entrada API.
-- [ ] B4 Justificación de k, limitación de promedio y aproximación global ponderada; notebook con salidas.
+- [x] B1 K-means RGB k=5, ancho ≈80, semilla 42, shares ordenados.
+- [x] B2 features.csv: RGB HSV share de 5 colores + mean_s mean_v std_v, 38 columnas de features.
+- [x] B3 Roles dark/light/accent explícitos, prueba de equivalencia con entrada API.
+- [x] B4 Justificación de k, limitación de promedio y aproximación global ponderada; notebook con salidas.
 ## C — 20 pts
 - [ ] C1 Rango regresión justificado, clasificación >=20/Other, conteos y factibilidad.
 - [ ] C2 Split 80/20, semilla 42, stratify clasificación; CV 5 folds solo train, sin leakage.

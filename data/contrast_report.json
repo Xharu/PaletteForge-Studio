@@ -1,0 +1,2728 @@
+{
+  "total_valid_palettes": 400,
+  "accessible_count": 240,
+  "incompatible_count": 160,
+  "min_required_ratio": 4.5,
+  "incompatible_cases": [
+    {
+      "id": 75763,
+      "max_ratio": 3.5342,
+      "best_pair": {
+        "bg_hex": "#303A38",
+        "fg_hex": "#8E9151",
+        "ratio": 3.5342,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#47593B",
+        "#6E6E45",
+        "#303A38",
+        "#8E9151",
+        "#9D372B"
+      ]
+    },
+    {
+      "id": 81391,
+      "max_ratio": 2.9896,
+      "best_pair": {
+        "bg_hex": "#474335",
+        "fg_hex": "#958F57",
+        "ratio": 2.9896,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#575944",
+        "#474335",
+        "#958F57",
+        "#747550",
+        "#4C7163"
+      ]
+    },
+    {
+      "id": 84662,
+      "max_ratio": 3.7179,
+      "best_pair": {
+        "bg_hex": "#303F43",
+        "fg_hex": "#76A176",
+        "ratio": 3.7179,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#303F43",
+        "#82453C",
+        "#8E776E",
+        "#9F764F",
+        "#76A176"
+      ]
+    },
+    {
+      "id": 90249,
+      "max_ratio": 4.0014,
+      "best_pair": {
+        "bg_hex": "#79603F",
+        "fg_hex": "#E1D3BB",
+        "ratio": 4.0014,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#98784A",
+        "#8A6D45",
+        "#A38153",
+        "#79603F",
+        "#E1D3BB"
+      ]
+    },
+    {
+      "id": 92844,
+      "max_ratio": 3.3894,
+      "best_pair": {
+        "bg_hex": "#8E867A",
+        "fg_hex": "#353631",
+        "ratio": 3.3894,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#494C3F",
+        "#8E867A",
+        "#5D5E4F",
+        "#737565",
+        "#353631"
+      ]
+    },
+    {
+      "id": 93234,
+      "max_ratio": 2.0997,
+      "best_pair": {
+        "bg_hex": "#67614F",
+        "fg_hex": "#989880",
+        "ratio": 2.0997,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#777659",
+        "#7E8871",
+        "#67614F",
+        "#917B60",
+        "#989880"
+      ]
+    },
+    {
+      "id": 95259,
+      "max_ratio": 2.4456,
+      "best_pair": {
+        "bg_hex": "#161605",
+        "fg_hex": "#4A5854",
+        "ratio": 2.4456,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#161605",
+        "#22200C",
+        "#2D2C19",
+        "#3B3B2A",
+        "#4A5854"
+      ]
+    },
+    {
+      "id": 95265,
+      "max_ratio": 4.3007,
+      "best_pair": {
+        "bg_hex": "#333026",
+        "fg_hex": "#A09271",
+        "ratio": 4.3007,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#333026",
+        "#474030",
+        "#62553F",
+        "#837555",
+        "#A09271"
+      ]
+    },
+    {
+      "id": 95272,
+      "max_ratio": 2.0451,
+      "best_pair": {
+        "bg_hex": "#A3AAB2",
+        "fg_hex": "#667761",
+        "ratio": 2.0451,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#A99787",
+        "#858A80",
+        "#A3AAB2",
+        "#8BA1B2",
+        "#667761"
+      ]
+    },
+    {
+      "id": 95287,
+      "max_ratio": 2.2301,
+      "best_pair": {
+        "bg_hex": "#7A856F",
+        "fg_hex": "#ACC9D5",
+        "ratio": 2.2301,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8D998B",
+        "#7A856F",
+        "#A6AE9E",
+        "#95B5BD",
+        "#ACC9D5"
+      ]
+    },
+    {
+      "id": 97165,
+      "max_ratio": 3.3773,
+      "best_pair": {
+        "bg_hex": "#99825F",
+        "fg_hex": "#3B3329",
+        "ratio": 3.3773,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#6E5941",
+        "#7E6C50",
+        "#5B4432",
+        "#99825F",
+        "#3B3329"
+      ]
+    },
+    {
+      "id": 99443,
+      "max_ratio": 4.2868,
+      "best_pair": {
+        "bg_hex": "#29221B",
+        "fg_hex": "#8F8478",
+        "ratio": 4.2868,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#29221B",
+        "#554633",
+        "#3D3226",
+        "#685640",
+        "#8F8478"
+      ]
+    },
+    {
+      "id": 99445,
+      "max_ratio": 4.1038,
+      "best_pair": {
+        "bg_hex": "#362115",
+        "fg_hex": "#918463",
+        "ratio": 4.1038,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#4D3825",
+        "#362115",
+        "#694B2B",
+        "#7C6743",
+        "#918463"
+      ]
+    },
+    {
+      "id": 100489,
+      "max_ratio": 4.0592,
+      "best_pair": {
+        "bg_hex": "#1F1E1C",
+        "fg_hex": "#867C6D",
+        "ratio": 4.0592,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3E2B24",
+        "#1F1E1C",
+        "#503D31",
+        "#61544B",
+        "#867C6D"
+      ]
+    },
+    {
+      "id": 103997,
+      "max_ratio": 3.3933,
+      "best_pair": {
+        "bg_hex": "#19170E",
+        "fg_hex": "#7E693B",
+        "ratio": 3.3933,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#19170E",
+        "#2F2815",
+        "#46391F",
+        "#62522E",
+        "#7E693B"
+      ]
+    },
+    {
+      "id": 108555,
+      "max_ratio": 3.4982,
+      "best_pair": {
+        "bg_hex": "#28241D",
+        "fg_hex": "#78796E",
+        "ratio": 3.4982,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#28241D",
+        "#363026",
+        "#464135",
+        "#575955",
+        "#78796E"
+      ]
+    },
+    {
+      "id": 108809,
+      "max_ratio": 1.4558,
+      "best_pair": {
+        "bg_hex": "#8E977D",
+        "fg_hex": "#AEB6A1",
+        "ratio": 1.4558,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#9AA78D",
+        "#8E977D",
+        "#BEB092",
+        "#AEB6A1",
+        "#AC9E82"
+      ]
+    },
+    {
+      "id": 108999,
+      "max_ratio": 2.7364,
+      "best_pair": {
+        "bg_hex": "#51614E",
+        "fg_hex": "#B1A687",
+        "ratio": 2.7364,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#68755F",
+        "#86886D",
+        "#51614E",
+        "#B1A687",
+        "#7DA19D"
+      ]
+    },
+    {
+      "id": 110180,
+      "max_ratio": 3.1276,
+      "best_pair": {
+        "bg_hex": "#1F160E",
+        "fg_hex": "#736639",
+        "ratio": 3.1276,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#1F160E",
+        "#2C2414",
+        "#5B5027",
+        "#3D3519",
+        "#736639"
+      ]
+    },
+    {
+      "id": 111435,
+      "max_ratio": 4.4669,
+      "best_pair": {
+        "bg_hex": "#363930",
+        "fg_hex": "#B19E6B",
+        "ratio": 4.4669,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#92804A",
+        "#61452C",
+        "#363930",
+        "#78623D",
+        "#B19E6B"
+      ]
+    },
+    {
+      "id": 111479,
+      "max_ratio": 3.113,
+      "best_pair": {
+        "bg_hex": "#332B20",
+        "fg_hex": "#6F797A",
+        "ratio": 3.113,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#483E2F",
+        "#332B20",
+        "#555D5D",
+        "#66543B",
+        "#6F797A"
+      ]
+    },
+    {
+      "id": 111691,
+      "max_ratio": 2.2965,
+      "best_pair": {
+        "bg_hex": "#322F2A",
+        "fg_hex": "#6A6559",
+        "ratio": 2.2965,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#322F2A",
+        "#403A33",
+        "#4D463D",
+        "#5B5449",
+        "#6A6559"
+      ]
+    },
+    {
+      "id": 113026,
+      "max_ratio": 3.5666,
+      "best_pair": {
+        "bg_hex": "#6C6E58",
+        "fg_hex": "#DDD4C5",
+        "ratio": 3.5666,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B0514F",
+        "#6C6E58",
+        "#A18267",
+        "#DDD4C5",
+        "#C3AF90"
+      ]
+    },
+    {
+      "id": 114209,
+      "max_ratio": 1.7781,
+      "best_pair": {
+        "bg_hex": "#D5C8B2",
+        "fg_hex": "#A99471",
+        "ratio": 1.7781,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CEBFA8",
+        "#D5C8B2",
+        "#C5B59B",
+        "#B9A688",
+        "#A99471"
+      ]
+    },
+    {
+      "id": 114684,
+      "max_ratio": 3.9378,
+      "best_pair": {
+        "bg_hex": "#A39189",
+        "fg_hex": "#48322D",
+        "ratio": 3.9378,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#836755",
+        "#64554C",
+        "#A39189",
+        "#48322D",
+        "#763637"
+      ]
+    },
+    {
+      "id": 114776,
+      "max_ratio": 4.2695,
+      "best_pair": {
+        "bg_hex": "#43382C",
+        "fg_hex": "#A09E9B",
+        "ratio": 4.2695,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#95784D",
+        "#816848",
+        "#64523B",
+        "#43382C",
+        "#A09E9B"
+      ]
+    },
+    {
+      "id": 114777,
+      "max_ratio": 3.0598,
+      "best_pair": {
+        "bg_hex": "#9A7A4E",
+        "fg_hex": "#3D3429",
+        "ratio": 3.0598,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#896B48",
+        "#9A7A4E",
+        "#3D3429",
+        "#534335",
+        "#725A41"
+      ]
+    },
+    {
+      "id": 114778,
+      "max_ratio": 3.0909,
+      "best_pair": {
+        "bg_hex": "#45372A",
+        "fg_hex": "#9D8059",
+        "ratio": 3.0909,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#917147",
+        "#7C6348",
+        "#45372A",
+        "#5F4D39",
+        "#9D8059"
+      ]
+    },
+    {
+      "id": 115067,
+      "max_ratio": 3.3464,
+      "best_pair": {
+        "bg_hex": "#A58C68",
+        "fg_hex": "#36403D",
+        "ratio": 3.3464,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#96683D",
+        "#714026",
+        "#A58C68",
+        "#36403D",
+        "#6D6C5D"
+      ]
+    },
+    {
+      "id": 115405,
+      "max_ratio": 2.6094,
+      "best_pair": {
+        "bg_hex": "#BF9663",
+        "fg_hex": "#3F5F53",
+        "ratio": 2.6094,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#5F90A0",
+        "#BF9663",
+        "#5B7D6B",
+        "#3F5F53",
+        "#898F71"
+      ]
+    },
+    {
+      "id": 115987,
+      "max_ratio": 1.538,
+      "best_pair": {
+        "bg_hex": "#DACCB7",
+        "fg_hex": "#B6A487",
+        "ratio": 1.538,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#D4C4AD",
+        "#CEBDA4",
+        "#DACCB7",
+        "#C5B398",
+        "#B6A487"
+      ]
+    },
+    {
+      "id": 117032,
+      "max_ratio": 3.3314,
+      "best_pair": {
+        "bg_hex": "#372817",
+        "fg_hex": "#90765A",
+        "ratio": 3.3314,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#553B23",
+        "#755232",
+        "#372817",
+        "#565A47",
+        "#90765A"
+      ]
+    },
+    {
+      "id": 117774,
+      "max_ratio": 4.3167,
+      "best_pair": {
+        "bg_hex": "#40372B",
+        "fg_hex": "#9A9F95",
+        "ratio": 4.3167,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#58503F",
+        "#736A52",
+        "#40372B",
+        "#878270",
+        "#9A9F95"
+      ]
+    },
+    {
+      "id": 122351,
+      "max_ratio": 4.3832,
+      "best_pair": {
+        "bg_hex": "#B89963",
+        "fg_hex": "#44351E",
+        "ratio": 4.3832,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#69644F",
+        "#8A7D5F",
+        "#B89963",
+        "#966534",
+        "#44351E"
+      ]
+    },
+    {
+      "id": 123168,
+      "max_ratio": 2.6304,
+      "best_pair": {
+        "bg_hex": "#2B3535",
+        "fg_hex": "#71736D",
+        "ratio": 2.6304,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#2B3535",
+        "#405251",
+        "#894A45",
+        "#5E382D",
+        "#71736D"
+      ]
+    },
+    {
+      "id": 123490,
+      "max_ratio": 2.6997,
+      "best_pair": {
+        "bg_hex": "#11110E",
+        "fg_hex": "#60584C",
+        "ratio": 2.6997,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#201F1C",
+        "#11110E",
+        "#444038",
+        "#352D21",
+        "#60584C"
+      ]
+    },
+    {
+      "id": 124076,
+      "max_ratio": 3.5593,
+      "best_pair": {
+        "bg_hex": "#343239",
+        "fg_hex": "#9E8277",
+        "ratio": 3.5593,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#845F46",
+        "#634737",
+        "#343239",
+        "#505B82",
+        "#9E8277"
+      ]
+    },
+    {
+      "id": 124092,
+      "max_ratio": 4.3148,
+      "best_pair": {
+        "bg_hex": "#25221B",
+        "fg_hex": "#89857C",
+        "ratio": 4.3148,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#25221B",
+        "#4E3E2D",
+        "#642218",
+        "#5B5C55",
+        "#89857C"
+      ]
+    },
+    {
+      "id": 124679,
+      "max_ratio": 2.8408,
+      "best_pair": {
+        "bg_hex": "#14130C",
+        "fg_hex": "#655D45",
+        "ratio": 2.8408,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#14130C",
+        "#655D45",
+        "#504A33",
+        "#3B3524",
+        "#282316"
+      ]
+    },
+    {
+      "id": 125104,
+      "max_ratio": 2.3695,
+      "best_pair": {
+        "bg_hex": "#3D392C",
+        "fg_hex": "#767163",
+        "ratio": 2.3695,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#675F50",
+        "#675235",
+        "#514C3D",
+        "#3D392C",
+        "#767163"
+      ]
+    },
+    {
+      "id": 125234,
+      "max_ratio": 1.5465,
+      "best_pair": {
+        "bg_hex": "#9A937D",
+        "fg_hex": "#72755F",
+        "ratio": 1.5465,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#5D889C",
+        "#557987",
+        "#6C7D7E",
+        "#9A937D",
+        "#72755F"
+      ]
+    },
+    {
+      "id": 125249,
+      "max_ratio": 3.428,
+      "best_pair": {
+        "bg_hex": "#514B3A",
+        "fg_hex": "#AAA385",
+        "ratio": 3.428,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8E8668",
+        "#6B6754",
+        "#514B3A",
+        "#876838",
+        "#AAA385"
+      ]
+    },
+    {
+      "id": 126769,
+      "max_ratio": 3.6841,
+      "best_pair": {
+        "bg_hex": "#29321F",
+        "fg_hex": "#7A8A82",
+        "ratio": 3.6841,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3A4227",
+        "#29321F",
+        "#4E5134",
+        "#706C49",
+        "#7A8A82"
+      ]
+    },
+    {
+      "id": 128072,
+      "max_ratio": 3.9446,
+      "best_pair": {
+        "bg_hex": "#445C43",
+        "fg_hex": "#BEBEBB",
+        "ratio": 3.9446,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#445C43",
+        "#616F57",
+        "#858770",
+        "#BEBEBB",
+        "#A3A095"
+      ]
+    },
+    {
+      "id": 128364,
+      "max_ratio": 3.3535,
+      "best_pair": {
+        "bg_hex": "#988271",
+        "fg_hex": "#39352C",
+        "ratio": 3.3535,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#988271",
+        "#826654",
+        "#6E442F",
+        "#4C544E",
+        "#39352C"
+      ]
+    },
+    {
+      "id": 128391,
+      "max_ratio": 2.868,
+      "best_pair": {
+        "bg_hex": "#110B08",
+        "fg_hex": "#575C5A",
+        "ratio": 2.868,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#110B08",
+        "#291B13",
+        "#522918",
+        "#3D3934",
+        "#575C5A"
+      ]
+    },
+    {
+      "id": 128392,
+      "max_ratio": 2.7813,
+      "best_pair": {
+        "bg_hex": "#2C4633",
+        "fg_hex": "#758A75",
+        "ratio": 2.7813,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3B553D",
+        "#4B6347",
+        "#2C4633",
+        "#5C7155",
+        "#758A75"
+      ]
+    },
+    {
+      "id": 128459,
+      "max_ratio": 3.9506,
+      "best_pair": {
+        "bg_hex": "#5C5F50",
+        "fg_hex": "#E2C689",
+        "ratio": 3.9506,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CDAC71",
+        "#5C5F50",
+        "#E2C689",
+        "#A4764E",
+        "#82936F"
+      ]
+    },
+    {
+      "id": 128842,
+      "max_ratio": 4.3387,
+      "best_pair": {
+        "bg_hex": "#191917",
+        "fg_hex": "#977861",
+        "ratio": 4.3387,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#191917",
+        "#272520",
+        "#3E3228",
+        "#634735",
+        "#977861"
+      ]
+    },
+    {
+      "id": 130361,
+      "max_ratio": 4.1217,
+      "best_pair": {
+        "bg_hex": "#5C5343",
+        "fg_hex": "#D5BB9E",
+        "ratio": 4.1217,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#847158",
+        "#5C5343",
+        "#70624D",
+        "#D5BB9E",
+        "#B49C81"
+      ]
+    },
+    {
+      "id": 130392,
+      "max_ratio": 3.2519,
+      "best_pair": {
+        "bg_hex": "#342B23",
+        "fg_hex": "#887867",
+        "ratio": 3.2519,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#47392E",
+        "#342B23",
+        "#5B493B",
+        "#6C5E50",
+        "#887867"
+      ]
+    },
+    {
+      "id": 130457,
+      "max_ratio": 2.4728,
+      "best_pair": {
+        "bg_hex": "#4C5144",
+        "fg_hex": "#9C8B72",
+        "ratio": 2.4728,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#59664B",
+        "#4C5144",
+        "#796A55",
+        "#847A66",
+        "#9C8B72"
+      ]
+    },
+    {
+      "id": 130496,
+      "max_ratio": 3.9087,
+      "best_pair": {
+        "bg_hex": "#4F453A",
+        "fg_hex": "#B7A58C",
+        "ratio": 3.9087,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#705B43",
+        "#62513E",
+        "#4F453A",
+        "#B7A58C",
+        "#99866E"
+      ]
+    },
+    {
+      "id": 130497,
+      "max_ratio": 3.8158,
+      "best_pair": {
+        "bg_hex": "#EFE3D4",
+        "fg_hex": "#787166",
+        "ratio": 3.8158,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#C6B298",
+        "#EFE3D4",
+        "#D4BFA4",
+        "#A49683",
+        "#787166"
+      ]
+    },
+    {
+      "id": 130638,
+      "max_ratio": 1.4522,
+      "best_pair": {
+        "bg_hex": "#D5C5A7",
+        "fg_hex": "#B5A381",
+        "ratio": 1.4522,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#D0BFA0",
+        "#CCBB9B",
+        "#D5C5A7",
+        "#C4B392",
+        "#B5A381"
+      ]
+    },
+    {
+      "id": 130707,
+      "max_ratio": 3.7578,
+      "best_pair": {
+        "bg_hex": "#1C1C13",
+        "fg_hex": "#817553",
+        "ratio": 3.7578,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#1C1C13",
+        "#2A281B",
+        "#3A3928",
+        "#4F4E37",
+        "#817553"
+      ]
+    },
+    {
+      "id": 131672,
+      "max_ratio": 1.993,
+      "best_pair": {
+        "bg_hex": "#D8CDBE",
+        "fg_hex": "#979188",
+        "ratio": 1.993,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CDC2B2",
+        "#A79F95",
+        "#D8CDBE",
+        "#BEB4A6",
+        "#979188"
+      ]
+    },
+    {
+      "id": 132015,
+      "max_ratio": 3.3158,
+      "best_pair": {
+        "bg_hex": "#C5B8A4",
+        "fg_hex": "#615E57",
+        "ratio": 3.3158,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#C5B8A4",
+        "#B8AB98",
+        "#A29787",
+        "#867E72",
+        "#615E57"
+      ]
+    },
+    {
+      "id": 133012,
+      "max_ratio": 2.5399,
+      "best_pair": {
+        "bg_hex": "#5D4A3E",
+        "fg_hex": "#A88868",
+        "ratio": 2.5399,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#5D4A3E",
+        "#785C44",
+        "#9B6443",
+        "#8A725B",
+        "#A88868"
+      ]
+    },
+    {
+      "id": 133068,
+      "max_ratio": 2.6274,
+      "best_pair": {
+        "bg_hex": "#7A665D",
+        "fg_hex": "#C3B2A2",
+        "ratio": 2.6274,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#89786D",
+        "#9B897B",
+        "#AE9C8D",
+        "#7A665D",
+        "#C3B2A2"
+      ]
+    },
+    {
+      "id": 134430,
+      "max_ratio": 1.3521,
+      "best_pair": {
+        "bg_hex": "#C2B49A",
+        "fg_hex": "#AD9979",
+        "ratio": 1.3521,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B6A586",
+        "#B4A07D",
+        "#BCAA8C",
+        "#C2B49A",
+        "#AD9979"
+      ]
+    },
+    {
+      "id": 135173,
+      "max_ratio": 2.9481,
+      "best_pair": {
+        "bg_hex": "#314238",
+        "fg_hex": "#7C8A7F",
+        "ratio": 2.9481,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#5F7363",
+        "#465D50",
+        "#314238",
+        "#7C8A7F",
+        "#937D57"
+      ]
+    },
+    {
+      "id": 135185,
+      "max_ratio": 2.5304,
+      "best_pair": {
+        "bg_hex": "#49655F",
+        "fg_hex": "#A4A49D",
+        "ratio": 2.5304,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#6B9BB7",
+        "#6E827E",
+        "#49655F",
+        "#BF906E",
+        "#A4A49D"
+      ]
+    },
+    {
+      "id": 135238,
+      "max_ratio": 3.1344,
+      "best_pair": {
+        "bg_hex": "#0E0D0E",
+        "fg_hex": "#745E34",
+        "ratio": 3.1344,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#0E0D0E",
+        "#1F1A0D",
+        "#5B4525",
+        "#372A13",
+        "#745E34"
+      ]
+    },
+    {
+      "id": 135265,
+      "max_ratio": 3.5401,
+      "best_pair": {
+        "bg_hex": "#0D0909",
+        "fg_hex": "#7D6349",
+        "ratio": 3.5401,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#0D0909",
+        "#412B21",
+        "#251915",
+        "#614733",
+        "#7D6349"
+      ]
+    },
+    {
+      "id": 135273,
+      "max_ratio": 2.3012,
+      "best_pair": {
+        "bg_hex": "#CDB496",
+        "fg_hex": "#8B7155",
+        "ratio": 2.3012,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CDB496",
+        "#C5AA8C",
+        "#BA9B7C",
+        "#A88D71",
+        "#8B7155"
+      ]
+    },
+    {
+      "id": 135310,
+      "max_ratio": 3.1475,
+      "best_pair": {
+        "bg_hex": "#9AB19C",
+        "fg_hex": "#465D42",
+        "ratio": 3.1475,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3A7AA5",
+        "#758C6B",
+        "#9AB19C",
+        "#7D741A",
+        "#465D42"
+      ]
+    },
+    {
+      "id": 135333,
+      "max_ratio": 2.6729,
+      "best_pair": {
+        "bg_hex": "#EED2B2",
+        "fg_hex": "#947E63",
+        "ratio": 2.6729,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#EED2B2",
+        "#E0C5A5",
+        "#CFB597",
+        "#B89F82",
+        "#947E63"
+      ]
+    },
+    {
+      "id": 135336,
+      "max_ratio": 4.34,
+      "best_pair": {
+        "bg_hex": "#211914",
+        "fg_hex": "#937C59",
+        "ratio": 4.34,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3A2918",
+        "#4C3922",
+        "#211914",
+        "#69583D",
+        "#937C59"
+      ]
+    },
+    {
+      "id": 135430,
+      "max_ratio": 3.2413,
+      "best_pair": {
+        "bg_hex": "#88714E",
+        "fg_hex": "#272628",
+        "ratio": 3.2413,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#524437",
+        "#88714E",
+        "#40372F",
+        "#272628",
+        "#665440"
+      ]
+    },
+    {
+      "id": 135431,
+      "max_ratio": 3.3211,
+      "best_pair": {
+        "bg_hex": "#88724F",
+        "fg_hex": "#262526",
+        "ratio": 3.3211,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3D352E",
+        "#514436",
+        "#88724F",
+        "#262526",
+        "#63503D"
+      ]
+    },
+    {
+      "id": 135432,
+      "max_ratio": 3.3405,
+      "best_pair": {
+        "bg_hex": "#8B7350",
+        "fg_hex": "#282627",
+        "ratio": 3.3405,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#473D33",
+        "#574838",
+        "#8B7350",
+        "#282627",
+        "#67533F"
+      ]
+    },
+    {
+      "id": 135480,
+      "max_ratio": 3.6867,
+      "best_pair": {
+        "bg_hex": "#323D42",
+        "fg_hex": "#8A95A7",
+        "ratio": 3.6867,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#323D42",
+        "#496874",
+        "#64514E",
+        "#8E746F",
+        "#8A95A7"
+      ]
+    },
+    {
+      "id": 135592,
+      "max_ratio": 3.0465,
+      "best_pair": {
+        "bg_hex": "#C0B298",
+        "fg_hex": "#655F4F",
+        "ratio": 3.0465,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#C0B298",
+        "#7B7462",
+        "#948972",
+        "#AC9F85",
+        "#655F4F"
+      ]
+    },
+    {
+      "id": 135595,
+      "max_ratio": 1.6054,
+      "best_pair": {
+        "bg_hex": "#DCD1C0",
+        "fg_hex": "#A2A8A4",
+        "ratio": 1.6054,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#C9B8A1",
+        "#BFAE98",
+        "#D2C2AA",
+        "#DCD1C0",
+        "#A2A8A4"
+      ]
+    },
+    {
+      "id": 135964,
+      "max_ratio": 1.965,
+      "best_pair": {
+        "bg_hex": "#F2E6D5",
+        "fg_hex": "#BBA383",
+        "ratio": 1.965,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#E4CEAC",
+        "#F2E6D5",
+        "#D6BB96",
+        "#E4D8C4",
+        "#BBA383"
+      ]
+    },
+    {
+      "id": 136295,
+      "max_ratio": 2.4463,
+      "best_pair": {
+        "bg_hex": "#DECCB2",
+        "fg_hex": "#997D64",
+        "ratio": 2.4463,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B19773",
+        "#BEA27C",
+        "#C4B096",
+        "#DECCB2",
+        "#997D64"
+      ]
+    },
+    {
+      "id": 136510,
+      "max_ratio": 3.1792,
+      "best_pair": {
+        "bg_hex": "#444A38",
+        "fg_hex": "#9C969C",
+        "ratio": 3.1792,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#6B6B70",
+        "#606656",
+        "#7D798B",
+        "#444A38",
+        "#9C969C"
+      ]
+    },
+    {
+      "id": 136668,
+      "max_ratio": 3.3861,
+      "best_pair": {
+        "bg_hex": "#8E7456",
+        "fg_hex": "#E1E1ED",
+        "ratio": 3.3861,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8E7456",
+        "#A48D73",
+        "#B7AC9A",
+        "#E1E1ED",
+        "#D7CEC5"
+      ]
+    },
+    {
+      "id": 136922,
+      "max_ratio": 3.3478,
+      "best_pair": {
+        "bg_hex": "#999897",
+        "fg_hex": "#454540",
+        "ratio": 3.3478,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#999897",
+        "#8F6A55",
+        "#745A47",
+        "#B1774E",
+        "#454540"
+      ]
+    },
+    {
+      "id": 136949,
+      "max_ratio": 3.6756,
+      "best_pair": {
+        "bg_hex": "#DCD9CB",
+        "fg_hex": "#796B51",
+        "ratio": 3.6756,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DCD9CB",
+        "#96805F",
+        "#CEC5B1",
+        "#796B51",
+        "#AD9D81"
+      ]
+    },
+    {
+      "id": 136950,
+      "max_ratio": 3.7609,
+      "best_pair": {
+        "bg_hex": "#DBD5C4",
+        "fg_hex": "#75674F",
+        "ratio": 3.7609,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DBD5C4",
+        "#95805E",
+        "#C8BBA6",
+        "#75674F",
+        "#B2A289"
+      ]
+    },
+    {
+      "id": 137259,
+      "max_ratio": 4.0591,
+      "best_pair": {
+        "bg_hex": "#242420",
+        "fg_hex": "#938059",
+        "ratio": 4.0591,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#242420",
+        "#403A30",
+        "#5F4E3C",
+        "#816645",
+        "#938059"
+      ]
+    },
+    {
+      "id": 137646,
+      "max_ratio": 2.8208,
+      "best_pair": {
+        "bg_hex": "#6E6E6D",
+        "fg_hex": "#D0BEA7",
+        "ratio": 2.8208,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#BCA08D",
+        "#6E6E6D",
+        "#D0BEA7",
+        "#8B8784",
+        "#AF7A6D"
+      ]
+    },
+    {
+      "id": 137890,
+      "max_ratio": 4.2449,
+      "best_pair": {
+        "bg_hex": "#CDB692",
+        "fg_hex": "#4D4E50",
+        "ratio": 4.2449,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CDB692",
+        "#B09376",
+        "#9F645C",
+        "#4D4E50",
+        "#717F96"
+      ]
+    },
+    {
+      "id": 138359,
+      "max_ratio": 3.1767,
+      "best_pair": {
+        "bg_hex": "#0D0D0A",
+        "fg_hex": "#6E5F54",
+        "ratio": 3.1767,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#0D0D0A",
+        "#1A1813",
+        "#2B2921",
+        "#403D32",
+        "#6E5F54"
+      ]
+    },
+    {
+      "id": 138881,
+      "max_ratio": 2.9987,
+      "best_pair": {
+        "bg_hex": "#783329",
+        "fg_hex": "#9C9382",
+        "ratio": 2.9987,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#854537",
+        "#783329",
+        "#915548",
+        "#9A6C5E",
+        "#9C9382"
+      ]
+    },
+    {
+      "id": 139454,
+      "max_ratio": 3.658,
+      "best_pair": {
+        "bg_hex": "#AEAEA7",
+        "fg_hex": "#4E504B",
+        "ratio": 3.658,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#AEAEA7",
+        "#9B9C95",
+        "#858680",
+        "#6C6D67",
+        "#4E504B"
+      ]
+    },
+    {
+      "id": 139727,
+      "max_ratio": 3.7986,
+      "best_pair": {
+        "bg_hex": "#413C36",
+        "fg_hex": "#AC9575",
+        "ratio": 3.7986,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#947A55",
+        "#765B42",
+        "#495157",
+        "#413C36",
+        "#AC9575"
+      ]
+    },
+    {
+      "id": 139746,
+      "max_ratio": 1.8329,
+      "best_pair": {
+        "bg_hex": "#E4CAB0",
+        "fg_hex": "#AC947F",
+        "ratio": 1.8329,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DAC0A7",
+        "#D3B89F",
+        "#E4CAB0",
+        "#BFA48D",
+        "#AC947F"
+      ]
+    },
+    {
+      "id": 139830,
+      "max_ratio": 3.9301,
+      "best_pair": {
+        "bg_hex": "#DAD4C2",
+        "fg_hex": "#72634D",
+        "ratio": 3.9301,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DAD4C2",
+        "#988667",
+        "#89775A",
+        "#C0B49D",
+        "#72634D"
+      ]
+    },
+    {
+      "id": 140078,
+      "max_ratio": 4.1899,
+      "best_pair": {
+        "bg_hex": "#49453B",
+        "fg_hex": "#A0AEB4",
+        "ratio": 4.1899,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#49453B",
+        "#748AA0",
+        "#645D4E",
+        "#A0AEB4",
+        "#837966"
+      ]
+    },
+    {
+      "id": 141484,
+      "max_ratio": 1.8699,
+      "best_pair": {
+        "bg_hex": "#9B8E75",
+        "fg_hex": "#CEC5AA",
+        "ratio": 1.8699,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B6A88D",
+        "#AA9C80",
+        "#C2B497",
+        "#9B8E75",
+        "#CEC5AA"
+      ]
+    },
+    {
+      "id": 141549,
+      "max_ratio": 2.5189,
+      "best_pair": {
+        "bg_hex": "#615440",
+        "fg_hex": "#141312",
+        "ratio": 2.5189,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#403526",
+        "#615440",
+        "#504434",
+        "#141312",
+        "#2D261D"
+      ]
+    },
+    {
+      "id": 141936,
+      "max_ratio": 4.3148,
+      "best_pair": {
+        "bg_hex": "#261D1A",
+        "fg_hex": "#9D7C62",
+        "ratio": 4.3148,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#261D1A",
+        "#58402E",
+        "#6D553D",
+        "#402D23",
+        "#9D7C62"
+      ]
+    },
+    {
+      "id": 142298,
+      "max_ratio": 3.1254,
+      "best_pair": {
+        "bg_hex": "#2B2119",
+        "fg_hex": "#896945",
+        "ratio": 3.1254,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#2B2119",
+        "#3F3121",
+        "#634B2E",
+        "#612719",
+        "#896945"
+      ]
+    },
+    {
+      "id": 142664,
+      "max_ratio": 3.4085,
+      "best_pair": {
+        "bg_hex": "#B19D8C",
+        "fg_hex": "#484B45",
+        "ratio": 3.4085,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#988D7C",
+        "#7D7A6A",
+        "#626559",
+        "#B19D8C",
+        "#484B45"
+      ]
+    },
+    {
+      "id": 142792,
+      "max_ratio": 2.9192,
+      "best_pair": {
+        "bg_hex": "#9D7031",
+        "fg_hex": "#37312F",
+        "ratio": 2.9192,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#946F55",
+        "#6A533D",
+        "#9D7031",
+        "#37312F",
+        "#2B385F"
+      ]
+    },
+    {
+      "id": 143304,
+      "max_ratio": 2.7238,
+      "best_pair": {
+        "bg_hex": "#876550",
+        "fg_hex": "#C8B8AD",
+        "ratio": 2.7238,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#876550",
+        "#E7AF4A",
+        "#C15D4F",
+        "#AD9785",
+        "#C8B8AD"
+      ]
+    },
+    {
+      "id": 143761,
+      "max_ratio": 4.4854,
+      "best_pair": {
+        "bg_hex": "#26211F",
+        "fg_hex": "#98856F",
+        "ratio": 4.4854,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#26211F",
+        "#4C3427",
+        "#716043",
+        "#7F351D",
+        "#98856F"
+      ]
+    },
+    {
+      "id": 143776,
+      "max_ratio": 4.3145,
+      "best_pair": {
+        "bg_hex": "#E9D4B6",
+        "fg_hex": "#6E5E4E",
+        "ratio": 4.3145,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CCB598",
+        "#B09A7E",
+        "#917D65",
+        "#E9D4B6",
+        "#6E5E4E"
+      ]
+    },
+    {
+      "id": 144270,
+      "max_ratio": 4.4525,
+      "best_pair": {
+        "bg_hex": "#231F1B",
+        "fg_hex": "#94836A",
+        "ratio": 4.4525,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#231F1B",
+        "#332B22",
+        "#544433",
+        "#705F49",
+        "#94836A"
+      ]
+    },
+    {
+      "id": 144693,
+      "max_ratio": 2.7535,
+      "best_pair": {
+        "bg_hex": "#88775B",
+        "fg_hex": "#D9CDB1",
+        "ratio": 2.7535,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B69D77",
+        "#C6AB83",
+        "#A38D6B",
+        "#88775B",
+        "#D9CDB1"
+      ]
+    },
+    {
+      "id": 144732,
+      "max_ratio": 3.5668,
+      "best_pair": {
+        "bg_hex": "#392E24",
+        "fg_hex": "#928275",
+        "ratio": 3.5668,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#4C4037",
+        "#392E24",
+        "#625448",
+        "#78685C",
+        "#928275"
+      ]
+    },
+    {
+      "id": 144743,
+      "max_ratio": 4.1529,
+      "best_pair": {
+        "bg_hex": "#45372C",
+        "fg_hex": "#AE9884",
+        "ratio": 4.1529,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8F806C",
+        "#83715F",
+        "#655040",
+        "#45372C",
+        "#AE9884"
+      ]
+    },
+    {
+      "id": 144961,
+      "max_ratio": 3.7833,
+      "best_pair": {
+        "bg_hex": "#9D7960",
+        "fg_hex": "#2D2621",
+        "ratio": 3.7833,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#5D4332",
+        "#815E45",
+        "#9D7960",
+        "#8F3327",
+        "#2D2621"
+      ]
+    },
+    {
+      "id": 144967,
+      "max_ratio": 4.2097,
+      "best_pair": {
+        "bg_hex": "#302E2A",
+        "fg_hex": "#9D8D7A",
+        "ratio": 4.2097,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3D3E39",
+        "#302E2A",
+        "#4F4F48",
+        "#706B5F",
+        "#9D8D7A"
+      ]
+    },
+    {
+      "id": 144968,
+      "max_ratio": 4.0164,
+      "best_pair": {
+        "bg_hex": "#B98D63",
+        "fg_hex": "#60240E",
+        "ratio": 4.0164,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B98D63",
+        "#783D1F",
+        "#A39279",
+        "#60240E",
+        "#9D653F"
+      ]
+    },
+    {
+      "id": 145010,
+      "max_ratio": 2.9118,
+      "best_pair": {
+        "bg_hex": "#A4937A",
+        "fg_hex": "#574938",
+        "ratio": 2.9118,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#9A8B72",
+        "#A4937A",
+        "#8E816B",
+        "#7E715E",
+        "#574938"
+      ]
+    },
+    {
+      "id": 145953,
+      "max_ratio": 1.2957,
+      "best_pair": {
+        "bg_hex": "#CFC5B1",
+        "fg_hex": "#BCAC95",
+        "ratio": 1.2957,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CDC1AC",
+        "#CABCA7",
+        "#CFC5B1",
+        "#C3B7A3",
+        "#BCAC95"
+      ]
+    },
+    {
+      "id": 145960,
+      "max_ratio": 3.9713,
+      "best_pair": {
+        "bg_hex": "#252720",
+        "fg_hex": "#8F825D",
+        "ratio": 3.9713,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#252720",
+        "#3C3629",
+        "#514837",
+        "#6B6145",
+        "#8F825D"
+      ]
+    },
+    {
+      "id": 146037,
+      "max_ratio": 3.9006,
+      "best_pair": {
+        "bg_hex": "#BFA88F",
+        "fg_hex": "#5B462F",
+        "ratio": 3.9006,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#BFA88F",
+        "#B09C85",
+        "#9E8973",
+        "#85725F",
+        "#5B462F"
+      ]
+    },
+    {
+      "id": 146148,
+      "max_ratio": 4.1375,
+      "best_pair": {
+        "bg_hex": "#332B26",
+        "fg_hex": "#A58768",
+        "ratio": 4.1375,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#332B26",
+        "#3F342B",
+        "#5B493D",
+        "#81604D",
+        "#A58768"
+      ]
+    },
+    {
+      "id": 146186,
+      "max_ratio": 3.8999,
+      "best_pair": {
+        "bg_hex": "#E3B16C",
+        "fg_hex": "#515643",
+        "ratio": 3.8999,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#D39F5E",
+        "#E3B16C",
+        "#AA8D64",
+        "#515643",
+        "#887551"
+      ]
+    },
+    {
+      "id": 147607,
+      "max_ratio": 4.281,
+      "best_pair": {
+        "bg_hex": "#3E342A",
+        "fg_hex": "#A6987C",
+        "ratio": 4.281,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#584A3A",
+        "#6B5C48",
+        "#3E342A",
+        "#847459",
+        "#A6987C"
+      ]
+    },
+    {
+      "id": 147938,
+      "max_ratio": 3.6719,
+      "best_pair": {
+        "bg_hex": "#352E22",
+        "fg_hex": "#8A8675",
+        "ratio": 3.6719,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#48422F",
+        "#59533E",
+        "#352E22",
+        "#6C664F",
+        "#8A8675"
+      ]
+    },
+    {
+      "id": 148297,
+      "max_ratio": 4.0566,
+      "best_pair": {
+        "bg_hex": "#312F24",
+        "fg_hex": "#9F8A6F",
+        "ratio": 4.0566,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#312F24",
+        "#464A3A",
+        "#756552",
+        "#67462C",
+        "#9F8A6F"
+      ]
+    },
+    {
+      "id": 148301,
+      "max_ratio": 3.6183,
+      "best_pair": {
+        "bg_hex": "#2B2D20",
+        "fg_hex": "#8C806D",
+        "ratio": 3.6183,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#483F2B",
+        "#2B2D20",
+        "#635842",
+        "#8C806D",
+        "#7C3525"
+      ]
+    },
+    {
+      "id": 148368,
+      "max_ratio": 4.4694,
+      "best_pair": {
+        "bg_hex": "#9F9B7B",
+        "fg_hex": "#373328",
+        "ratio": 4.4694,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#878266",
+        "#6F6F59",
+        "#9F9B7B",
+        "#555646",
+        "#373328"
+      ]
+    },
+    {
+      "id": 148395,
+      "max_ratio": 3.2646,
+      "best_pair": {
+        "bg_hex": "#8C7353",
+        "fg_hex": "#DCDBE6",
+        "ratio": 3.2646,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8C7353",
+        "#ADA191",
+        "#CFC3B4",
+        "#968877",
+        "#DCDBE6"
+      ]
+    },
+    {
+      "id": 148861,
+      "max_ratio": 3.003,
+      "best_pair": {
+        "bg_hex": "#747371",
+        "fg_hex": "#2F2A23",
+        "ratio": 3.003,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#747371",
+        "#2F2A23",
+        "#3F362C",
+        "#524839",
+        "#655E54"
+      ]
+    },
+    {
+      "id": 149107,
+      "max_ratio": 2.9804,
+      "best_pair": {
+        "bg_hex": "#010101",
+        "fg_hex": "#6E543D",
+        "ratio": 2.9804,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#170E0C",
+        "#010101",
+        "#291912",
+        "#452B1E",
+        "#6E543D"
+      ]
+    },
+    {
+      "id": 149108,
+      "max_ratio": 2.6567,
+      "best_pair": {
+        "bg_hex": "#000000",
+        "fg_hex": "#644D36",
+        "ratio": 2.6567,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#16100D",
+        "#000000",
+        "#221814",
+        "#3F2D21",
+        "#644D36"
+      ]
+    },
+    {
+      "id": 149410,
+      "max_ratio": 3.5914,
+      "best_pair": {
+        "bg_hex": "#0C4A2F",
+        "fg_hex": "#A09976",
+        "ratio": 3.5914,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#0C4A2F",
+        "#A09976",
+        "#7C7D61",
+        "#45634B",
+        "#74351A"
+      ]
+    },
+    {
+      "id": 149417,
+      "max_ratio": 2.8098,
+      "best_pair": {
+        "bg_hex": "#D8C9B8",
+        "fg_hex": "#85735F",
+        "ratio": 2.8098,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#D8C9B8",
+        "#C8B9A9",
+        "#B3A598",
+        "#968F83",
+        "#85735F"
+      ]
+    },
+    {
+      "id": 149421,
+      "max_ratio": 4.3652,
+      "best_pair": {
+        "bg_hex": "#292B17",
+        "fg_hex": "#8F8D89",
+        "ratio": 4.3652,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#292B17",
+        "#433D26",
+        "#5F523A",
+        "#766C54",
+        "#8F8D89"
+      ]
+    },
+    {
+      "id": 149683,
+      "max_ratio": 3.8978,
+      "best_pair": {
+        "bg_hex": "#AE935E",
+        "fg_hex": "#383A38",
+        "ratio": 3.8978,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#737549",
+        "#8A7E5F",
+        "#AE935E",
+        "#383A38",
+        "#5E5A3F"
+      ]
+    },
+    {
+      "id": 149684,
+      "max_ratio": 2.5326,
+      "best_pair": {
+        "bg_hex": "#8F7F65",
+        "fg_hex": "#DBCFBB",
+        "ratio": 2.5326,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#B1A082",
+        "#C1AF90",
+        "#A19174",
+        "#8F7F65",
+        "#DBCFBB"
+      ]
+    },
+    {
+      "id": 149791,
+      "max_ratio": 3.1138,
+      "best_pair": {
+        "bg_hex": "#E9D5BF",
+        "fg_hex": "#827571",
+        "ratio": 3.1138,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#E9D5BF",
+        "#D7C2AD",
+        "#BFAD9F",
+        "#A5948C",
+        "#827571"
+      ]
+    },
+    {
+      "id": 150074,
+      "max_ratio": 2.3595,
+      "best_pair": {
+        "bg_hex": "#BE9B63",
+        "fg_hex": "#6D5F54",
+        "ratio": 2.3595,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#BE9B63",
+        "#947F63",
+        "#866E4A",
+        "#A69885",
+        "#6D5F54"
+      ]
+    },
+    {
+      "id": 150389,
+      "max_ratio": 3.7245,
+      "best_pair": {
+        "bg_hex": "#2A231F",
+        "fg_hex": "#8A7A67",
+        "ratio": 3.7245,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#43362C",
+        "#2A231F",
+        "#5D5247",
+        "#485F7C",
+        "#8A7A67"
+      ]
+    },
+    {
+      "id": 150693,
+      "max_ratio": 2.2216,
+      "best_pair": {
+        "bg_hex": "#484C43",
+        "fg_hex": "#7D8366",
+        "ratio": 2.2216,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#555E51",
+        "#686D5C",
+        "#484C43",
+        "#7D8366",
+        "#67514C"
+      ]
+    },
+    {
+      "id": 150841,
+      "max_ratio": 2.5437,
+      "best_pair": {
+        "bg_hex": "#1E1913",
+        "fg_hex": "#69583C",
+        "ratio": 2.5437,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#322312",
+        "#40301C",
+        "#1E1913",
+        "#54432A",
+        "#69583C"
+      ]
+    },
+    {
+      "id": 150955,
+      "max_ratio": 3.7315,
+      "best_pair": {
+        "bg_hex": "#2E2823",
+        "fg_hex": "#917E68",
+        "ratio": 3.7315,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#2E2823",
+        "#766351",
+        "#44382F",
+        "#5E4D40",
+        "#917E68"
+      ]
+    },
+    {
+      "id": 151015,
+      "max_ratio": 3.1875,
+      "best_pair": {
+        "bg_hex": "#493E3A",
+        "fg_hex": "#A28B74",
+        "ratio": 3.1875,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#795646",
+        "#64463D",
+        "#8A725D",
+        "#493E3A",
+        "#A28B74"
+      ]
+    },
+    {
+      "id": 151377,
+      "max_ratio": 3.7696,
+      "best_pair": {
+        "bg_hex": "#2F261D",
+        "fg_hex": "#858074",
+        "ratio": 3.7696,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#46382B",
+        "#2F261D",
+        "#5B4E3D",
+        "#858074",
+        "#76664F"
+      ]
+    },
+    {
+      "id": 151517,
+      "max_ratio": 3.2414,
+      "best_pair": {
+        "bg_hex": "#AB8C5D",
+        "fg_hex": "#543C24",
+        "ratio": 3.2414,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#81653C",
+        "#6E512F",
+        "#94774A",
+        "#AB8C5D",
+        "#543C24"
+      ]
+    },
+    {
+      "id": 151529,
+      "max_ratio": 3.3957,
+      "best_pair": {
+        "bg_hex": "#292721",
+        "fg_hex": "#957247",
+        "ratio": 3.3957,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#292721",
+        "#3F3728",
+        "#7E5D38",
+        "#957247",
+        "#644D30"
+      ]
+    },
+    {
+      "id": 151543,
+      "max_ratio": 3.7701,
+      "best_pair": {
+        "bg_hex": "#D6CBB8",
+        "fg_hex": "#745F48",
+        "ratio": 3.7701,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#D6CBB8",
+        "#AA9C88",
+        "#BFB4A2",
+        "#8C8274",
+        "#745F48"
+      ]
+    },
+    {
+      "id": 151971,
+      "max_ratio": 4.199,
+      "best_pair": {
+        "bg_hex": "#B9B8B7",
+        "fg_hex": "#4C4E54",
+        "ratio": 4.199,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#AF9A7E",
+        "#9D886C",
+        "#6D6964",
+        "#B9B8B7",
+        "#4C4E54"
+      ]
+    },
+    {
+      "id": 153727,
+      "max_ratio": 3.8079,
+      "best_pair": {
+        "bg_hex": "#C4A881",
+        "fg_hex": "#554A3D",
+        "ratio": 3.8079,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#AB926E",
+        "#8A7B61",
+        "#C4A881",
+        "#76654D",
+        "#554A3D"
+      ]
+    },
+    {
+      "id": 154283,
+      "max_ratio": 3.2367,
+      "best_pair": {
+        "bg_hex": "#4E2A1F",
+        "fg_hex": "#90805A",
+        "ratio": 3.2367,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3F3125",
+        "#51402C",
+        "#4E2A1F",
+        "#654F2E",
+        "#90805A"
+      ]
+    },
+    {
+      "id": 154759,
+      "max_ratio": 4.1833,
+      "best_pair": {
+        "bg_hex": "#46453C",
+        "fg_hex": "#C1A68D",
+        "ratio": 4.1833,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8A7759",
+        "#6B6150",
+        "#AB8B68",
+        "#46453C",
+        "#C1A68D"
+      ]
+    },
+    {
+      "id": 156813,
+      "max_ratio": 3.8099,
+      "best_pair": {
+        "bg_hex": "#3E5C5B",
+        "fg_hex": "#B4BEB8",
+        "ratio": 3.8099,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#636D67",
+        "#809EA2",
+        "#3E5C5B",
+        "#89816F",
+        "#B4BEB8"
+      ]
+    },
+    {
+      "id": 157104,
+      "max_ratio": 4.3769,
+      "best_pair": {
+        "bg_hex": "#B2B0A9",
+        "fg_hex": "#484639",
+        "ratio": 4.3769,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#999D9F",
+        "#B2B0A9",
+        "#484639",
+        "#888373",
+        "#696354"
+      ]
+    },
+    {
+      "id": 157107,
+      "max_ratio": 3.3193,
+      "best_pair": {
+        "bg_hex": "#56575F",
+        "fg_hex": "#B1B0B0",
+        "ratio": 3.3193,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#856C58",
+        "#997F68",
+        "#487191",
+        "#56575F",
+        "#B1B0B0"
+      ]
+    },
+    {
+      "id": 159739,
+      "max_ratio": 2.3061,
+      "best_pair": {
+        "bg_hex": "#C4B4A0",
+        "fg_hex": "#7B736A",
+        "ratio": 2.3061,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#90877B",
+        "#9E9487",
+        "#AFA393",
+        "#C4B4A0",
+        "#7B736A"
+      ]
+    },
+    {
+      "id": 159836,
+      "max_ratio": 3.8802,
+      "best_pair": {
+        "bg_hex": "#DCCAB0",
+        "fg_hex": "#6B5F51",
+        "ratio": 3.8802,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DCCAB0",
+        "#8E7B65",
+        "#C7B297",
+        "#AD977D",
+        "#6B5F51"
+      ]
+    },
+    {
+      "id": 160300,
+      "max_ratio": 3.7177,
+      "best_pair": {
+        "bg_hex": "#BDA27F",
+        "fg_hex": "#4D4843",
+        "ratio": 3.7177,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#BDA27F",
+        "#AC9173",
+        "#4D4843",
+        "#8C7A67",
+        "#7A5D50"
+      ]
+    },
+    {
+      "id": 167456,
+      "max_ratio": 4.0259,
+      "best_pair": {
+        "bg_hex": "#151D2E",
+        "fg_hex": "#5D8192",
+        "ratio": 4.0259,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#15344D",
+        "#151D2E",
+        "#175359",
+        "#5D8192",
+        "#31687C"
+      ]
+    },
+    {
+      "id": 169545,
+      "max_ratio": 3.2992,
+      "best_pair": {
+        "bg_hex": "#211D2D",
+        "fg_hex": "#966539",
+        "ratio": 3.2992,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#382F39",
+        "#4F3E34",
+        "#211D2D",
+        "#705038",
+        "#966539"
+      ]
+    },
+    {
+      "id": 169614,
+      "max_ratio": 1.4571,
+      "best_pair": {
+        "bg_hex": "#969184",
+        "fg_hex": "#7F7464",
+        "ratio": 1.4571,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#8F8A7D",
+        "#969184",
+        "#877F70",
+        "#7F7464",
+        "#998774"
+      ]
+    },
+    {
+      "id": 169684,
+      "max_ratio": 4.482,
+      "best_pair": {
+        "bg_hex": "#110E0A",
+        "fg_hex": "#967358",
+        "ratio": 4.482,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#110E0A",
+        "#231F16",
+        "#373125",
+        "#644C35",
+        "#967358"
+      ]
+    },
+    {
+      "id": 172784,
+      "max_ratio": 2.0111,
+      "best_pair": {
+        "bg_hex": "#DDDED1",
+        "fg_hex": "#7FA49A",
+        "ratio": 2.0111,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#DDDED1",
+        "#C5CCBE",
+        "#D6DC91",
+        "#7FA49A",
+        "#C1B34E"
+      ]
+    },
+    {
+      "id": 174043,
+      "max_ratio": 3.063,
+      "best_pair": {
+        "bg_hex": "#291A14",
+        "fg_hex": "#7F644E",
+        "ratio": 3.063,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#3B271D",
+        "#291A14",
+        "#4E3426",
+        "#5F4430",
+        "#7F644E"
+      ]
+    },
+    {
+      "id": 283088,
+      "max_ratio": 4.3199,
+      "best_pair": {
+        "bg_hex": "#413120",
+        "fg_hex": "#B9924C",
+        "ratio": 4.3199,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#695C47",
+        "#413120",
+        "#74451F",
+        "#B9924C",
+        "#959696"
+      ]
+    },
+    {
+      "id": 294155,
+      "max_ratio": 3.9416,
+      "best_pair": {
+        "bg_hex": "#292019",
+        "fg_hex": "#98794F",
+        "ratio": 3.9416,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#292019",
+        "#80633E",
+        "#6A4F2E",
+        "#46311F",
+        "#98794F"
+      ]
+    },
+    {
+      "id": 310353,
+      "max_ratio": 2.7157,
+      "best_pair": {
+        "bg_hex": "#664E33",
+        "fg_hex": "#AC957B",
+        "ratio": 2.7157,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#725839",
+        "#664E33",
+        "#927353",
+        "#804634",
+        "#AC957B"
+      ]
+    },
+    {
+      "id": 320778,
+      "max_ratio": 2.192,
+      "best_pair": {
+        "bg_hex": "#CCC8C2",
+        "fg_hex": "#7F8883",
+        "ratio": 2.192,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#CCC8C2",
+        "#9D9E98",
+        "#BBBCB4",
+        "#7F8883",
+        "#BEA68D"
+      ]
+    },
+    {
+      "id": 543981,
+      "max_ratio": 4.3742,
+      "best_pair": {
+        "bg_hex": "#3E3A2C",
+        "fg_hex": "#A9A089",
+        "ratio": 4.3742,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#6B583B",
+        "#3E3A2C",
+        "#7A7960",
+        "#45584A",
+        "#A9A089"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "config": {
+    "extract_version": "1.0",
+    "artworks_sha256": "77f6ffc17530c36d768b0377d74ab6cc3089775e2d7e784eb1853b4b7017313f",
+    "limit": null,
+    "k_clusters": 5,
+    "palette_width": 80,
+    "random_state": 42
+  },
+  "summary": {
+    "skipped_cached_run": false,
+    "processed_artworks": 10,
+    "valid_palettes": 10,
+    "failures_count": 0,
+    "feature_columns_count": 38,
+    "accessible_contrast_count": 9,
+    "incompatible_contrast_count": 1,
+    "features_path": "data\\pilot\\features.csv",
+    "palettes_path": "data\\pilot\\palettes.json",
+    "contrast_path": "data\\pilot\\contrast_report.json",
+    "failures_path": "data\\pilot\\extraction_failures.json"
+  }
+}

@@ -17,3 +17,4 @@ models/*.joblib
 outputs/**/*.png
 outputs/**/*.zip
 evidencias/*.png
+.pytest_tmp/

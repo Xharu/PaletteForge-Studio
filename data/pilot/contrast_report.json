@@ -1,0 +1,25 @@
+{
+  "total_valid_palettes": 10,
+  "accessible_count": 9,
+  "incompatible_count": 1,
+  "min_required_ratio": 4.5,
+  "incompatible_cases": [
+    {
+      "id": 110180,
+      "max_ratio": 3.1276,
+      "best_pair": {
+        "bg_hex": "#1F160E",
+        "fg_hex": "#736639",
+        "ratio": 3.1276,
+        "passes_aa": false
+      },
+      "palette_hex": [
+        "#1F160E",
+        "#2C2414",
+        "#5B5027",
+        "#3D3519",
+        "#736639"
+      ]
+    }
+  ]
+}
