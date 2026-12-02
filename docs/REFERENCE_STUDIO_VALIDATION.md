@@ -182,3 +182,25 @@ Chrome headless 158.0.8127.91 verificó el Hero y el reflujo a 320, 390, 768, 10
 El build local con origen HTTPS sirvió canónica, Open Graph, favicon, robots y sitemap. Los enlaces externos comprobados carecían de destinos loopback. Con la opción de disponibilidad en falso, Next start sirvió el aviso de próxima disponibilidad. En Next dev con la opción en verdadero, el CTA apuntó al origen público de Creative Studio y mostró la indicación de navegación lateral. Se detuvieron los servidores locales. [Verificación del CTA](../outputs/reference_studio/10E.5/validation/cta.json)
 
 En tres navegaciones por tamaño, sin caché HTTP del navegador, JavaScript comprimido sumó 152 604 bytes en siete archivos, frente a 150 447 en 10D.4. Las fuentes sumaron 648 320 bytes en ambas fases. LCP local de 204–224 ms a 1440 px y 116–220 ms a 390 px, con CLS máximo de 0,00633. Cada carga inicial transfirió 40 867 bytes de imágenes a 1440 px y 10 696 a 390 px. Ninguna solicitó las imágenes de la demostración. Las mediciones son de loopback, sin limitación de red ni CPU. Lighthouse y la medición de producción quedan pendientes. [Métricas y capturas](../outputs/reference_studio/10E.5/validation/)
+
+## 10E.6 — Candidata cloud
+
+Windows con Python 3.12.10, Node 26.14.0 y npm 11.21.3. Las pruebas HTTP usaron un solo worker en loopback. La fase se inició sobre la rama `feature/reference-guided-studio` en `81ddc08`.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Pytest completo | 217 aprobadas, incluidas 11 nuevas, en 58,78 s. Salida 0 y una advertencia heredada de Starlette. |
+| `npm.cmd test`, lint, typecheck y build | 14 pruebas aprobadas. Los cuatro comandos salieron con código 0. La portada, el icono, robots y sitemap se prerenderizaron con el CTA de referencia en falso. |
+| Compatibilidad histórica | Coincidieron 40 huellas de los cinco temas y 26 respuestas por estado, tipo y SHA-256 con el registro histórico. |
+| Seguridad y recuperación | Credencial antes del cuerpo, 413 por límite JSON, 503 sin cola para operaciones costosas y 429 antes del multipart al agotar el presupuesto. El acceso volvió a responder tras liberar el cupo y reponerse el presupuesto. |
+| Dependencias | `pip check` correcto. OSV devolvió cero avisos sobre 46 pares en Windows. `npm audit` devolvió cero vulnerabilidades del lockfile. |
+| A4 con original de 12 MP | Pico RSS muestreado de 408,49 MiB en la base y 317,63 MiB en la candidata. Paridad de píxeles comprobada sobre dos montajes sintéticos, RGB y RGBA. |
+
+```powershell
+$base = Join-Path $env:TEMP ('paletteforge-10e6-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe -m pytest tests/ -q --basetemp "$base" -p no:cacheprovider --tb=short
+```
+
+La serie candidata registró 42 solicitudes, con 34 respuestas 200, seis 503, una 401 y una 415 previstas. Las oleadas de 2, 3 y 4 A4 admitieron exactamente una operación cada una. Con el presupuesto cloud activo, seis A4 agotaron el saldo inicial y el siguiente recibió 429. El reintento tras los 7 s indicados respondió 200. Los procesos de prueba se cerraron. El puerto loopback quedó libre. [Regresiones y mediciones](../outputs/reference_studio/10E.6/) · [Auditoría de seguridad](CLOUD_SECURITY_AUDIT.md)
+
+Docker no estaba disponible y WSL no estaba instalado. La candidata queda pendiente de medir en Linux con los límites reales de la cuenta, incluida la retención de borde y el arranque en frío. La decisión de publicación es NO-GO hasta completar estas comprobaciones y obtener la autorización del propietario. [Capacidad](CLOUD_PERFORMANCE_REPORT.md) · [Matriz de publicación](RELEASE_READINESS.md)

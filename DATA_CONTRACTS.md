@@ -50,3 +50,5 @@ Los siete `POST /v1/reference/*` reciben `multipart/form-data` con un `image` (P
 `variant` en las cuatro rutas históricas parametrizadas admite `SYNAPSE` y `ELYSIUM` además de `NOCTURNE`, `ATLAS` y `ORBIT`. Sus valores predeterminados y formatos se preservan. `AUTO` está disponible en el contrato de referencia.
 
 En 10E.4.2 el análisis de referencia añade `visual.structure`. Los manifiestos guiados añaden `visual_profile` y `composition`, con identificador de estrategia, motivo y regiones cuando corresponda. La respuesta binaria conserva su formato y añade encabezados de composición y parámetros. [Campos nuevos](docs/REFERENCE_API.md).
+
+En 10E.6, el modo cloud añade bearer de servicio para las rutas de referencia, presupuesto temporal de cálculo con 429 y un cupo compartido con el catálogo. El cupo ocupado devuelve 503. `Retry-After` indica la espera para ambos rechazos. `POST /v1/predictions` admite hasta 4096 bytes de JSON. Se preservan las entradas válidas y las salidas históricas de catálogo y predicción. [Contrato de admisión](docs/REFERENCE_API.md#admisión-cloud-de-la-candidata-10e6)

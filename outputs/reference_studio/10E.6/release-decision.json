@@ -1,0 +1,35 @@
+{
+  "phase": "10E.6",
+  "source_branch": "feature/reference-guided-studio",
+  "source_head": "81ddc08",
+  "stable_main_checkpoint": "b2b9b84",
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "node": "26.14.0",
+    "npm": "11.21.3",
+    "uvicorn_workers": 1,
+    "blas_omp_mkl_threads_configured": 1,
+    "random_forest_n_jobs_in_artifact": 8,
+    "network": "loopback",
+    "linux_cgroup_measured": false,
+    "production_account_verified": false
+  },
+  "decision": {
+    "local_candidate": "GO",
+    "public_release": "NO-GO",
+    "limited_academic_demo": "pending Linux and hosting checks",
+    "cta_enabled_by_default": false
+  },
+  "criteria": {
+    "python": {"status": "GO local", "passed": 217, "warnings": 1, "seconds": 58.78, "evidence": "pytest.txt"},
+    "frontend": {"status": "GO local", "passed": 14, "lint_exit": 0, "typecheck_exit": 0, "build_exit": 0, "evidence": "frontend.txt"},
+    "historical_compatibility": {"status": "GO local", "matching_renders": 40, "matching_http": 26, "evidence": "historical-compatibility.json"},
+    "uploads_privacy_and_isolation": {"status": "GO local", "evidence": ["pytest.txt", "../../../docs/CLOUD_SECURITY_AUDIT.md"], "provider_retention_verified": false},
+    "admission_and_recovery": {"status": "GO local", "active_heavy_jobs": 1, "tested_parallel_requests": [2, 3, 4], "evidence": ["candidate-windows.json", "cloud-budget-windows.json"]},
+    "dependencies": {"status": "GO local", "python_versions_consulted": 46, "osv_advisory_ids": 0, "npm_vulnerabilities": 0, "evidence": ["python-dependency-audit.json", "npm-audit.json"]},
+    "memory_and_cold_start": {"status": "pending Linux validation", "windows_baseline_peak_rss_mib": 408.49, "windows_candidate_peak_rss_mib": 317.63, "windows_first_http_ms": 3512.0, "release_max_fraction_of_effective_cgroup_limit": 0.75, "evidence": ["baseline-windows.json", "candidate-windows.json"]},
+    "cloud_configuration": {"status": "pending owner verification", "evidence": "../../../docs/RELEASE_READINESS.md"},
+    "rollback": {"status": "documented, previous deployment IDs pending", "evidence": "../../../docs/RELEASE_ROLLBACK_PLAN.md"}
+  }
+}

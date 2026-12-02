@@ -5,13 +5,14 @@ from __future__ import annotations
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, Query, Request, Response
+from fastapi import APIRouter, Depends, FastAPI, Query, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.api_errors import ApiError
+from app.admission import BUSY_RESPONSES, WorkAdmission, catalogue_work, cloud_mode, load_reference_token
 from app.art_directions import ArtDirectionKey
 from app.assets import (
     AssetKind,
@@ -22,6 +23,7 @@ from app.assets import (
     render_loading_screen,
 )
 from app.models_service import ModelsService
+from app.limited_json import LimitedPredictionRoute
 from app.print_poster import (
     PRINT_DPI,
     image_to_png_bytes_dpi,
@@ -59,6 +61,9 @@ def _error_payload(
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Load local datasets and ML artifacts once at startup."""
+    cloud = cloud_mode()
+    app.state.reference_token = load_reference_token(required=cloud)
+    app.state.admission = WorkAdmission(rate_limited=cloud)
     app.state.repo = ArtworkRepository.from_files()
     app.state.models = ModelsService.from_files()
     yield
@@ -112,6 +117,8 @@ async def http_exception_handler(
     return JSONResponse(
         status_code=exc.status_code,
         content=_error_payload(code, str(exc.detail)),
+        headers={**(exc.headers or {}), "Cache-Control": "no-store"}
+        if _request.url.path.startswith("/v1/reference/") else None,
     )
 
 
@@ -120,6 +127,7 @@ async def unhandled_exception_handler(_request: Request, _exc: Exception) -> JSO
     return JSONResponse(
         status_code=500,
         content=_error_payload("INTERNAL_ERROR", "An unexpected internal error occurred"),
+        headers={"Cache-Control": "no-store"} if _request.url.path.startswith("/v1/reference/") else None,
     )
 
 
@@ -193,8 +201,10 @@ def get_artwork_palette(request: Request, artwork_id: int) -> ArtworkPaletteResp
 
 @app.get(
     "/v1/artworks/{artwork_id}/palette.png",
+    dependencies=[Depends(catalogue_work)],
     response_class=Response,
     responses={
+        **BUSY_RESPONSES,
         200: {"content": {"image/png": {}}, "description": "Vertical chromatic poster PNG"},
         404: {"model": ErrorResponse},
         503: {"model": ErrorResponse},
@@ -229,8 +239,10 @@ def get_artwork_palette_png(request: Request, artwork_id: int) -> Response:
 
 @app.get(
     "/v1/artworks/{artwork_id}/theme.png",
+    dependencies=[Depends(catalogue_work)],
     response_class=Response,
     responses={
+        **BUSY_RESPONSES,
         200: {"content": {"image/png": {}}, "description": "Strict 5-color game screen PNG"},
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
@@ -267,10 +279,14 @@ def get_artwork_theme_png(
     return Response(content=image_to_png_bytes(img), media_type="image/png")
 
 
-@app.post(
+_prediction_router = APIRouter(route_class=LimitedPredictionRoute)
+
+
+@_prediction_router.post(
     "/v1/predictions",
+    dependencies=[Depends(catalogue_work)],
     response_model=PredictionResponse,
-    responses={422: {"model": ErrorResponse}},
+    responses={**BUSY_RESPONSES, 413: {"model": ErrorResponse}, 422: {"model": ErrorResponse}},
     summary="Predict creation year and museum department from a 5-color palette",
 )
 def predict_from_palette(request: Request, payload: PaletteInput) -> PredictionResponse:
@@ -279,10 +295,15 @@ def predict_from_palette(request: Request, payload: PaletteInput) -> PredictionR
     return PredictionResponse(**result)
 
 
+app.include_router(_prediction_router)
+
+
 @app.get(
     "/v1/artworks/{artwork_id}/assets/{kind}.png",
+    dependencies=[Depends(catalogue_work)],
     response_class=Response,
     responses={
+        **BUSY_RESPONSES,
         200: {"content": {"image/png": {}}, "description": "Game Asset Kit PNG (card/loading/components)"},
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
@@ -323,8 +344,10 @@ def get_artwork_asset_png(
 
 @app.get(
     "/v1/artworks/{artwork_id}/assets.zip",
+    dependencies=[Depends(catalogue_work)],
     response_class=Response,
     responses={
+        **BUSY_RESPONSES,
         200: {"content": {"application/zip": {}}, "description": "Deterministic Game Asset Kit ZIP"},
         404: {"model": ErrorResponse},
         422: {"model": ErrorResponse},
@@ -378,8 +401,10 @@ def get_artwork_contrast(request: Request, artwork_id: int) -> ArtworkContrastRe
 
 @app.get(
     "/v1/artworks/{artwork_id}/print.png",
+    dependencies=[Depends(catalogue_work)],
     response_class=Response,
     responses={
+        **BUSY_RESPONSES,
         200: {"content": {"image/png": {}}, "description": "A4 300 DPI editorial print poster PNG (2480x3508)"},
         404: {"model": ErrorResponse},
         503: {"model": ErrorResponse},

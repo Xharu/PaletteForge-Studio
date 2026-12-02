@@ -14,7 +14,7 @@ from python_multipart.multipart import parse_options_header
 from starlette.requests import ClientDisconnect
 
 from app.api_errors import ApiError
-from app.reference_analysis import MAX_REFERENCE_BYTES
+from app.reference_images import MAX_REFERENCE_BYTES
 
 MAX_OPTIONS_BYTES = 8_192
 MAX_REQUEST_BYTES = MAX_REFERENCE_BYTES + 16_384
@@ -85,7 +85,7 @@ class _Parts:
         limit = MAX_REFERENCE_BYTES if self.name == b"image" else MAX_OPTIONS_BYTES
         if len(value) + end - start > limit:
             raise _too_large()
-        value.extend(chunk[start:end])
+        value.extend(memoryview(chunk)[start:end])
 
     def end(self) -> None:
         self.complete = True

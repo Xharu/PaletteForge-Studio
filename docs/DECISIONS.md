@@ -9,3 +9,5 @@
 Agregar nuevas decisiones con fecha, problema, alternativas, elección, consecuencias y prueba. No reescribir historia.
 
 - ADR-007 (2026-12-01) — Composición mediante layouts declarativos. Frente a ampliar los desplazamientos anteriores o duplicar renderizadores por tema, se seleccionan regiones verificadas con un perfil Sobel y de actividad. El motor conserva entrada y cromática, añade metadatos públicos y activa layouts discretos desde influencia 35. La regresión mide compatibilidad de catálogo, zonas seguras y paridad de referencia. [Decisión y pruebas](ADAPTIVE_COMPOSITION_ENGINE.md).
+
+- ADR-008 (2026-12-01) — Admisión cloud y credencial de servicio. El cupo compartido y ponderado limita memoria y CPU en un worker. La credencial controla la entrada directa de referencias y el Studio conserva una cuota por sesión. Se descartó la cuota por IP porque el tráfico de Streamlit puede compartir origen y las cabeceras de cliente no autentican una sesión. La protección es local al worker. Se comprobó el sobre 401/429/503 y la compatibilidad exitosa del catálogo. [Auditoría](CLOUD_SECURITY_AUDIT.md)

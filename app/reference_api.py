@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import asdict
-from threading import BoundedSemaphore
+from hmac import compare_digest
 from time import perf_counter
 from typing import Annotated, Any, Callable, Literal
 
 from anyio import to_thread
 from fastapi import APIRouter, Depends, Request, Response
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.api_errors import ApiError
@@ -24,9 +25,9 @@ from app.render import GenerationMode, PaletteContrastError, ScreenKind
 from app.schemas import ErrorResponse, PaletteColorItem, PaletteRoles, PredictionResponse
 
 router = APIRouter(prefix="/v1/reference", tags=["Reference Studio"])
-_capacity = BoundedSemaphore(1)
+_bearer = HTTPBearer(auto_error=False, scheme_name="ReferenceService")
 _PRIVATE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
-_ERROR_RESPONSES = {status: {"model": ErrorResponse} for status in (413, 415, 422, 500, 503)}
+_ERROR_RESPONSES = {status: {"model": ErrorResponse} for status in (401, 413, 415, 422, 429, 500, 503)}
 
 
 class ReferenceContentInput(BaseModel):
@@ -111,19 +112,23 @@ _PNG = {**_ERROR_RESPONSES, 200: {"content": {"image/png": {}}, "description": "
 _ZIP = {**_ERROR_RESPONSES, 200: {"content": {"application/zip": {}}, "description": "Kit with manifest and credits"}}
 
 
-async def _upload(request: Request):
-    if not _capacity.acquire(blocking=False):
-        raise ApiError(503, "REFERENCE_BUSY", "El motor de referencias está ocupado. Inténtalo de nuevo.",
-                       headers={"Retry-After": "3"})
-    try:
+async def _upload(request: Request, credential: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)]):
+    token = request.app.state.reference_token
+    if token is not None:
+        supplied = credential.credentials.encode("latin-1") if credential else b""
+        if (len(request.headers.getlist("authorization")) != 1 or len(supplied) > 128
+                or not compare_digest(token, supplied)):
+            raise ApiError(401, "REFERENCE_AUTH_REQUIRED", "El servicio de referencias requiere autorización.",
+                           headers={"WWW-Authenticate": "Bearer"})
+    path = request.scope["route"].path
+    cost = 4 if path.endswith(("/poster.png", "/print.png", "/assets.zip")) else 1 if path.endswith("/analyze") else 2
+    with request.app.state.admission.claim(cost, reference=True):
         image, raw_options = await read_reference_upload(request)
         try:
             options = ReferenceOptions.model_validate_json(raw_options) if raw_options is not None else ReferenceOptions()
         except ValidationError:
             raise ApiError(422, "INVALID_REFERENCE_OPTIONS", "Las opciones JSON no cumplen el contrato.") from None
         yield image, options
-    finally:
-        _capacity.release()
 
 
 Upload = Annotated[tuple[bytes, ReferenceOptions], Depends(_upload)]

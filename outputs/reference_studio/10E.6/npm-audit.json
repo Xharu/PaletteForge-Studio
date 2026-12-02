@@ -1,0 +1,13 @@
+{
+  "command": "npm audit --json --registry=https://registry.npmjs.org --fetch-retries=0 --fetch-timeout=15000",
+  "scope": "Full web/package-lock.json, including development dependencies",
+  "exit_code": 0,
+  "report": {
+    "auditReportVersion": 2,
+    "vulnerabilities": {},
+    "metadata": {
+      "vulnerabilities": { "info": 0, "low": 0, "moderate": 0, "high": 0, "critical": 0, "total": 0 },
+      "dependencies": { "prod": 17, "dev": 378, "optional": 82, "peer": 0, "peerOptional": 0, "total": 432 }
+    }
+  }
+}

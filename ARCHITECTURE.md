@@ -23,6 +23,8 @@ La sesión identifica la fuente activa y sincroniza el modo y la dirección entr
 
 Next.js prerenderiza la portada a partir del registro local de cinco obras y recursos curados. Chromatic Lab, Contrast Playground, Viewer y Print Collection usan ese registro. El componente interactivo de Grid y Curves selecciona un resultado precomputado y usa solo archivos locales. La compilación y la demostración funcionan independientemente de FastAPI. La carga y el procesamiento de referencias corresponden a Streamlit y FastAPI. `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED` habilita el enlace al origen público de Creative Studio al compilar, una vez publicados ambos servicios actualizados. [Configuración y verificación](web/README.md#fase-10e5--exhibición-de-reference-studio).
 
+En la candidata 10E.6, un único worker carga una copia de datos y modelos. El cupo compartido protege rendereos, exportaciones e inferencia. Los POST privados pasan por autorización de servicio y admisión antes de recibir el cuerpo. Streamlit mantiene referencias en la sesión y fija el origen HTTPS en cloud. La política de proceso es deliberadamente local. [Seguridad](docs/CLOUD_SECURITY_AUDIT.md) · [Capacidad](docs/CLOUD_PERFORMANCE_REPORT.md)
+
 ## Mapa
 ```text
 CMA API --> scripts/collect.py --> data/artworks.csv + creditos_obras.csv + cache/

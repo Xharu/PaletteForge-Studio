@@ -1,0 +1,125 @@
+{
+  "profile": "cloud-budget",
+  "python": "3.12.10",
+  "platform": "win32",
+  "workers": 1,
+  "numeric_threads": 1,
+  "sample_period_ms": 5,
+  "rss_stop_mib": 480,
+  "rss_stop_reached": false,
+  "host_available_before_mib": 5708.19921875,
+  "cgroup_memory_max_bytes": null,
+  "cgroup_memory_peak_bytes": null,
+  "startup": {
+    "imports_ms": 2899.2763999995077,
+    "data_ms": 60.558499993931036,
+    "data_rss_mib": 182.0859375,
+    "models_ms": 104.46080000110669,
+    "models_rss_mib": 195.43359375
+  },
+  "first_http_ms": 3461.5075000037905,
+  "idle": {
+    "rss_mib": 196.40234375,
+    "os_working_set_peak_mib": 199.27734375,
+    "cpu_seconds": 2.59375
+  },
+  "after": {
+    "rss_mib": 200.97265625,
+    "os_working_set_peak_mib": 242.69140625,
+    "cpu_seconds": 3.953125
+  },
+  "worker_peak_sample_mib": 240.28515625,
+  "launcher_peak_sample_mib": 4.13671875,
+  "requests": [
+    {
+      "route": "analyze",
+      "ms": 29.774999995424878,
+      "bytes_in": 3157,
+      "bytes_out": 122,
+      "status": 401,
+      "code": "REFERENCE_AUTH_REQUIRED",
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 196.4296875
+    },
+    {
+      "route": "print.png",
+      "ms": 266.308600002958,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 233.88671875
+    },
+    {
+      "route": "print.png",
+      "ms": 179.84340000111843,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 235.265625
+    },
+    {
+      "route": "print.png",
+      "ms": 184.41200000233948,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 234.41796875
+    },
+    {
+      "route": "print.png",
+      "ms": 167.87199999816949,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 234.37109375
+    },
+    {
+      "route": "print.png",
+      "ms": 172.67030000220984,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 234.3828125
+    },
+    {
+      "route": "print.png",
+      "ms": 181.793399999151,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 234.1640625
+    },
+    {
+      "route": "print.png",
+      "ms": 9.569900001224596,
+      "bytes_in": 3157,
+      "bytes_out": 113,
+      "status": 429,
+      "code": "WORK_BUDGET_EXHAUSTED",
+      "retry_after_s": 7,
+      "rss_peak_sample_mib": 200.96875
+    },
+    {
+      "route": "print.png",
+      "ms": 200.15699999930803,
+      "bytes_in": 3157,
+      "bytes_out": 50061,
+      "status": 200,
+      "code": null,
+      "retry_after_s": null,
+      "rss_peak_sample_mib": 240.28515625
+    }
+  ]
+}

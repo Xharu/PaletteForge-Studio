@@ -1,0 +1,76 @@
+Next.js validation
+npm.cmd run test
+
+> web@0.1.0 test
+> node --test tests/showcase.test.mjs
+
+(node:15400) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///P:/IA/proyecto%20final/PaletteForge_Studio_Starter/PaletteForge_Studio/web/src/data/curated-artworks.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\P:\IA\proyecto final\PaletteForge_Studio_Starter\PaletteForge_Studio\web\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ black and white yield a contrast of 21:1 (1.8912ms)
+✔ identical colors yield a contrast of 1:1 (0.1911ms)
+✔ contrast is symmetric for all curated palette pairs (1.0758ms)
+✔ AA and AAA use the raw ratio near their thresholds (0.2999ms)
+✔ all three curated palettes match their source records exactly (0.5882ms)
+✔ the five selectors have distinct collection IDs and the two additions match approved attribution (1.0905ms)
+✔ every collection resolves distinct products with the displayed dimensions and transparency (18.345ms)
+✔ the two new collections use the original approved bytes including PNG, JPG and ZIP (10.589ms)
+✔ Grid and Curves expose each ABC output from the real adaptive engine (4.7972ms)
+✔ Reference Studio launch requires an explicit flag and uses the public Studio root (0.4625ms)
+✔ JSON export preserves the palette, roles, and artwork attribution (0.2878ms)
+✔ CSS export contains five exact colors, percentage shares, and semantic roles (0.7439ms)
+✔ Spanish percentage labels round to at most two decimals without changing exports (0.2718ms)
+✔ production metadata uses an explicit public HTTPS origin (0.4487ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 219.7932
+Exit test 0
+npm.cmd run lint
+
+> web@0.1.0 lint
+> eslint
+
+Exit lint 0
+npm.cmd run typecheck
+
+> web@0.1.0 typecheck
+> tsc --noEmit
+
+Exit typecheck 0
+npm.cmd run build
+
+> web@0.1.0 build
+> next build
+
+▲ Next.js 16.4.6 (Turbopack)
+✓ Running next.config.ts took 30ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 665ms
+  Running TypeScript ...
+  Finished TypeScript in 1801ms ...
+  Collecting page data using 8 workers ...
+  Generating static pages using 8 workers (0/7) ...
+  Generating static pages using 8 workers (1/7)
+  Generating static pages using 8 workers (3/7)
+  Generating static pages using 8 workers (5/7)
+✓ Generating static pages using 8 workers (7/7) in 676ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /icon.svg
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+
+Exit build 0

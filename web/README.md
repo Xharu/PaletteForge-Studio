@@ -130,6 +130,8 @@ Las dos pinturas proceden de la caché local CC0 y los 16 PNG y ZIP de descarga 
 
 Con `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED` ausente o distinto de `true`, la sección muestra **Próximamente en Creative Studio**. En 10E.7, una vez publicados y comprobados FastAPI y Streamlit actualizados, configura `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED=true` y recompila la portada. El botón **Launch Reference Studio** usa el origen HTTPS de `NEXT_PUBLIC_STUDIO_URL` y pide seleccionar Reference Studio en la barra lateral. Streamlit mantiene la selección en la sesión. La portada conserva los enlaces generales a Creative Studio.
 
+En la candidata 10E.6 se verificó el build con `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED=false`. Vercel usa solo URLs y flags públicos. Los secretos de servicio se configuran en Render y Streamlit. La decisión permanece NO-GO para publicar Reference Studio antes de verificar Linux y el alojamiento. [Criterios de preparación](../docs/RELEASE_READINESS.md) · [Rollback](../docs/RELEASE_ROLLBACK_PLAN.md)
+
 ### Probar la portada en local
 
 ```powershell

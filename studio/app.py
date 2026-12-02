@@ -14,7 +14,7 @@ if str(PROJECT_ROOT) in sys.path:
     sys.path.remove(str(PROJECT_ROOT))
 sys.path.insert(0, str(PROJECT_ROOT))
 
-from studio.client import DEFAULT_API_URL, ApiClientError, PaletteForgeClient
+from studio.client import CLOUD_MODE, DEFAULT_API_URL, ApiClientError, PaletteForgeClient
 from studio.palette_view import show_palette_swatches
 from studio.reference import (
     THEMES, active_reference, api_changed, enable_flexible, init_reference_state,
@@ -92,12 +92,12 @@ def _get_client() -> PaletteForgeClient:
     return PaletteForgeClient(base_url=st.session_state["api_url"])
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=300, max_entries=8, show_spinner=False)
 def _fetch_connection_status(api_url: str) -> dict[str, Any]:
     return PaletteForgeClient(base_url=api_url, timeout=4.0).check_connection()
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=300, max_entries=64, show_spinner=False)
 def _fetch_artworks_page(
     api_url: str,
     page: int,
@@ -113,7 +113,7 @@ def _fetch_artworks_page(
     )
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=300, max_entries=4, show_spinner=False)
 def _fetch_catalog_index(api_url: str) -> list[dict[str, Any]]:
     """Load full catalog via paginated API calls (cached) for department list and search."""
     client = PaletteForgeClient(base_url=api_url)
@@ -131,12 +131,12 @@ def _fetch_catalog_index(api_url: str) -> list[dict[str, Any]]:
     return items
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=300, max_entries=96, show_spinner=False)
 def _fetch_palette(api_url: str, artwork_id: int) -> dict[str, Any]:
     return PaletteForgeClient(base_url=api_url).get_artwork_palette(artwork_id)
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+@st.cache_data(ttl=300, max_entries=96, show_spinner=False)
 def _fetch_contrast(api_url: str, artwork_id: int) -> dict[str, Any]:
     return PaletteForgeClient(base_url=api_url).get_artwork_contrast(artwork_id)
 
@@ -144,6 +144,8 @@ def _fetch_contrast(api_url: str, artwork_id: int) -> dict[str, Any]:
 def _render_api_error(exc: ApiClientError, retry_key: str) -> None:
     status_tag = f"HTTP {exc.status_code}" if exc.status_code else exc.code
     st.error(f"[{status_tag} · {exc.code}] {exc.message}")
+    if exc.retry_after is not None:
+        st.caption(f"Puedes reintentar en {exc.retry_after} s.")
     if exc.details:
         for detail in exc.details:
             field = detail.get("field", "general")
@@ -160,7 +162,6 @@ def _render_api_error(exc: ApiClientError, retry_key: str) -> None:
             "Ejecuta `python -m scripts.hydrate_cache` para restaurar la caché."
         )
     if st.button("Reintentar consulta", key=f"retry_{retry_key}"):
-        st.cache_data.clear()
         st.rerun()
 
 
@@ -235,15 +236,15 @@ def _render_sidebar() -> str:
         st.markdown("**Conexión API REST**")
         api_input = st.text_input(
             "URL base FastAPI",
-            value=st.session_state["api_url"],
+            value=DEFAULT_API_URL if CLOUD_MODE else st.session_state["api_url"],
             key="api_url_input",
+            disabled=CLOUD_MODE,
         )
-        cleaned_url = api_input.strip().rstrip("/") or DEFAULT_API_URL
+        cleaned_url = DEFAULT_API_URL if CLOUD_MODE else api_input.strip().rstrip("/") or DEFAULT_API_URL
         if cleaned_url != st.session_state["api_url"]:
             st.session_state["api_url"] = cleaned_url
             st.session_state["render_cache"] = {}
             api_changed()
-            st.cache_data.clear()
             st.rerun()
 
         try:
@@ -260,7 +261,7 @@ def _render_sidebar() -> str:
             )
 
         if st.button("Verificar conexión", key="btn_check_api", use_container_width=True):
-            st.cache_data.clear()
+            _fetch_connection_status.clear(st.session_state["api_url"])
             st.rerun()
 
     return selected_module
@@ -535,6 +536,10 @@ def _get_or_render_asset(cache_key: str, fetcher) -> bytes | None:
     try:
         with st.spinner("Generando recurso en FastAPI..."):
             data = fetcher()
+        if len(data) > 16 * 2**20:
+            return data
+        while cache and (len(cache) >= 12 or sum(map(len, cache.values())) + len(data) > 16 * 2**20):
+            del cache[next(iter(cache))]
         cache[cache_key] = data
         return data
     except ApiClientError as exc:
@@ -597,11 +602,12 @@ def _render_game_themes() -> None:
             disabled=not can_generate,
             use_container_width=True,
         ):
-            _get_or_render_asset(
+            title_bytes = _get_or_render_asset(
                 title_key,
                 lambda: client.get_theme_png(art_id, screen="title", variant=variant, mode=mode),
             )
-        title_bytes = st.session_state["render_cache"].get(title_key)
+        else:
+            title_bytes = st.session_state["render_cache"].get(title_key)
         if title_bytes:
             st.image(title_bytes, caption=f"Title Screen · {variant} ({mode})", use_container_width=True)
             st.download_button(
@@ -621,11 +627,12 @@ def _render_game_themes() -> None:
             disabled=not can_generate,
             use_container_width=True,
         ):
-            _get_or_render_asset(
+            hud_bytes = _get_or_render_asset(
                 hud_key,
                 lambda: client.get_theme_png(art_id, screen="hud", variant=variant, mode=mode),
             )
-        hud_bytes = st.session_state["render_cache"].get(hud_key)
+        else:
+            hud_bytes = st.session_state["render_cache"].get(hud_key)
         if hud_bytes:
             st.image(hud_bytes, caption=f"HUD Screen · {variant} ({mode})", use_container_width=True)
             st.download_button(
@@ -695,12 +702,13 @@ def _render_game_asset_kit() -> None:
             disabled=not can_generate,
             use_container_width=True,
         ):
-            _get_or_render_asset(
+            zip_bytes = _get_or_render_asset(
                 zip_key,
                 lambda: client.get_assets_zip(art_id, variant=variant, mode=mode),
             )
+        else:
+            zip_bytes = st.session_state["render_cache"].get(zip_key)
     with col_zip_dl:
-        zip_bytes = st.session_state["render_cache"].get(zip_key)
         if zip_bytes:
             st.download_button(
                 f"Descargar ZIP ({len(zip_bytes) / 1024:.1f} KB)",
@@ -728,11 +736,12 @@ def _render_game_asset_kit() -> None:
                     disabled=not can_generate,
                     use_container_width=True,
                 ):
-                    _get_or_render_asset(
+                    asset_bytes = _get_or_render_asset(
                         asset_key,
                         lambda k=kind: client.get_asset_png(art_id, kind=k, variant=variant, mode=mode),
                     )
-                asset_bytes = st.session_state["render_cache"].get(asset_key)
+                else:
+                    asset_bytes = st.session_state["render_cache"].get(asset_key)
                 if asset_bytes:
                     st.image(asset_bytes, use_container_width=True)
                     st.download_button(
@@ -891,11 +900,12 @@ def _render_print_studio() -> None:
                 type="primary",
                 use_container_width=True,
             ):
-                _get_or_render_asset(
+                print_bytes = _get_or_render_asset(
                     print_key,
                     lambda: client.get_print_png(art_id, variant=variant),
                 )
-            print_bytes = st.session_state["render_cache"].get(print_key)
+            else:
+                print_bytes = st.session_state["render_cache"].get(print_key)
             if print_bytes:
                 st.image(
                     print_bytes,
@@ -921,8 +931,9 @@ def _render_print_studio() -> None:
                 key="btn_gen_poster_basic",
                 use_container_width=True,
             ):
-                _get_or_render_asset(poster_key, lambda: client.get_poster_png(art_id))
-            poster_bytes = st.session_state["render_cache"].get(poster_key)
+                poster_bytes = _get_or_render_asset(poster_key, lambda: client.get_poster_png(art_id))
+            else:
+                poster_bytes = st.session_state["render_cache"].get(poster_key)
             if poster_bytes:
                 st.image(
                     poster_bytes,

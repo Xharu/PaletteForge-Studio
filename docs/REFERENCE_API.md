@@ -54,3 +54,9 @@ El ejemplo multipart con `Invoke-WebRequest -Form` requiere PowerShell 7. En Win
 | 500 | Fallo de procesamiento controlado. |
 
 Los errores usan `error.code`, `error.message` y `error.details`. Los `GET` de catálogo `theme.png`, `assets/{kind}.png`, `assets.zip` y `print.png` admiten cinco valores de `variant`, con `NOCTURNE` como default. [Transporte, retención y límites](REFERENCE_STUDIO_SECURITY.md).
+
+### Admisión cloud de la candidata 10E.6
+
+- En cloud, los siete `POST /v1/reference/*` requieren `Authorization: Bearer` con la credencial de servicio del entorno. Se devuelve 401 `REFERENCE_AUTH_REQUIRED` con `WWW-Authenticate: Bearer` si falta o resulta inválida. El requisito precede a la lectura multipart. Las rutas históricas y Swagger siguen públicas.
+- Toda operación costosa del catálogo o de referencia comparte el cupo de un worker. 503 `REFERENCE_BUSY` o `API_BUSY` indica que hay una operación activa, con `Retry-After: 3`. El presupuesto cloud devuelve 429 `WORK_BUDGET_EXHAUSTED` con espera en segundos. Ambas respuestas usan el sobre establecido.
+- `POST /v1/predictions` conserva sus cinco colores y shares. Ahora limita el JSON a 4096 bytes y su lectura a 5 s. El ejemplo loopback no requiere token si el operador deja desactivado el modo cloud y no configura un secreto. En cloud, la credencial pertenece al proceso de Streamlit y Swagger documenta el esquema. [Configuración del servidor](RELEASE_READINESS.md)

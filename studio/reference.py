@@ -9,6 +9,9 @@ import secrets
 from dataclasses import dataclass, replace
 from html import escape
 from io import BytesIO
+from math import ceil
+from threading import BoundedSemaphore
+from time import monotonic
 from typing import Any
 
 import streamlit as st
@@ -19,7 +22,7 @@ from app.guidance import CONTENT_LIMITS
 from app.reference_images import (
     MAX_REFERENCE_BYTES, ReferenceAnalysisError, _validate_image_header, check_raster_input,
 )
-from studio.client import ApiClientError, PaletteForgeClient, ReferenceDownload
+from studio.client import CLOUD_MODE, ApiClientError, PaletteForgeClient, ReferenceDownload
 from studio.palette_view import show_palette_swatches
 from studio.presentation import GENERATION_MODES, MODE_LABELS
 from studio.styles import render_page_header, render_swatch_strip
@@ -67,6 +70,9 @@ _DEFAULTS = {
     "reference_seed": 42, "reference_variation": False,
     **{f"reference_{field}": "" for field in CONTENT_LABELS},
 }
+_PREVIEW_SLOT = BoundedSemaphore(1)
+_SESSION_ACTIONS = 6
+_SESSION_WINDOW = 60
 
 
 @dataclass(frozen=True)
@@ -161,6 +167,9 @@ def _receive_upload(key: str) -> None:
     if uploaded.size > MAX_REFERENCE_BYTES:
         st.session_state["reference_upload_error"] = "La referencia supera 10 MB."
         return
+    if not _PREVIEW_SLOT.acquire(blocking=False):
+        st.session_state["reference_upload_error"] = "La vista previa está ocupada. Vuelve a seleccionar el archivo."
+        return
     try:
         data = uploaded.getvalue()
         preview, dimensions = _preview(data)
@@ -170,6 +179,8 @@ def _receive_upload(key: str) -> None:
     except (OSError, SyntaxError, ValueError, Image.DecompressionBombError):
         st.session_state["reference_upload_error"] = "La imagen está dañada o tiene dimensiones no válidas."
         return
+    finally:
+        _PREVIEW_SLOT.release()
     name = uploaded.name.replace("\\", "/").rsplit("/", 1)[-1]
     name = "".join(c for c in name if c.isprintable())[:100]
     st.session_state["reference_selection"] = ReferenceSelection(
@@ -301,8 +312,25 @@ def _show_analysis_details(analysis: dict[str, Any]) -> None:
 def _show_error(exc: ApiClientError) -> None:
     if exc.code == "TIMEOUT_ERROR":
         st.warning("Terminó el tiempo de espera. El backend puede estar iniciándose. Vuelve a pulsar la acción para reintentar.")
+    elif exc.retry_after is not None:
+        st.warning(f"{exc.message} Puedes reintentar en {exc.retry_after} s.")
+    elif exc.status_code == 503:
+        st.warning("El backend puede estar iniciándose o temporalmente indisponible. Reintenta manualmente.")
     else:
         st.error(f"{exc.message} ({exc.code})")
+
+
+def _allow_action() -> bool:
+    if not CLOUD_MODE:
+        return True
+    now = monotonic()
+    recent = [stamp for stamp in st.session_state.get("reference_action_times", [])
+              if now - stamp < _SESSION_WINDOW]
+    if len(recent) >= _SESSION_ACTIONS:
+        st.warning(f"Límite de acciones de esta sesión. Puedes reintentar en {ceil(_SESSION_WINDOW-now+recent[0])} s.")
+        return False
+    st.session_state["reference_action_times"] = [*recent, now]
+    return True
 
 
 def _settings() -> None:
@@ -363,7 +391,7 @@ def show_reference_resources(client: PaletteForgeClient, selection: ReferenceSel
         st.warning("El contraste de esta paleta es insuficiente para Strict.")
         st.button("Activar Flexible — Creative Mode", key=f"{prefix}_flex", on_click=enable_flexible)
     label = "Preparar kit ZIP completo" if kind == "kit" else f"Generar {RESOURCE_LABELS[kind]}"
-    if st.button(label, key=f"{prefix}_generate", type="primary", disabled=blocked):
+    if st.button(label, key=f"{prefix}_generate", type="primary", disabled=blocked) and _allow_action():
         _clear_results()
         try:
             with st.spinner("Generando en FastAPI…"):
@@ -427,7 +455,7 @@ def render_reference_studio(client: PaletteForgeClient) -> None:
     if not allowed:
         st.warning("Solo se puede enviar la referencia al backend configurado por el operador.")
     if st.button("Analyze Reference", key="reference_analyze", type="primary",
-                 disabled=selection.analysis is not None or not allowed):
+                 disabled=selection.analysis is not None or not allowed) and _allow_action():
         try:
             with st.spinner("Analizando la referencia en FastAPI…"):
                 selection = replace(selection, analysis=client.analyze_reference(selection.data))
@@ -452,7 +480,7 @@ def show_private_prediction(client: PaletteForgeClient, selection: ReferenceSele
                "y carece de valor de atribución histórica.")
     st.markdown(render_swatch_strip(selection.analysis["palette"]), unsafe_allow_html=True)
     signature = (client.base_url, selection.sha256)
-    if st.button("Ejecutar predicción", key="ref_predict", type="primary"):
+    if st.button("Ejecutar predicción", key="ref_predict", type="primary") and _allow_action():
         st.session_state.pop("reference_prediction", None)
         try:
             with st.spinner("Consultando modelos en FastAPI…"):

@@ -58,9 +58,10 @@ def _normalize_srgb(source: Image.Image, warnings: list[str]) -> Image.Image:
     profile = source.info.get("icc_profile")
     transparency = source.info.get("transparency")
     if profile is None and transparency is None and source.mode in {"RGB", "RGBA"}:
-        normalized = source.copy()
-        normalized.info.clear()
-        return normalized
+        # The caller owns this fully loaded raster. Exiting ImageFile's
+        # context closes the file, while the returned raster remains usable.
+        source.info.clear()
+        return source
 
     alpha = None
     color = source

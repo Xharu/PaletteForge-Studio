@@ -41,3 +41,12 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 ## Tests mínimos D
 - [x] list OK; pagination; palette JSON; palette PNG; theme PNG title/hud; unknown 404; prediction OK; invalid hex 422.
 - [x] Extras: shares/NaN/limit/screen inválidos; filtro; ordering; equivalencia train/inference; no contraste; ZIP/manifest; impresión dpi; licencia/caché (sin red con mocks).
+
+## Candidata de publicación · 10E.6
+
+- [x] Verificar en local autorización previa al multipart, cupo global y recuperación de 429 y 503.
+- [x] Medir arranque, consumo por operación y simultaneidad en Windows y conservar evidencia.
+- [x] Verificar compatibilidad histórica, aislamiento de sesión y auditorías de dependencias del entorno evaluado.
+- [x] Documentar variables, secuencia de publicación y rollback.
+- [ ] Confirmar la configuración real del alojamiento y medir capacidad, arranque y límites de borde en Linux.
+- [ ] Obtener autorización del propietario tras cumplir la matriz de publicación.

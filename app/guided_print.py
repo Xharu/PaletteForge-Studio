@@ -15,14 +15,19 @@ def _mounted_palette_art(frame: Frame, image: Image.Image, box: tuple[int, int, 
     """Place an explicitly authorized raster, with no colors outside the five swatches."""
     x0, y0, x1, y1 = box
     limit = (x1-x0-12, y1-y0-12)
-    shown = ImageOps.contain(image.convert("RGBA"), limit, Image.Resampling.LANCZOS)
-    backdrop = Image.new("RGB", shown.size, frame.roles.surface)
-    backdrop.paste(shown, mask=shown.getchannel("A"))
     colors = [channel for swatch in context.swatches for channel in swatch.rgb]
-    lookup = Image.new("P", (1, 1))
-    lookup.putpalette(colors + colors[-3:] * 251)
-    mapped = backdrop.quantize(palette=lookup, dither=Image.Dither.NONE).convert("RGB")
-    frame.image.paste(mapped, ((x0+x1-mapped.width)//2, (y0+y1-mapped.height)//2))
+    # Decode already normalizes to RGB or RGBA. Resize in that mode to
+    # avoid a full-size RGBA copy, then flatten only the transparent plate.
+    with ImageOps.contain(image, limit, Image.Resampling.LANCZOS) as shown, Image.new("P", (1, 1)) as lookup:
+        lookup.putpalette(colors + colors[-3:] * 251)
+        if shown.mode == "RGBA":
+            with Image.new("RGB", shown.size, frame.roles.surface) as backdrop, shown.getchannel("A") as mask:
+                backdrop.paste(shown, mask=mask)
+                indexed = backdrop.quantize(palette=lookup, dither=Image.Dither.NONE)
+        else:
+            indexed = shown.quantize(palette=lookup, dither=Image.Dither.NONE)
+        with indexed, indexed.convert("RGB") as mapped:
+            frame.image.paste(mapped, ((x0+x1-mapped.width)//2, (y0+y1-mapped.height)//2))
 
 
 def render_guided_poster(context: GenerationContext, roles: FunctionalRoles, size: tuple[int, int],

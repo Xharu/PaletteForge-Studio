@@ -13,9 +13,11 @@ import requests
 import os
 
 DEFAULT_API_URL: str = os.getenv("PALETTEFORGE_API_URL", "http://127.0.0.1:8000").rstrip("/")
+CLOUD_MODE = os.getenv("PALETTEFORGE_CLOUD_MODE", "").lower() == "true"
 DEFAULT_TIMEOUT_SECONDS: float = 15.0
 RENDER_TIMEOUT_SECONDS: float = 45.0
 REFERENCE_TIMEOUT = (5.0, 55.0)
+CLOUD_REFERENCE_TIMEOUT = (5.0, 75.0)
 
 
 @dataclass(frozen=True)
@@ -35,12 +37,14 @@ class ApiClientError(Exception):
         status_code: int | None = None,
         code: str = "API_ERROR",
         details: list[dict[str, Any]] | None = None,
+        retry_after: int | None = None,
     ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
         self.code = code
         self.details = details or []
+        self.retry_after = retry_after
 
 
 class PaletteForgeClient:
@@ -69,18 +73,28 @@ class PaletteForgeClient:
         json_body: dict[str, Any] | None = None,
         timeout: float | tuple[float, float] | None = None,
         multipart: dict[str, Any] | None = None,
+        authorization: str | None = None,
     ) -> requests.Response:
+        if CLOUD_MODE and not self.supports_private_reference():
+            raise ApiClientError("Creative Studio requiere el origen HTTPS configurado por el operador.",
+                                 code="REFERENCE_BACKEND_NOT_CONFIGURED")
         url = self._url(path)
         req_timeout = self.timeout if timeout is None else timeout
         try:
-            private = {"files": multipart, "allow_redirects": False} if multipart is not None else {}
+            options: dict[str, Any] = {}
+            if multipart is not None:
+                options["files"] = multipart
+            if multipart is not None or CLOUD_MODE:
+                options["allow_redirects"] = False
+            if authorization is not None:
+                options["headers"] = {"Authorization": authorization}
             response = self.session.request(
                 method=method,
                 url=url,
                 params=params,
                 json=json_body,
                 timeout=req_timeout,
-                **private,
+                **options,
             )
         except requests.Timeout as exc:
             raise ApiClientError(
@@ -98,7 +112,7 @@ class PaletteForgeClient:
                 code="REQUEST_ERROR",
             ) from exc
 
-        if multipart is not None and 300 <= response.status_code < 400:
+        if (multipart is not None or CLOUD_MODE) and 300 <= response.status_code < 400:
             raise ApiClientError("El servicio de referencias respondió con una redirección.",
                                  code="REFERENCE_REDIRECT_DENIED")
         if response.status_code >= 400:
@@ -123,11 +137,13 @@ class PaletteForgeClient:
             if isinstance(raw_details, list):
                 details = raw_details
 
+        retry = getattr(response, "headers", {}).get("Retry-After", "") if response.status_code in (429, 503) else ""
         return ApiClientError(
             message=message,
             status_code=response.status_code,
             code=code,
             details=details,
+            retry_after=int(retry) if retry.isascii() and retry.isdecimal() and len(retry) <= 3 else None,
         )
 
     def check_connection(self) -> dict[str, Any]:
@@ -247,7 +263,7 @@ class PaletteForgeClient:
             endpoint.username, endpoint.password, endpoint.query, endpoint.fragment,
         )) and bool(endpoint.hostname) and (
             endpoint.scheme == "https" or
-            (endpoint.scheme == "http" and endpoint.hostname in ("127.0.0.1", "::1", "localhost"))
+            (not CLOUD_MODE and endpoint.scheme == "http" and endpoint.hostname in ("127.0.0.1", "::1", "localhost"))
         )
 
     def _reference_request(self, path: str, image: bytes,
@@ -255,10 +271,16 @@ class PaletteForgeClient:
         if not self.supports_private_reference():
             raise ApiClientError("La imagen solo se puede enviar al backend configurado por el operador.",
                                  code="REFERENCE_BACKEND_NOT_CONFIGURED")
+        token = os.getenv("PALETTEFORGE_REFERENCE_TOKEN")
+        if CLOUD_MODE and not token:
+            raise ApiClientError("El operador debe configurar el acceso a Reference Studio.",
+                                 code="REFERENCE_AUTH_REQUIRED")
         fields: dict[str, Any] = {"image": ("reference.bin", image, "application/octet-stream")}
         if options is not None:
             fields["options"] = (None, json.dumps(options, ensure_ascii=False, allow_nan=False), "application/json")
-        return self._request("POST", f"/v1/reference/{path}", timeout=REFERENCE_TIMEOUT, multipart=fields)
+        timeout = CLOUD_REFERENCE_TIMEOUT if CLOUD_MODE else REFERENCE_TIMEOUT
+        return self._request("POST", f"/v1/reference/{path}", timeout=timeout, multipart=fields,
+                             authorization=f"Bearer {token}" if token else None)
 
     @staticmethod
     def _reference_json(response: requests.Response) -> dict[str, Any]:

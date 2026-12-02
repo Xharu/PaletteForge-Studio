@@ -14,6 +14,8 @@ El frontend oficial presenta las colecciones curadas. Creative Studio usa la API
 
 La rama `feature/reference-guided-studio` incorpora cinco colecciones y una demostración web de Reference Studio con Grid y Curves. Creative Studio permite analizar imágenes propias, elegir un tema y generar recursos cuando se ejecuta con la API actualizada. El acceso a Reference Studio desde la portada queda marcado como próximamente hasta su publicación. [Exhibición web 10E.5](web/README.md#fase-10e5--exhibición-de-reference-studio) · [Guía de Studio](docs/REFERENCE_STUDIO_USER_GUIDE.md).
 
+La candidata 10E.6 protege los POST privados con una credencial entre servicios en cloud, limita el trabajo costoso y reduce el pico de memoria de la exportación A4. La decisión para publicación pública es NO-GO hasta verificar la instancia real y Linux. [Criterios y variables](docs/RELEASE_READINESS.md) · [Procedimiento de rollback](docs/RELEASE_ROLLBACK_PLAN.md)
+
 ## Requisitos del entorno
 
 - **Python:** 3.12.10 (requiere `>= 3.10`)
