@@ -14,7 +14,8 @@ from app.config import RANDOM_SEED
 
 AnalysisLevel = Literal["palette", "style", "composition"]
 Box = tuple[int, int, int, int]
-ENGINE_VERSION = "10E.3/1"
+ENGINE_VERSION = "10E.4.2/1"
+VARIATION_SALT = "10E.3/1"
 CONTENT_LIMITS = {
     "game_name": 40, "subtitle": 64, "universe_name": 36, "item_name": 30,
     "description": 72, "poster_title": 52, "project_name": 36,
@@ -90,6 +91,13 @@ class VisualSignals:
     focal_x: float = .5
     focal_y: float = .5
     balance: float = .5
+    regularity: float = 0
+    diagonal: float = 0
+    organic: float = 0
+    horizontal_edges: float = 0
+    vertical_edges: float = 0
+    mass_x: float | None = None
+    mass_y: float | None = None
 
 
 @dataclass(frozen=True)
@@ -129,18 +137,20 @@ def make_guide(settings: CreativeSettings, signals: VisualSignals, theme: ArtDir
                fingerprint: str) -> RenderGuide:
     strength = settings.influence / 100 if settings.level != "palette" and signals.available else 0
     space = strength if settings.level == "composition" else 0
-    density = strength * (.65*signals.density + .35*signals.complexity)
-    spacing = strength * (.65*(1-signals.complexity) + .35*(1-signals.density))
+    density = strength * (.60*signals.density + .30*signals.complexity + .10*signals.regularity)
+    spacing = strength * (.58*(1-signals.complexity) + .32*(1-signals.density) + .10*(1-signals.regularity))
     variation_x = variation_y = scatter = 0.0
     if settings.variation:
-        material = f"{ENGINE_VERSION}|{settings.seed}|{theme}|{fingerprint}".encode()
+        material = f"{VARIATION_SALT}|{settings.seed}|{theme}|{fingerprint}".encode()
         rng = random.Random(int.from_bytes(hashlib.sha256(material).digest(), "big"))
         variation_x, variation_y = (rng.uniform(-.45, .45) for _ in range(2))
         scatter = rng.uniform(.035, .11)
+    focal_x = signals.focal_x if signals.mass_x is None else .35*signals.focal_x + .65*signals.mass_x
+    focal_y = signals.focal_y if signals.mass_y is None else .35*signals.focal_y + .65*signals.mass_y
     return RenderGuide(
-        settings.content, strength, space, density, strength * signals.axial, spacing,
+        settings.content, strength, space, density, strength * max(signals.axial, signals.diagonal), spacing,
         1 - .16*spacing - .13*density - .08*strength*abs(signals.luma-.5) - .09*space*signals.openness - scatter,
-        space * (1.5*(signals.focal_x-.5) + .5*(signals.balance-.5)),
-        space * 2*(signals.focal_y-.5), space * (.2 + .8*signals.openness),
+        space * (1.5*(focal_x-.5) + .5*(signals.balance-.5)),
+        space * 2*(focal_y-.5), space * (.2 + .8*signals.openness),
         variation_x, variation_y,
     )

@@ -9,6 +9,7 @@ from typing import Any, Literal
 
 from PIL import Image
 
+from app.adaptive_screens import render_adaptive_screen
 from app.assets import ASSET_VERSION, pack_asset_zip, render_components_atlas, render_inventory_card, render_loading_screen
 from app.contrast import MIN_TEXT_CONTRAST, contrast_ratio
 from app.generation_context import GenerationContext
@@ -71,6 +72,18 @@ def _source_image(context: GenerationContext, data: bytes | None) -> Image.Image
     return _decode_reference(data).image
 
 
+def _composition_metadata(context: GenerationContext, kind: str) -> dict[str, Any]:
+    plan = context.composition
+    if plan is not None and kind in ("title", "hud"):
+        return {"strategy": plan.strategy.key, "reason": plan.reason, "regions": plan.regions(kind),
+                "mirrored": plan.mirrored}
+    if context.guide.composition_strength:
+        strategy = {"card": "card-emblem", "loading": "loading-focus", "components": "atlas-spacing",
+                    "poster": "editorial-plate", "print": "editorial-plate", "kit": "kit-resource-layouts"}
+        return {"strategy": strategy.get(kind, "base-with-offsets"), "reason": "bounded_coordinates"}
+    return {"strategy": "historical-structure", "reason": "base_structure"}
+
+
 def _used_auxiliary(image: Image.Image, context: GenerationContext, allowed: tuple[str, ...]) -> list[str]:
     """Check the small color set in Pillow without materializing millions of Python tuples."""
     palette = {swatch.rgb for swatch in context.swatches}
@@ -110,6 +123,9 @@ def generate_resource(context: GenerationContext, kind: ResourceKind, *,
                 image, audit = render_guided_poster(context, roles, size, original)
         else:
             image, audit = render_guided_poster(context, roles, size, None)
+    elif context.composition is not None and kind in ("title", "hud"):
+        roles = resolve_render_roles(palette, context.settings.mode, context.guide)
+        image, audit, roles = render_adaptive_screen(context.theme, roles, context.guide, context.composition, kind)
     else:
         result = _RENDERERS[kind]({}, palette, variant=context.theme, mode=context.settings.mode, guide=context.guide)
         image, audit, roles = result[:3]
@@ -127,6 +143,7 @@ def generate_resource(context: GenerationContext, kind: ResourceKind, *,
             file["components"] = components
     return GuidedResource(png, {
         **_provenance(context), "strict_five_colors": context.settings.mode == "strict",
+        "visual_profile": dict(context.structure), "composition": _composition_metadata(context, kind),
         "auxiliary_colors": auxiliary, "original_included": include_original,
         "original_treatment": "quantized_to_palette" if include_original else None,
         "contrast_summary": _contrast(audit), "contrast_audit": [asdict(row) for row in audit],
@@ -140,12 +157,13 @@ def generate_kit(context: GenerationContext) -> GuidedKit:
     for kind in ("card", "loading", "components"):
         resource = generate_resource(context, kind)
         payloads[f"{kind}.png"] = resource.png
-        files.extend(resource.manifest["files"])
+        files.extend({**file, "composition": resource.manifest["composition"]} for file in resource.manifest["files"])
         contrast.extend(resource.manifest["contrast_audit"])
         auxiliary.update(resource.manifest["auxiliary_colors"])
     credits = dict(context.credits)
     manifest = {
         **_provenance(context), "asset_version": ASSET_VERSION, "files": files,
+        "visual_profile": dict(context.structure), "composition": _composition_metadata(context, "kit"),
         "auxiliary_colors": sorted(auxiliary), "original_included": False,
         "strict_five_colors": context.settings.mode == "strict",
         "contrast_summary": _contrast([ContrastEntry(**row) for row in contrast]), "contrast_audit": contrast,

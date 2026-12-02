@@ -1,5 +1,7 @@
 # Cinco direcciones artísticas
 
+Las variantes de composición por tema de 10E.4.2 mantienen el vocabulario visual del registro. Los paneles adaptativos usan arquitectura gótica en NOCTURNE, cartografía en ATLAS, radar y limbo planetario en ORBIT, rutas y retícula urbana en SYNAPSE y formas lunares y diales en ELYSIUM. [Estrategias y láminas](ADAPTIVE_COMPOSITION_ENGINE.md).
+
 Cada dirección recibe una paleta independiente del tema. Los nombres ficticios, el lenguaje tipográfico, la geometría y la distribución de información pertenecen al diseño procedural.
 
 | Dirección | Universo | Composición y motivo |

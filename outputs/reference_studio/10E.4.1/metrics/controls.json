@@ -1,0 +1,269 @@
+{
+  "same_source_histogram": true,
+  "same_palette_only_hash": "37e36c60ed1ae9e55762b5dfe2af4418fad90622c5b3394bdca6390ca859228d",
+  "frozen_chromatic_context": {
+    "center": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681383,
+        "density": 0.15344349388647993,
+        "complexity": 0.44343986120434264,
+        "symmetry": 0.9973216911764706,
+        "axial": 0.9938900203665988,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.49738258796140233,
+        "focal_y": 0.4945824311494761,
+        "balance": 0.5008403899676638
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.25494222244773185,
+        "geometry": 0.9938900203665988,
+        "spacing": 0.6580588673569093,
+        "scale": 0.7521422099517482,
+        "horizontal_bias": -0.0035059230740646097,
+        "vertical_bias": -0.010835137701047826,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "left": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681382,
+        "density": 0.12078596820188289,
+        "complexity": 0.4374345911014595,
+        "symmetry": 0.8818400735294117,
+        "axial": 0.9935316946959897,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.3581905042868111,
+        "focal_y": 0.49398085298244965,
+        "balance": 0.3778276086353984
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.2316129862167347,
+        "geometry": 0.9935316946959897,
+        "spacing": 0.6733924269133924,
+        "scale": 0.7527216411327405,
+        "horizontal_bias": -0.2738004392520842,
+        "vertical_bias": -0.012038294035100705,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "right": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681382,
+        "density": 0.1217235048244072,
+        "complexity": 0.43755178317927507,
+        "symmetry": 0.8819503676470588,
+        "axial": 0.9974326059050064,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.6372586369455194,
+        "focal_y": 0.49326750701847183,
+        "balance": 0.6230557209983092
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.23226340224861097,
+        "geometry": 0.9974326059050064,
+        "spacing": 0.6729881142449288,
+        "scale": 0.7527017770755507,
+        "horizontal_bias": 0.26741581591743374,
+        "vertical_bias": -0.013464985963056342,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "dense": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.25717647058823534,
+        "contrast": 0.6061967887681382,
+        "density": 1.0,
+        "complexity": 0.5763350536801208,
+        "symmetry": 0.7920588235294117,
+        "axial": 0.9306482064191315,
+        "openness": 0.0,
+        "horizontal": 0.5,
+        "focal_x": 0.4986735460175164,
+        "focal_y": 0.45948710264207354,
+        "balance": 0.4998419162121548
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.8517172687880423,
+        "geometry": 0.9306482064191315,
+        "spacing": 0.2753822151079215,
+        "scale": 0.8257897182873459,
+        "horizontal_bias": -0.002068722867648004,
+        "vertical_bias": -0.08102579471585292,
+        "margin": 0.2,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "sparse": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681383,
+        "density": 0.15344349388647993,
+        "complexity": 0.44343986120434264,
+        "symmetry": 0.8935808823529412,
+        "axial": 0.9938900203665988,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.49738258796140233,
+        "focal_y": 0.5318253906739416,
+        "balance": 0.5008347970218959
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.25494222244773185,
+        "geometry": 0.9938900203665988,
+        "spacing": 0.6580588673569093,
+        "scale": 0.7521422099517482,
+        "horizontal_bias": -0.0035087195469485355,
+        "vertical_bias": 0.06365078134788327,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "horizontal": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.25717647058823534,
+        "contrast": 0.6061967887681383,
+        "density": 0.0750029298019454,
+        "complexity": 0.43092959165679967,
+        "symmetry": 0.8365441176470587,
+        "axial": 0.9979166666666667,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.49963712910865243,
+        "focal_y": 0.7470844924733554,
+        "balance": 0.5005145163278542
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.19957726145114438,
+        "geometry": 0.9979166666666667,
+        "spacing": 0.6936447399923993,
+        "scale": 0.7536459152596262,
+        "horizontal_bias": -0.0002870481730942731,
+        "vertical_bias": 0.4941689849467108,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "vertical": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681383,
+        "density": 0.0750029298019454,
+        "complexity": 0.43092959165679967,
+        "symmetry": 0.8365441176470588,
+        "axial": 0.9979166666666667,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.7470844924733556,
+        "focal_y": 0.4996371291086524,
+        "balance": 0.6755054497640908
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.19957726145114438,
+        "geometry": 0.9979166666666667,
+        "spacing": 0.6936447399923993,
+        "scale": 0.7536459152596262,
+        "horizontal_bias": 0.4583794635920788,
+        "vertical_bias": -0.0007257417826952439,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    },
+    "diagonal": {
+      "palette_exact_from_extraction": false,
+      "signals": {
+        "available": true,
+        "luma": 0.2571764705882353,
+        "contrast": 0.6061967887681382,
+        "density": 0.1081292237978046,
+        "complexity": 0.4344858912946692,
+        "symmetry": 0.7833970588235294,
+        "axial": 1.0,
+        "openness": 1.0,
+        "horizontal": 0.5,
+        "focal_x": 0.620273340981292,
+        "focal_y": 0.3784989410518885,
+        "balance": 0.6275503303227263
+      },
+      "guide": {
+        "style_strength": 1.0,
+        "composition_strength": 1.0,
+        "density": 0.22235405742170722,
+        "geometry": 1.0,
+        "spacing": 0.6797389423292334,
+        "scale": 0.7529098594095596,
+        "horizontal_bias": 0.24418517663330125,
+        "vertical_bias": -0.24300211789622295,
+        "margin": 1.0,
+        "variation_x": 0.0,
+        "variation_y": 0.0
+      }
+    }
+  },
+  "strict_kit_integrity": {
+    "card.png": {
+      "size": [
+        512,
+        768
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    },
+    "components.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "alpha": [
+        0,
+        255
+      ]
+    }
+  },
+  "ssim": null
+}

@@ -1025,17 +1025,25 @@ def draw_scene_background(canvas: Image.Image, variant: StyleVariant, roles: Fun
     if not guide or guide.scale == 1:
         draw_background_ornament(ImageDraw.Draw(canvas), *canvas.size, variant, roles, mode=kind)
         return
-    x0, y0, x1, y1 = guide.motif((0, 0, *canvas.size))
-    layer = Image.new("RGB", (x1-x0, y1-y0), roles.surface)
-    draw = ImageDraw.Draw(layer)
-    draw_background_ornament(draw, *layer.size, variant, roles, mode=kind)
+    width, height = canvas.size
+    x0, y0, x1, y1 = guide.motif((0, 0, width, height))
+    if kind == "hud" and variant in ("ATLAS", "ORBIT"):
+        # A landscape that deliberately bleeds off the screen stays attached
+        # to the bottom edge, independently of the guide's focal displacement.
+        x0, y0, x1, y1 = 0, height - round(height * guide.scale), width, height
+    # Illustrations are authored in this coordinate space. Scale the finished
+    # geometry as one unit so fixed orbital radii and mountain points fit.
+    with Image.new("RGB", SCREEN_SIZE, roles.surface) as source:
+        draw_background_ornament(ImageDraw.Draw(source), *SCREEN_SIZE, variant, roles, mode=kind)
+        with source.resize((x1-x0, y1-y0), Image.Resampling.NEAREST) as layer:
+            canvas.paste(layer, (x0, y0))
+    draw = ImageDraw.Draw(canvas)
     count = round(16*guide.density)
     for index in range(count):
-        x = 56+(index+1)*(layer.width-112)//(count+1)
+        x = x0+56+(index+1)*(x1-x0-112)//(count+1)
         reach = 11+round(16*guide.geometry)
-        draw.line((x, 40, x+reach, 40+(0 if variant == "ORBIT" else 8)),
+        draw.line((x, y0+40, x+reach, y0+40+(0 if variant == "ORBIT" else 8)),
                   fill=roles.ornament, width=2)
-    canvas.paste(layer, (x0, y0))
 
 
 def render_title_screen(

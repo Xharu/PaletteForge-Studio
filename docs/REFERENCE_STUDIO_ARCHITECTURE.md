@@ -27,6 +27,12 @@ Las escenas y los assets de SYNAPSE y ELYSIUM reciben la clave y los roles funci
 
 Los renderizadores históricos reciben `guide` como parámetro opcional. Las rutas existentes llaman con sus argumentos habituales. El contexto no retiene el archivo de origen y exige más que el hash para reproducirlo en un póster. [Generación guiada y fórmulas](REFERENCE_GUIDED_GENERATION.md).
 
-## Integración posterior
+## Integración FastAPI y Streamlit · 10E.4
 
-Antes de introducir endpoints o sesión en 10E.4 se definirá el transporte acotado y cómo reconstruir el contexto de forma independiente por solicitud. Cualquier caché de resultados de sesión tendrá que aislarse por usuario. Las fases 10E.2–10E.7 se describen en [el plan](REFERENCE_STUDIO_PLAN.md).
+`studio/app.py` monta Reference Studio después de Art Gallery. `studio/reference.py` conserva en `st.session_state` la selección, su análisis, la fuente y la configuración. El selector produce una vista previa reducida al cambiar de archivo. Analizar, predecir y generar son acciones explícitas. La fuente personalizada cambia Palette Inspector, Game Themes, Game Asset Kit, Prediction Lab y Print Studio. Art Gallery permite volver a CMA. El modo cromático es común y las dos fuentes recuerdan su propia dirección artística.
+
+`studio/client.py` reenvía el original al origen definido en `PALETTEFORGE_API_URL` sobre HTTPS o HTTP loopback. `app/reference_upload.py` cuenta bytes durante la recepción y `app/reference_api.py` reconstruye el contexto en cada POST. El SHA-256 vincula el resultado y el consentimiento con la imagen reenviada. El servidor verifica por sí mismo las características y el contraste. El coste es repetir un análisis y transferir el archivo en cada operación, a cambio de solicitudes independientes y sin necesidad de claves de autenticación de contextos, afinidad de sesión en Render ni almacenamiento compartido.
+
+El estado persistente de widgets es distinto de su clave temporal de presentación. El cambio de fuente, archivo o backend invalida resultados privados anteriores. Un cambio de configuración invalida el render y la predicción se vincula a la imagen y al origen. La sesión conserva como máximo un resultado de generación y una predicción. Las previsualizaciones y exportaciones privadas se envían inline al navegador de la sesión. [Contrato HTTP](REFERENCE_API.md) · [Guía de uso](REFERENCE_STUDIO_USER_GUIDE.md).
+
+En 10E.4.2, el análisis ejecuta el perfil estructural acotado y `app/composition.py` selecciona y valida regiones. `app/adaptive_screens.py` reutiliza la auditoría tipográfica y los motivos de las direcciones. FastAPI calcula perfil y estrategia desde la imagen reenviada. Streamlit lee las cabeceras de estrategia de la respuesta. [Motor adaptativo](ADAPTIVE_COMPOSITION_ENGINE.md).

@@ -1,0 +1,48 @@
+{
+  "options_above_limit": {
+    "status": 413,
+    "code": "REFERENCE_TOO_LARGE"
+  },
+  "headers_above_limit": {
+    "status": 413,
+    "code": "REFERENCE_TOO_LARGE"
+  },
+  "compressed_http_body": {
+    "status": 415,
+    "code": "UNSUPPORTED_REFERENCE_FORMAT"
+  },
+  "untrusted_context": {
+    "status": 422,
+    "code": "INVALID_REFERENCE_OPTIONS"
+  },
+  "wrong_original_hash": {
+    "status": 422,
+    "code": "REFERENCE_HASH_MISMATCH"
+  },
+  "concurrent_private_request": {
+    "status": 503,
+    "code": "REFERENCE_BUSY",
+    "retry_after_s": 3
+  },
+  "catalogue_during_private_upload": {
+    "status": 200
+  },
+  "chunked_upload": {
+    "status": 200
+  },
+  "independent_second_reference": {
+    "status": 200
+  },
+  "incomplete_slow_upload": {
+    "status": 503,
+    "code": "REFERENCE_UPLOAD_TIMEOUT",
+    "elapsed_s": 19.997
+  },
+  "slot_released_after_timeout": {
+    "status": 200
+  },
+  "fixed_download_name": {
+    "status": 200,
+    "content_disposition": "attachment; filename=\"paletteforge-reference-card.png\""
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "baseline": "b86185c",
+  "fixture": "CMA 141168 Strict, cache local y mismas fuentes",
+  "matched_artifact_fingerprints": 40,
+  "matched_historical_http_responses": 26,
+  "render_fingerprints": {
+    "NOCTURNE": {
+      "title": "501468ef0d50fb845a04d8d829337a20252114037155fb81fbefb50be8a9dc3c",
+      "hud": "c02e2bbb7e2a1369d62f132bb6a83d16eaec3d8c847170a05a946bb1715c5dce",
+      "poster": "7821ab471f16f8186065f36018d0eb9f6813c409eacbbbf7582d1e7239505b26",
+      "print": "1d7a94f23860aa00e6fa7c631b03d69b3569523cc7037a345b061bceb6f557e2",
+      "card.png": "54f6cdeadd470e74c1ecef0c123153396dfcbf9fde6343e561555932adad12da",
+      "loading.png": "1134abaa4c850d6a4b0c89ad7a6ea04c4dc5dfac8cb3d9f9fc8f616fc08ea727",
+      "components.png": "e62d2b3c967ff7c2fb051951baa52c98ced61522ef85d88d0e8c5532255abea8",
+      "kit.zip": "30e5724f37169dfc37dbbce44def2c0579d51b6e5e8437f4a9f0946a1b0440d0"
+    },
+    "ATLAS": {
+      "title": "6ab3c28384d95ae24a4e13428057f9d1293265e142ec837c9f80bd1cf25ff1eb",
+      "hud": "d8ab82af090203216d17f626a2c64fd33c9c26517585541626fa7204fda0cd0a",
+      "poster": "7821ab471f16f8186065f36018d0eb9f6813c409eacbbbf7582d1e7239505b26",
+      "print": "32de8933f628e97782aa81e8bf3807abbd5fce440f29c177665f5a4ef31a479b",
+      "card.png": "3911014d8343210c9c320f6848a7293597b3dc0a08fe621286963ce891a564c4",
+      "loading.png": "9b348db5d2e1bf0420796c85dea7de1d750d3b474d891b3eddbf731d6ddef830",
+      "components.png": "e7331d3ed1d4e05a410f45c30ee4229e52f1ad3c82555ee5dbb840a11f37f074",
+      "kit.zip": "0df2347c89170b02c634c17e00832e55462051fa895bc8b0530fead0e08ddb1b"
+    },
+    "ORBIT": {
+      "title": "c7d932d4dcb5765d973f0a04638ea9169afe6937378961a72e59097b6a36b546",
+      "hud": "b4904af9ee602587670273edd183a0957d31a6fec52ed05691729e46fbd2afb7",
+      "poster": "7821ab471f16f8186065f36018d0eb9f6813c409eacbbbf7582d1e7239505b26",
+      "print": "26ed5240c0e699be5ebc0419c3b081c03d965d2183ef28b06e73b1cfb57fe570",
+      "card.png": "ef0cbdc4167932b1b43452c185516edbf807d199657b6d3a8672cddb107bba86",
+      "loading.png": "d69a265cc8c98b36e8a41520e7c14b02937d43e3f3bbf2d4c0db396d41bfd474",
+      "components.png": "5383ede19f17675a35ce22aec7e5055cb89ee3e9989a66779577b15fa31d846d",
+      "kit.zip": "c2de76e57b055af321fd75fa02fd07491aa0bce0e89efc604bc52f52d1a8eac8"
+    },
+    "SYNAPSE": {
+      "title": "64df7374a0aeff8eba1e1f63d15abc1a277ee6e3541126f009b36194f866b31e",
+      "hud": "33e8116e0b02d3d1462236886a80762982860f7ffa9126952576f9ca5b2912cc",
+      "poster": "91392ffcaea75cda0a9bb442f5d9c0d3bdf60288e35c3d3f853cb818385383ec",
+      "print": "3114141870d87757b65011a8a15cf928069cb3380456e8e321efc0e25203ec39",
+      "card.png": "a81df9b10e975a756ac74392c1e5fe34c7353abe19640687371338a2fab8b172",
+      "loading.png": "6c6c30fbbec0e1b7b7d93324338a9e63040d4d81fa3898b9d561ceac2beaecf3",
+      "components.png": "638c0a903217606b3696e584f882e59274707f5143d483294224ba142f55453d",
+      "kit.zip": "07d1ef102957dd61544dcc99f1c05379cfb2a3eb4df1f81971f8294eeea90a70"
+    },
+    "ELYSIUM": {
+      "title": "3b6adc86672f7013dfe43dd4768b24eb43bd41ddd845b9035fdccbdbe305f96c",
+      "hud": "314051f8fe2f70b30bdff26c55e83b287797ced3bf785ba9a84c2979da2ebe53",
+      "poster": "1437e6edb19376c840e4f9e75278bc53bd768b549107f1a22c110a3e7de58264",
+      "print": "7b6627c6bacd247b9c0dc00dce2ef7f85a3c3e4f9736c78372928ef11a34d153",
+      "card.png": "eb2acf14e63b4a8f7ecbf7f8de5bf1603def835479345c367e18019568b19cbd",
+      "loading.png": "99082a657fde6fe176ae69be7d80d801ed7e8380186a26ed221fe982bfdff2c7",
+      "components.png": "bd5c543548996f4b216a345ac77e4db9380ce55b8705de91170c2105689d2c8b",
+      "kit.zip": "d389f3516453c9f62202cc9e7fcc9d11d355547d300f0655a95de40430bbc257"
+    }
+  },
+  "http_responses": {
+    "/v1/artworks?page=1&limit=3": {
+      "status": 200,
+      "type": "application/json",
+      "sha256": "0dc7bed970e1645ba25f263508732edf0278680eff07c38a78633865cca74e7f"
+    },
+    "/v1/artworks/141168/palette": {
+      "status": 200,
+      "type": "application/json",
+      "sha256": "7c9283fabe147eafd90ba9ab4334751c6242ef6cf846236b767c927ec894df69"
+    },
+    "/v1/artworks/141168/contrast": {
+      "status": 200,
+      "type": "application/json",
+      "sha256": "e9878415e9097975ab4fd23397767b3db59c9107ad13647b2d65fccd37bcf3f5"
+    },
+    "/v1/artworks/141168/palette.png": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "af4bb847f3db388fdd55cde8ec2447aa4e15ea3c068f02c11af8a5e19abfdc0f"
+    },
+    "/v1/artworks/141168/theme.png?screen=title&variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "7d6cf2c0761e85329f4eb9bfa9c2cd63da92c3b6f5ffed10d9d70551273dbc67"
+    },
+    "/v1/artworks/141168/theme.png?screen=hud&variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "4171bcc198a23709fbadfbd184abf348e3c752f11070910750d363fa03408c81"
+    },
+    "/v1/artworks/141168/assets/card.png?variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "54f6cdeadd470e74c1ecef0c123153396dfcbf9fde6343e561555932adad12da"
+    },
+    "/v1/artworks/141168/assets/loading.png?variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "1134abaa4c850d6a4b0c89ad7a6ea04c4dc5dfac8cb3d9f9fc8f616fc08ea727"
+    },
+    "/v1/artworks/141168/assets/components.png?variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "e62d2b3c967ff7c2fb051951baa52c98ced61522ef85d88d0e8c5532255abea8"
+    },
+    "/v1/artworks/141168/assets.zip?variant=NOCTURNE": {
+      "status": 200,
+      "type": "application/zip",
+      "sha256": "30e5724f37169dfc37dbbce44def2c0579d51b6e5e8437f4a9f0946a1b0440d0"
+    },
+    "/v1/artworks/141168/print.png?variant=NOCTURNE": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "e6000315101d952ac6908098221ce2450069bbee19c5ad413dfae89d6c2141e7"
+    },
+    "/v1/artworks/141168/theme.png?screen=title&variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "330ef9520850328ee784240228cde27f60adfb5caf1b4bca2829bf295369a873"
+    },
+    "/v1/artworks/141168/theme.png?screen=hud&variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "e3d6f42058c5c20370e4b6e4d7e92718f2b74bd324d8abb7b0c6680bf7712f9d"
+    },
+    "/v1/artworks/141168/assets/card.png?variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "3911014d8343210c9c320f6848a7293597b3dc0a08fe621286963ce891a564c4"
+    },
+    "/v1/artworks/141168/assets/loading.png?variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "9b348db5d2e1bf0420796c85dea7de1d750d3b474d891b3eddbf731d6ddef830"
+    },
+    "/v1/artworks/141168/assets/components.png?variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "e7331d3ed1d4e05a410f45c30ee4229e52f1ad3c82555ee5dbb840a11f37f074"
+    },
+    "/v1/artworks/141168/assets.zip?variant=ATLAS": {
+      "status": 200,
+      "type": "application/zip",
+      "sha256": "0df2347c89170b02c634c17e00832e55462051fa895bc8b0530fead0e08ddb1b"
+    },
+    "/v1/artworks/141168/print.png?variant=ATLAS": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "685b7ef4bdf3898b6f099f980c4d2328a88304a0c99c9e9a25ba3bd336a8f8f7"
+    },
+    "/v1/artworks/141168/theme.png?screen=title&variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "0e6571153913dbe89c1139d7598d2210dd9d66b86589f323f9ad3cad23ebad0a"
+    },
+    "/v1/artworks/141168/theme.png?screen=hud&variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "f2a2cf011faedf8aa6c27f390bd899502c37e6829e1ce414b498d033562ca700"
+    },
+    "/v1/artworks/141168/assets/card.png?variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "ef0cbdc4167932b1b43452c185516edbf807d199657b6d3a8672cddb107bba86"
+    },
+    "/v1/artworks/141168/assets/loading.png?variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "d69a265cc8c98b36e8a41520e7c14b02937d43e3f3bbf2d4c0db396d41bfd474"
+    },
+    "/v1/artworks/141168/assets/components.png?variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "5383ede19f17675a35ce22aec7e5055cb89ee3e9989a66779577b15fa31d846d"
+    },
+    "/v1/artworks/141168/assets.zip?variant=ORBIT": {
+      "status": 200,
+      "type": "application/zip",
+      "sha256": "c2de76e57b055af321fd75fa02fd07491aa0bce0e89efc604bc52f52d1a8eac8"
+    },
+    "/v1/artworks/141168/print.png?variant=ORBIT": {
+      "status": 200,
+      "type": "image/png",
+      "sha256": "c95b627f5bd9e5c1250b80aa0672c928761e8b1949a389c8ad30142151116242"
+    },
+    "POST /v1/predictions": {
+      "status": 200,
+      "type": "application/json",
+      "sha256": "19cc1dab6539ff901fe342a26babde905acf1c996a5ac9686411770419a65a4b"
+    }
+  }
+}

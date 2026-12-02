@@ -1,0 +1,23 @@
+﻿reference,parameter,base,A,B,C,abs_B_A,abs_C_A,abs_C_B,relative_B_A,relative_C_A,expected_effect,observed_effect
+grid,style_strength,0,0,1.0,1.0,1.0,1.0,0.0,,,Factor de interpolación,Coincide con el escalado de ornamentación y espaciado
+grid,composition_strength,0,0,0,1.0,0,1.0,1.0,,,"Factor de posición, margen y escala",Se conserva la estructura temática y cambian anclas locales
+grid,density,0.0,0.0,0.6047174089464649,0.6047174089464649,0.6047174089464649,0.6047174089464649,0.0,,,Cantidad de trazos o ventanas y retícula,Redondeos convierten la respuesta en detalles discretos
+grid,geometry,0.0,0.0,0.7633813215208564,0.7633813215208564,0.7633813215208564,0.7633813215208564,0.0,,,Inclinación o alcance de trazos ornamentales,"Se ve en los trazos secundarios, no reconstruye líneas fuente"
+grid,spacing,0.0,0.0,0.4574896669028565,0.4574896669028565,0.4574896669028565,0.4574896669028565,0.0,,,Separación de botones y módulos,Pequeñas separaciones en navegación o slots
+grid,scale,1.0,1.0,0.8277963313089731,0.8277963313089731,0.17220366869102688,0.17220366869102688,0.0,-0.17220366869102688,-0.17220366869102688,"Huella de motivos, retícula o ciudad",Huella visible en mapas y motivos; puede superar al movimiento de bloques
+grid,horizontal_bias,0.0,0.0,0.0,0.09173191714984935,0.0,0.09173191714984935,0.09173191714984935,,,Traslación lateral de grupos habilitados,Curves desplaza grupos a la izquierda; Grid tiene menor sesgo
+grid,vertical_bias,0.0,0.0,0.0,0.006196831135879766,0.0,0.006196831135879766,0.006196831135879766,,,Traslación vertical de grupos habilitados,Se aplica a grupos habilitados; el panel central ORBIT Title solo se mueve en x
+grid,margin,0.0,0.0,0.0,0.2,0.0,0.2,0.2,,,"Margen editorial, sin consumo en Title/HUD",Sin efecto directo en los recursos comparados
+grid,variation_x,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,Desplazamiento aleatorio horizontal desactivado,Cero en todos los casos controlados
+grid,variation_y,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,Desplazamiento aleatorio vertical desactivado,Cero en todos los casos controlados
+curves,style_strength,0,0,1.0,1.0,1.0,1.0,0.0,,,Factor de interpolación,Coincide con el escalado de ornamentación y espaciado
+curves,composition_strength,0,0,0,1.0,0,1.0,1.0,,,"Factor de posición, margen y escala",Se conserva la estructura temática y cambian anclas locales
+curves,density,0.0,0.0,0.2354700687833184,0.2354700687833184,0.2354700687833184,0.2354700687833184,0.0,,,Cantidad de trazos o ventanas y retícula,Redondeos convierten la respuesta en detalles discretos
+curves,geometry,0.0,0.0,0.5018656716417911,0.5018656716417911,0.5018656716417911,0.5018656716417911,0.0,,,Inclinación o alcance de trazos ornamentales,"Se ve en los trazos secundarios, no reconstruye líneas fuente"
+curves,spacing,0.0,0.0,0.6608721861804722,0.6608721861804722,0.6608721861804722,0.6608721861804722,0.0,,,Separación de botones y módulos,Pequeñas separaciones en navegación o slots
+curves,scale,1.0,1.0,0.8550926461125978,0.7650926461125979,0.14490735388740217,0.23490735388740214,0.08999999999999997,-0.14490735388740217,-0.23490735388740214,"Huella de motivos, retícula o ciudad",Huella visible en mapas y motivos; puede superar al movimiento de bloques
+curves,horizontal_bias,-0.0,-0.0,-0.0,-0.1224558569602544,0.0,0.1224558569602544,0.1224558569602544,,,Traslación lateral de grupos habilitados,Curves desplaza grupos a la izquierda; Grid tiene menor sesgo
+curves,vertical_bias,0.0,0.0,0.0,0.07991853494250245,0.0,0.07991853494250245,0.07991853494250245,,,Traslación vertical de grupos habilitados,Se aplica a grupos habilitados; el panel central ORBIT Title solo se mueve en x
+curves,margin,0.0,0.0,0.0,1.0,0.0,1.0,1.0,,,"Margen editorial, sin consumo en Title/HUD",Sin efecto directo en los recursos comparados
+curves,variation_x,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,Desplazamiento aleatorio horizontal desactivado,Cero en todos los casos controlados
+curves,variation_y,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,Desplazamiento aleatorio vertical desactivado,Cero en todos los casos controlados

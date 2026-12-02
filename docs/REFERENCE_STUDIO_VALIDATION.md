@@ -34,7 +34,7 @@ Son mediciones puntuales con entradas sintéticas. La configuración de concurre
 
 ## Compatibilidad de despliegue
 
-`requirements-api.txt` ya fija Pillow, NumPy, SciPy y scikit-learn. El motor usa esas dependencias, bytes en memoria y código portable. La comprobación de Linux fue estática porque WSL carece de una instalación disponible en este equipo. Quedan por verificar los códecs del build Linux y la memoria con el servidor y los modelos cargados. El manifiesto API todavía requiere revisar multipart al diseñar el transporte de 10E.4.
+En 10E.1 `requirements-api.txt` fijaba Pillow, NumPy, SciPy y scikit-learn, y la comprobación de Linux fue estática porque WSL carecía de una instalación disponible. En 10E.4 ese manifiesto incluye el parser multipart. Quedan por verificar los códecs y la capacidad de la instancia Linux del proveedor.
 
 ## 10E.2 — Cinco direcciones
 
@@ -87,3 +87,79 @@ $p = Join-Path $env:TEMP ('pf-10e3-full-'+[guid]::NewGuid())
 ```
 
 Los 18 archivos de evidencia se guardaron en `outputs/reference_studio/10E.3/`. [Comparativas, kit y A4](REFERENCE_GUIDED_GENERATION.md#evidencias).
+
+## 10E.4 — FastAPI y Streamlit
+
+### Recorrido en navegador local
+
+Chrome headless 158.0.8127.37 vía CDP, Streamlit 1.67.0 y FastAPI en loopback. Se abrió Art Gallery, se subió Grid en Reference Studio y se confirmó que la vista previa precede al análisis. El recorrido comprobó paleta y recomendación, elección de SYNAPSE y nivel de composición, influencia 100, Title Screen, HUD, activación global, Palette Inspector, Game Themes, Game Asset Kit, Prediction Lab y Print Studio. Después se eliminó la referencia, se seleccionó CMA 141168 y se abrió su Palette Inspector. Chrome efectivamente descargó los ocho archivos indicados en el registro, con sus tamaños y firmas iniciales. [Registro de Chrome](../outputs/reference_studio/10E.4/validation/chrome-e2e.json).
+
+AppTest complementa el navegador con cambio de modo y dirección en ambas ubicaciones, actualización de configuración, reemplazo, aislamiento de dos sesiones, reintento tras un timeout, bloqueo de envíos privados a otro origen y consentimiento del póster. Para reproducir el recorrido, inicia ambos servicios como indica la guía. Usa `grid.png` y después `curves.png`. Comprueba que una segunda sesión empiece sin referencia y que al volver a Strict o cambiar la influencia desaparezca la descarga generada con los parámetros anteriores. La revisión manual del propietario, el arrastre interactivo, el lector de pantalla y la inspección visual en dispositivos estrechos quedan pendientes. [Guía local](REFERENCE_STUDIO_USER_GUIDE.md).
+
+### Medición HTTP local
+
+Windows, Python 3.12.10, un proceso FastAPI con modelos cargados y un proceso Streamlit. Medianas de tres solicitudes consecutivas por ruta con la referencia sintética Grid de 3157 bytes. La medición comenzó después del recorrido de navegador. Tiempo de pared con `perf_counter` y contadores de proceso con `psutil`. [Registro de recursos](../outputs/reference_studio/10E.4/validation/http-resources.json).
+
+| Operación | Pared en loopback |
+| --- | ---: |
+| Análisis Grid | 55,73 ms |
+| Title Screen | 108,97 ms |
+| HUD | 89,19 ms |
+| Kit ZIP | 165,89 ms |
+| A4 | 222,99 ms |
+| Predicción | 92,29 ms |
+| Análisis de Grid a 4000 × 3000, una solicitud | 147,71 ms |
+| A4 con esa referencia y consentimiento, una solicitud | 620,15 ms |
+
+FastAPI sumó 16,813 s de CPU de usuario y sistema durante la medición HTTP. Su RSS pasó de 209,06 a 207,95 MiB y el pico histórico del proceso subió de 248,93 a 407,80 MiB. Streamlit mantuvo RSS de 132,71 MiB y pico histórico de 136,42 MiB, con 0,016 s de CPU adicional mientras las solicitudes iban directamente a FastAPI. El pico de Streamlit incluye el recorrido de navegador anterior. Quedan por medir consumo con varias sesiones concurrentes de Streamlit, margen de memoria de la instancia desplegada y arranque en frío en Linux. [Controles y riesgos cloud](REFERENCE_STUDIO_SECURITY.md#validación-pendiente-antes-de-publicar).
+
+### Regresión, compatibilidad y seguridad
+
+```powershell
+$base = Join-Path $env:TEMP ('paletteforge-10e4-final-' + [guid]::NewGuid().ToString('N'))
+.\.venv\Scripts\python.exe -m pytest tests/ -q --basetemp "$base" -p no:cacheprovider --tb=short
+```
+
+184 aprobadas, 0 fallos, 1 advertencia en 82,88 s, salida 0. Incluye las 151 pruebas previas y 33 casos nuevos. La única advertencia de Pytest viene de Starlette por su uso de `httpx` en `TestClient`. En el recorrido local, Streamlit también avisó sobre `use_container_width` en vistas históricas. La prueba existente del enum público se amplió a las cinco direcciones aprobadas y conserva el chequeo de los tres valores históricos y el default.
+
+Se comparó la copia de trabajo con `b86185c` usando el mismo entorno, fuentes y CMA 141168. Coincidieron las 40 huellas de los recursos Strict (cinco temas por ocho recursos) y 26 respuestas históricas por estado, tipo y SHA-256 del cuerpo. Se usaron píxeles para los cuatro renders principales y bytes para los PNG de kit y el ZIP. Las pruebas de API verificaron los dos temas añadidos y compararon cada ruta parametrizada con su default explícito. [Comparación histórica](../outputs/reference_studio/10E.4/validation/historical-compatibility.json).
+
+Sobre Uvicorn local se verificaron límites de formulario y encabezados, compresión no admitida, reconstrucción controlada, verificación de hash y nombres fijos. Durante una carga multipart fragmentada, la segunda referencia recibió 503 con `Retry-After: 3`, el catálogo respondió 200 y la primera carga terminó. Dos referencias sucesivas conservaron hashes independientes. Una carga incompleta recibió `REFERENCE_UPLOAD_TIMEOUT` a los 19,997 s. La solicitud siguiente ocupó el cupo y respondió 200. [Registro de seguridad HTTP](../outputs/reference_studio/10E.4/validation/http-security.json).
+
+FastAPI y Streamlit se detuvieron. Se verificó que terminaron los dos procesos y que no quedaron listeners en los puertos 8000 y 8501 ni en los puertos CDP de Chrome de prueba.
+
+## Confirmación del propietario y auditoría 10E.4.1
+
+El propietario confirmó FastAPI y Streamlit locales, carga y análisis, cinco direcciones en la interfaz y una regresión de 184 pruebas aprobadas con una advertencia de Starlette, 50,70 s y salida 0. Para Grid observó AUTO ORBIT, contraste máximo 9,69:1 y 240 ms mostrados por Studio. El tiempo mostrado corresponde a esa observación.
+
+La auditoría registró 184 aprobadas en 51,89 s, una advertencia y salida 0. Verificó paridad byte a byte entre motor, Uvicorn local y AppTest y que cambiar nivel o influencia invalida el resultado. Contrastó 72 renders y diagnosticó el recorte en ORBIT y un alcance compositivo desigual. Estas pruebas completan la validación documental y técnica en local. Capacidad, retención y mitigación de abuso en Render siguen pendientes antes de exponer las rutas. [Auditoría y evidencias](REFERENCE_ADAPTATION_AUDIT.md).
+
+## 10E.4.2 — Composición adaptativa
+
+Se reprodujeron las 40 huellas de los cinco temas y las 26 respuestas del catálogo del registro 10E.4. Se comparó un Title ORBIT de influencia 75 con semilla 247 y texto personalizado en motor directo, Uvicorn loopback y Streamlit AppTest. Los tres produjeron los mismos bytes y los metadatos reflejaron la estrategia real. Tema, influencia y nivel invalidaron el resultado hasta la siguiente generación. La prueba de semilla detectó que la primera implementación de telemetría adaptativa del HUD no reflejaba variaciones. Se restauró la traslación acotada dentro del panel y esa prueba histórica se conservó. [Huellas](../outputs/reference_studio/10E.4.2/regression/historical.json) · [Paridad](../outputs/reference_studio/10E.4.2/metrics/e2e.json).
+
+195 renders Strict en las matrices de evidencia conservaron los datos de paleta. El menor contraste de texto auditado fue 5,4155:1. Las pruebas también verificaron Flexible, alfa binario, dimensiones, DPI e integridad ZIP. Los 15 layouts se probaron en ambas clases de pantalla con perfiles controlados. Los perfiles de centro, izquierda y derecha seleccionaron núcleo central, telemetría reflejada y telemetría sin reflejar para ORBIT, con los colores de control fijos. La retícula periódica obtuvo modularidad 0,961 y la variante con fase irregular 0,584. Las diagonales de ambos signos se separaron de los bordes axiales. [Láminas y controles](ADAPTIVE_COMPOSITION_ENGINE.md#evidencia-y-límites).
+
+| Referencia AUTO | A→B Title / HUD | B→C Title / HUD | Estrategia C |
+| --- | ---: | ---: | --- |
+| Grid · ORBIT de 0,7235 a 0,7372 | 7,56 % / 2,92 % | 15,41 % / 30,67 % | Telemetría lateral |
+| Curves · ELYSIUM de 0,8040 a 0,6565 | 1,63 % / 0,98 % | 13,62 % / 20,69 % | Asimetría orgánica |
+
+Las diferencias se expresan como píxeles modificados. En Grid, la nueva transformación Style elimina el recorte que inflaba parte del cambio anterior. Composition redistribuye instrumentos, estado y acciones del HUD. Curves coloca el motivo a la izquierda y los controles a la derecha conservando su identidad lunar. La ventaja AUTO de ELYSIUM frente a NOCTURNE en Curves es pequeña, 0,6565 frente a 0,6538. Los puntajes de versiones distintas usan pesos distintos. [Afinidades](../outputs/reference_studio/10E.4.2/metrics/auto-before-after.json) · [Diferencias](../outputs/reference_studio/10E.4.2/metrics/differences.json).
+
+Medición Windows en un worker Uvicorn con modelos cargados. Las medianas usan tres solicitudes HTTP por ruta con Grid. El análisis local directo y el render usaron cinco muestras. El descriptor Sobel y de actividad se midió sobre la muestra preparada con diez ejecuciones. Los casos de 12 MP corresponden a una solicitud por operación.
+
+| Operación | 10E.4 en Windows | 10E.4.2 en Windows |
+| --- | ---: | ---: |
+| Análisis HTTP Grid | 55,73 ms | 48,18 ms |
+| Title HTTP | 108,97 ms | 119,98 ms |
+| HUD HTTP | 89,19 ms | 99,75 ms |
+| ZIP HTTP | 165,89 ms | 185,00 ms |
+| A4 HTTP | 222,99 ms | 227,51 ms |
+| Análisis HTTP 12 MP | 147,71 ms | 163,21 ms |
+| A4 HTTP 12 MP con consentimiento | 620,15 ms | 588,15 ms |
+| Pico del proceso FastAPI | 407,80 MiB | 409,57 MiB |
+
+Las exportaciones cambiaron de contenido, estrategia y metadatos. Los números comparan muestras locales de rutas equivalentes y no aíslan la latencia de una única modificación. El descriptor directo tomó 2,31 ms, el análisis directo 39,45 ms y el Title directo 46,38 ms. El Title ocupó 28 499 bytes, el HUD 16 531, el ZIP 30 274 y el A4 49 254. FastAPI acumuló 16,906 s de CPU de usuario y sistema durante el tramo HTTP y terminó con 211,61 MiB de RSS. La ejecución AppTest compartió el proceso con el benchmark directo y alcanzó 234,94 MiB de pico acumulado. La comparación directa de memoria con un servidor Streamlit independiente queda pendiente. La capacidad del proveedor debe medirse en Linux con configuración y límites de instancia conocidos. [Muestras, pesos de exportación y memoria](../outputs/reference_studio/10E.4.2/metrics/resources.json).
+
+Regresión final con un `--basetemp` único y `-p no:cacheprovider`. 206 aprobadas, 0 fallos, 1 advertencia heredada de Starlette, 61,45 s, salida 0. El servidor Uvicorn de prueba se detuvo y el puerto local quedó libre. [Registro de Pytest](../outputs/reference_studio/10E.4.2/regression/pytest.txt).

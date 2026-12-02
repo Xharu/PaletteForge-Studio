@@ -23,3 +23,7 @@ Un borde es un píxel con magnitud de diferencias hacia los vecinos visibles der
 La simetría se estima como uno menos la diferencia absoluta media de luma en píxeles visibles que se solapan con su reflejo. La fracción de bordes axiales usa `min(dx,dy) ≤ 0,25 × max(dx,dy)` para describir estructura aproximadamente ortogonal. Las estimaciones sin soporte devuelven `null`. La cuadrícula 3 × 3 asigna los píxeles visibles al centro RGB más cercano y registra sus proporciones y densidad. Una celda con al menos 50 % de cobertura y hasta 8 % de densidad de bordes se marca como despejada. Si la segunda muestra pierde toda cobertura, sus descriptores se marcan como no disponibles.
 
 Estas estimaciones describen la estructura de píxeles. Se pueden usar para adaptar ornamentación o composición en una fase posterior.
+
+## Perfil estructural · 10E.4.2
+
+`visual.structure` añade la tangente Sobel de cuatro direcciones, evidencia de bordes, centro y repartición de actividad, región focal, apertura y periodicidad por eje. `orientation` es nulo con evidencia insuficiente y `mixed` cuando ninguna dirección domina. `mass_center` es nulo con actividad nula. `axis_aligned_edge_fraction` del análisis original se conserva para clientes históricos. AUTO consume la medición con signo cuando hay evidencia. La paleta y las 38 features ML conservan su contrato. [Métodos y límites](ADAPTIVE_COMPOSITION_ENGINE.md#descriptores-y-recomendación).

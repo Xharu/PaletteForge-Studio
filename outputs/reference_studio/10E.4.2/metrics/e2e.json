@@ -1,0 +1,69 @@
+{
+  "bytes_equal": true,
+  "sha256": "098ffff1fc8a8d253455aedd22bf95e1ab5e1acfbd75d38e79bbf65e4c96e71f",
+  "options": {
+    "theme": "ORBIT",
+    "mode": "strict",
+    "level": "composition",
+    "influence": 75,
+    "seed": 247,
+    "variation": true,
+    "content": {
+      "game_name": "Orbital Junction",
+      "subtitle": "Signals in motion"
+    },
+    "expected_sha256": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+    "include_original": false
+  },
+  "api_headers": {
+    "x-content-type-options": "nosniff",
+    "x-reference-sha256": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+    "x-art-direction": "ORBIT",
+    "x-contrast-min": "5.4155",
+    "x-auxiliary-colors": "",
+    "x-reference-warnings": "EXPERIMENTAL_OUT_OF_DISTRIBUTION,HEURISTIC_AFFINITIES",
+    "x-original-included": "false",
+    "x-generation-mode": "strict",
+    "x-generation-level": "composition",
+    "x-generation-influence": "75.0",
+    "x-generation-seed": "247",
+    "x-composition-strategy": "lateral-telemetry",
+    "x-composition-reason": "ordered_telemetry",
+    "x-composition-mirrored": "false",
+    "x-motif-scale": "0.7905",
+    "x-ornament-density": "0.4622",
+    "x-image-width": "1920",
+    "x-image-height": "1080"
+  },
+  "strategy": {
+    "strategy": "lateral-telemetry",
+    "reason": "ordered_telemetry",
+    "regions": {
+      "heading": [
+        104,
+        130,
+        879,
+        400
+      ],
+      "motif": [
+        959,
+        110,
+        1800,
+        957
+      ],
+      "controls": [
+        105,
+        494,
+        782,
+        922
+      ]
+    },
+    "mirrored": false
+  },
+  "invalidates": [
+    "theme",
+    "influence",
+    "level"
+  ],
+  "method": "Real Streamlit AppTest controls, HTTP to Uvicorn localhost, direct engine comparison"
+}

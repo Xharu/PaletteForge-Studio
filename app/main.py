@@ -11,6 +11,8 @@ from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from app.api_errors import ApiError
+from app.art_directions import ArtDirectionKey
 from app.assets import (
     AssetKind,
     build_asset_kit_bundle,
@@ -28,13 +30,13 @@ from app.print_poster import (
 from app.render import (
     GenerationMode,
     PaletteContrastError,
-    StyleVariant,
     image_to_png_bytes,
     render_basic_poster,
     render_hud_screen,
     render_title_screen,
 )
 from app.repository import ArtworkRepository
+from app.reference_api import router as reference_router
 from app.schemas import (
     ArtworkContrastResponse,
     ArtworkListResponse,
@@ -44,23 +46,6 @@ from app.schemas import (
     PaletteInput,
     PredictionResponse,
 )
-
-
-class ApiError(Exception):
-    """Domain/HTTP error rendered in the unified Palette Forge error envelope."""
-
-    def __init__(
-        self,
-        status_code: int,
-        code: str,
-        message: str,
-        details: list[dict[str, str]] | None = None,
-    ) -> None:
-        super().__init__(message)
-        self.status_code = status_code
-        self.code = code
-        self.message = message
-        self.details = details
 
 
 def _error_payload(
@@ -88,13 +73,18 @@ app = FastAPI(
     ),
     lifespan=lifespan,
 )
+app.include_router(reference_router)
 
 
 @app.exception_handler(ApiError)
 async def api_error_handler(_request: Request, exc: ApiError) -> JSONResponse:
+    headers = dict(exc.headers or {})
+    if _request.url.path.startswith("/v1/reference/"):
+        headers["Cache-Control"] = "no-store"
     return JSONResponse(
         status_code=exc.status_code,
         content=_error_payload(exc.code, exc.message, exc.details),
+        headers=headers,
     )
 
 
@@ -110,6 +100,7 @@ async def validation_error_handler(
     return JSONResponse(
         status_code=422,
         content=_error_payload("INVALID_INPUT", "The request data is not valid", details),
+        headers={"Cache-Control": "no-store"} if _request.url.path.startswith("/v1/reference/") else None,
     )
 
 
@@ -250,7 +241,7 @@ def get_artwork_theme_png(
     request: Request,
     artwork_id: int,
     screen: Literal["title", "hud"] = Query("title", description="Screen kind: title or hud"),
-    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    variant: ArtDirectionKey = Query("NOCTURNE", description="Art direction style variant"),
     mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
@@ -302,7 +293,7 @@ def get_artwork_asset_png(
     request: Request,
     artwork_id: int,
     kind: AssetKind,
-    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    variant: ArtDirectionKey = Query("NOCTURNE", description="Art direction style variant"),
     mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
@@ -343,7 +334,7 @@ def get_artwork_asset_png(
 def get_artwork_assets_zip(
     request: Request,
     artwork_id: int,
-    variant: StyleVariant = Query("NOCTURNE", description="Art direction style variant"),
+    variant: ArtDirectionKey = Query("NOCTURNE", description="Art direction style variant"),
     mode: GenerationMode = Query("strict", description="Color mode: strict (5 colors) or flexible"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
@@ -398,7 +389,7 @@ def get_artwork_contrast(request: Request, artwork_id: int) -> ArtworkContrastRe
 def get_artwork_print_png(
     request: Request,
     artwork_id: int,
-    variant: StyleVariant = Query("NOCTURNE", description="Editorial print style variant"),
+    variant: ArtDirectionKey = Query("NOCTURNE", description="Editorial print style variant"),
 ) -> Response:
     repo: ArtworkRepository = request.app.state.repo
     artwork, palette = _get_artwork_and_palette(repo, artwork_id)

@@ -1,0 +1,52 @@
+{
+  "environment": "Chrome headless (CDP), Windows, Streamlit 1.67.0, FastAPI local, referencia sintetica Grid de 10E.3",
+  "exit_code": 0,
+  "checks": [
+    "Art Gallery and navigation",
+    "upload and preview before explicit analysis",
+    "analysis, palette and artistic affinities",
+    "manual theme, influence and Title Screen",
+    "HUD",
+    "active reference in Palette Inspector",
+    "Game Themes uses shared reference settings",
+    "Game Asset Kit ZIP",
+    "experimental Prediction Lab",
+    "Print Studio A4",
+    "Print Studio standard poster",
+    "remove, select CMA and load historic Palette Inspector"
+  ],
+  "downloads": {
+    "reference-palette.json": {
+      "bytes": 707,
+      "firstBytes": "7b0a20202270616c"
+    },
+    "reference-palette.css": {
+      "bytes": 325,
+      "firstBytes": "3a726f6f74207b0a"
+    },
+    "reference-analysis.json": {
+      "bytes": 11312,
+      "firstBytes": "7b0a202022726566"
+    },
+    "paletteforge-reference-title.png": {
+      "bytes": 23853,
+      "firstBytes": "89504e470d0a1a0a"
+    },
+    "paletteforge-reference-hud.png": {
+      "bytes": 16655,
+      "firstBytes": "89504e470d0a1a0a"
+    },
+    "paletteforge-reference-kit.zip": {
+      "bytes": 39130,
+      "firstBytes": "504b030414000000"
+    },
+    "paletteforge-reference-print.png": {
+      "bytes": 61771,
+      "firstBytes": "89504e470d0a1a0a"
+    },
+    "paletteforge-reference-poster.png": {
+      "bytes": 24098,
+      "firstBytes": "89504e470d0a1a0a"
+    }
+  }
+}

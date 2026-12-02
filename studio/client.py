@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
+from dataclasses import dataclass
 from typing import Any
+from urllib.parse import urlsplit
 
 import requests
 
@@ -11,6 +15,14 @@ import os
 DEFAULT_API_URL: str = os.getenv("PALETTEFORGE_API_URL", "http://127.0.0.1:8000").rstrip("/")
 DEFAULT_TIMEOUT_SECONDS: float = 15.0
 RENDER_TIMEOUT_SECONDS: float = 45.0
+REFERENCE_TIMEOUT = (5.0, 55.0)
+
+
+@dataclass(frozen=True)
+class ReferenceDownload:
+    data: bytes
+    mime: str
+    metadata: dict[str, str]
 
 
 class ApiClientError(Exception):
@@ -55,17 +67,20 @@ class PaletteForgeClient:
         *,
         params: dict[str, Any] | None = None,
         json_body: dict[str, Any] | None = None,
-        timeout: float | None = None,
+        timeout: float | tuple[float, float] | None = None,
+        multipart: dict[str, Any] | None = None,
     ) -> requests.Response:
         url = self._url(path)
         req_timeout = self.timeout if timeout is None else timeout
         try:
+            private = {"files": multipart, "allow_redirects": False} if multipart is not None else {}
             response = self.session.request(
                 method=method,
                 url=url,
                 params=params,
                 json=json_body,
                 timeout=req_timeout,
+                **private,
             )
         except requests.Timeout as exc:
             raise ApiClientError(
@@ -83,6 +98,9 @@ class PaletteForgeClient:
                 code="REQUEST_ERROR",
             ) from exc
 
+        if multipart is not None and 300 <= response.status_code < 400:
+            raise ApiClientError("El servicio de referencias respondió con una redirección.",
+                                 code="REFERENCE_REDIRECT_DENIED")
         if response.status_code >= 400:
             raise self._parse_error_response(response)
         return response
@@ -216,3 +234,68 @@ class PaletteForgeClient:
             json_body={"colors": colors, "shares": shares},
         )
         return resp.json()
+
+    def supports_private_reference(self) -> bool:
+        """Private uploads use only the operator-configured backend."""
+        if self.base_url != DEFAULT_API_URL:
+            return False
+        try:
+            endpoint = urlsplit(self.base_url)
+        except ValueError:
+            return False
+        return not any((
+            endpoint.username, endpoint.password, endpoint.query, endpoint.fragment,
+        )) and bool(endpoint.hostname) and (
+            endpoint.scheme == "https" or
+            (endpoint.scheme == "http" and endpoint.hostname in ("127.0.0.1", "::1", "localhost"))
+        )
+
+    def _reference_request(self, path: str, image: bytes,
+                           options: dict[str, Any] | None = None) -> requests.Response:
+        if not self.supports_private_reference():
+            raise ApiClientError("La imagen solo se puede enviar al backend configurado por el operador.",
+                                 code="REFERENCE_BACKEND_NOT_CONFIGURED")
+        fields: dict[str, Any] = {"image": ("reference.bin", image, "application/octet-stream")}
+        if options is not None:
+            fields["options"] = (None, json.dumps(options, ensure_ascii=False, allow_nan=False), "application/json")
+        return self._request("POST", f"/v1/reference/{path}", timeout=REFERENCE_TIMEOUT, multipart=fields)
+
+    @staticmethod
+    def _reference_json(response: requests.Response) -> dict[str, Any]:
+        try:
+            value = response.json()
+            if isinstance(value, dict):
+                return value
+        except ValueError:
+            pass
+        raise ApiClientError("El backend devolvió un JSON inesperado.", code="INVALID_REFERENCE_RESPONSE")
+
+    def analyze_reference(self, image: bytes) -> dict[str, Any]:
+        value = self._reference_json(self._reference_request("analyze", image))
+        if value.get("sha256") != hashlib.sha256(image).hexdigest():
+            raise ApiClientError("El análisis no coincide con esta referencia.", code="REFERENCE_HASH_MISMATCH")
+        return value
+
+    def predict_reference(self, image: bytes, digest: str) -> dict[str, Any]:
+        value = self._reference_json(self._reference_request("predictions", image, {"expected_sha256": digest}))
+        if value.get("reference_hash") != digest:
+            raise ApiClientError("La predicción no coincide con esta referencia.", code="REFERENCE_HASH_MISMATCH")
+        return value
+
+    def get_reference_download(self, image: bytes, kind: str, options: dict[str, Any]) -> ReferenceDownload:
+        paths = {
+            "title": "theme.png?screen=title", "hud": "theme.png?screen=hud",
+            "card": "assets/card.png", "loading": "assets/loading.png", "components": "assets/components.png",
+            "poster": "poster.png", "print": "print.png", "kit": "assets.zip",
+        }
+        if kind not in paths:
+            raise ValueError("Tipo de recurso no admitido")
+        response = self._reference_request(paths[kind], image, options)
+        mime = "application/zip" if kind == "kit" else "image/png"
+        if response.headers.get("Content-Type", "").split(";")[0] != mime:
+            raise ApiClientError("El backend devolvió un formato inesperado.", code="INVALID_REFERENCE_RESPONSE")
+        if response.headers.get("X-Reference-SHA256") != options["expected_sha256"]:
+            raise ApiClientError("El recurso no coincide con esta referencia.", code="REFERENCE_HASH_MISMATCH")
+        return ReferenceDownload(response.content, mime, {
+            key.lower(): value for key, value in response.headers.items() if key.lower().startswith("x-")
+        })

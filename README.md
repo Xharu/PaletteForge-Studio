@@ -12,7 +12,7 @@
 
 El frontend oficial presenta las colecciones curadas. Creative Studio usa la API REST para explorar el catálogo y generar recursos. La configuración de Vercel está en [web/README.md](web/README.md).
 
-La ampliación Reference Studio dispone de un motor local de análisis en 10E.1. Su implementación y los hitos pendientes se describen en [el plan de Reference Studio](docs/REFERENCE_STUDIO_PLAN.md).
+Reference Studio 10E.4 está integrado en la rama `feature/reference-guided-studio` para validación local. Permite analizar imágenes propias, elegir entre cinco direcciones y generar recursos desde Streamlit con la API local. [Guía de uso](docs/REFERENCE_STUDIO_USER_GUIDE.md) · [API multipart](docs/REFERENCE_API.md).
 
 ## Requisitos del entorno
 
@@ -61,8 +61,19 @@ También puedes invocar directamente el intérprete del entorno: `.\.venv\Script
   - `GET /v1/artworks?page=1&limit=20&department=...` — lista paginada ordenada por `id` (filtro exacto sin distinguir mayúsculas).
   - `GET /v1/artworks/{artwork_id}/palette` — paleta de 5 colores, roles (`dark`, `light`, `accent`) y metadatos CC0.
   - `GET /v1/artworks/{artwork_id}/palette.png` — poster vertical `1240×1754` (`image/png`).
-  - `GET /v1/artworks/{artwork_id}/theme.png?screen=title|hud&variant=NOCTURNE|ATLAS|ORBIT` — pantalla estricta de 5 colores `1920×1080` (`image/png`).
+  - `GET /v1/artworks/{artwork_id}/theme.png?screen=title|hud&variant=NOCTURNE|ATLAS|ORBIT|SYNAPSE|ELYSIUM` — pantalla `1920×1080` (`image/png`). `NOCTURNE` y `strict` siguen siendo los valores predeterminados.
   - `POST /v1/predictions` — predicción experimental de año y departamento a partir de 5 colores HEX y 5 `shares`.
+
+## Iniciar Creative Studio
+
+Desde la raíz, en una segunda terminal con FastAPI activo.
+
+```powershell
+$env:PALETTEFORGE_API_URL = 'http://127.0.0.1:8000'
+.\.venv\Scripts\python.exe -m streamlit run studio/app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Abre `http://127.0.0.1:8501` y selecciona Reference Studio. Puedes usar `outputs/reference_studio/10E.3/references/grid.png` para la prueba sintética. [Recorrido de validación](docs/REFERENCE_STUDIO_VALIDATION.md#10e4--fastapi-y-streamlit).
 
 ## Ejecutar pruebas automáticas
 

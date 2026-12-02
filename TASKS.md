@@ -40,4 +40,4 @@ Marcar solo si se verificó. Esta lista no calcula una nota docente.
 
 ## Tests mínimos D
 - [x] list OK; pagination; palette JSON; palette PNG; theme PNG title/hud; unknown 404; prediction OK; invalid hex 422.
-- [ ] Extras: shares/NaN/limit/screen inválidos; filtro; ordering; equivalencia train/inference; no contraste; ZIP/manifest; impresión dpi; licencia/caché (sin red con mocks).
+- [x] Extras: shares/NaN/limit/screen inválidos; filtro; ordering; equivalencia train/inference; no contraste; ZIP/manifest; impresión dpi; licencia/caché (sin red con mocks).

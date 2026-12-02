@@ -48,7 +48,7 @@ def test_registry_and_public_api_keep_their_respective_contracts() -> None:
     for path in ("/v1/artworks/{artwork_id}/theme.png", "/v1/artworks/{artwork_id}/assets/{kind}.png",
                  "/v1/artworks/{artwork_id}/assets.zip", "/v1/artworks/{artwork_id}/print.png"):
         variant = next(param for param in paths[path]["get"]["parameters"] if param["name"] == "variant")
-        assert variant["schema"]["enum"] == list(original)
+        assert variant["schema"]["enum"] == list(ART_DIRECTIONS)
         assert variant["schema"]["default"] == "NOCTURNE"
 
 

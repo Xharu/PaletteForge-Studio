@@ -1,0 +1,390 @@
+{
+  "grid": {
+    "signals": {
+      "available": true,
+      "luma": 0.2450992647058823,
+      "contrast": 0.5251737889851346,
+      "density": 0.6772923307706732,
+      "complexity": 0.4699354112729352,
+      "symmetry": 0.8370127450980391,
+      "axial": 0.7633813215208564,
+      "openness": 0.0,
+      "horizontal": 0.6153846153846154,
+      "focal_x": 0.5328849085487085,
+      "focal_y": 0.5030984155679399,
+      "balance": 0.5848091086535732
+    },
+    "recommended": "ORBIT",
+    "ranking": [
+      {
+        "theme": "ORBIT",
+        "score": 0.7234740953075706,
+        "factors": [
+          [
+            "bordes axiales",
+            0.7633813215208564,
+            0.41
+          ],
+          [
+            "simetría",
+            0.8370127450980391,
+            0.27
+          ],
+          [
+            "estructura dispersa",
+            0.3227076692293268,
+            0.16
+          ],
+          [
+            "reparto lateral",
+            0.8303817826928537,
+            0.16
+          ]
+        ],
+        "contributions": {
+          "bordes axiales": 0.31298634182355106,
+          "simetría": 0.22599344117647058,
+          "estructura dispersa": 0.05163322707669229,
+          "reparto lateral": 0.1328610852308566
+        }
+      },
+      {
+        "theme": "ATLAS",
+        "score": 0.6568251539590829,
+        "factors": [
+          [
+            "amplitud horizontal",
+            0.6153846153846154,
+            0.32
+          ],
+          [
+            "complejidad media",
+            0.9900645887270648,
+            0.28
+          ],
+          [
+            "reparto lateral",
+            0.8303817826928537,
+            0.22
+          ],
+          [
+            "regiones despejadas",
+            0.0,
+            0.18
+          ]
+        ],
+        "contributions": {
+          "amplitud horizontal": 0.19692307692307695,
+          "complejidad media": 0.2772180848435782,
+          "reparto lateral": 0.1826839921924278,
+          "regiones despejadas": 0.0
+        }
+      },
+      {
+        "theme": "NOCTURNE",
+        "score": 0.649466741697221,
+        "factors": [
+          [
+            "oscuridad",
+            0.7549007352941177,
+            0.36
+          ],
+          [
+            "simetría",
+            0.8370127450980391,
+            0.21
+          ],
+          [
+            "contraste",
+            0.5251737889851346,
+            0.26
+          ],
+          [
+            "verticalidad",
+            0.3846153846153846,
+            0.17
+          ]
+        ],
+        "contributions": {
+          "oscuridad": 0.2717642647058824,
+          "simetría": 0.17577267647058822,
+          "contraste": 0.13654518513613498,
+          "verticalidad": 0.06538461538461539
+        }
+      },
+      {
+        "theme": "SYNAPSE",
+        "score": 0.4949009461272759,
+        "factors": [
+          [
+            "densidad de bordes",
+            0.6772923307706732,
+            0.38
+          ],
+          [
+            "complejidad",
+            0.4699354112729352,
+            0.22
+          ],
+          [
+            "asimetría",
+            0.16298725490196087,
+            0.17
+          ],
+          [
+            "bordes axiales",
+            0.7633813215208564,
+            0.13
+          ],
+          [
+            "foco descentrado",
+            0.07196664823329679,
+            0.1
+          ]
+        ],
+        "contributions": {
+          "densidad de bordes": 0.2573710856928558,
+          "complejidad": 0.10338579048004574,
+          "asimetría": 0.027707833333333348,
+          "bordes axiales": 0.09923957179771133,
+          "foco descentrado": 0.00719666482332968
+        }
+      },
+      {
+        "theme": "ELYSIUM",
+        "score": 0.2870726101010812,
+        "factors": [
+          [
+            "regiones despejadas",
+            0.0,
+            0.32
+          ],
+          [
+            "bordes escasos",
+            0.3227076692293268,
+            0.28
+          ],
+          [
+            "bordes no axiales",
+            0.23661867847914364,
+            0.23
+          ],
+          [
+            "simetría",
+            0.8370127450980391,
+            0.17
+          ]
+        ],
+        "contributions": {
+          "regiones despejadas": 0.0,
+          "bordes escasos": 0.09035814738421151,
+          "bordes no axiales": 0.05442229605020304,
+          "simetría": 0.14229216666666666
+        }
+      }
+    ],
+    "alternatives": [
+      "ATLAS",
+      "NOCTURNE",
+      "SYNAPSE",
+      "ELYSIUM"
+    ],
+    "warnings": [
+      "HEURISTIC_AFFINITIES"
+    ]
+  },
+  "curves": {
+    "signals": {
+      "available": true,
+      "luma": 0.3930413105413105,
+      "contrast": 0.8605001978859459,
+      "density": 0.1145360329077408,
+      "complexity": 0.4600618496951054,
+      "symmetry": 0.7146943606502429,
+      "axial": 0.5018656716417911,
+      "openness": 1.0,
+      "horizontal": 0.4230769230769231,
+      "focal_x": 0.46165112418252424,
+      "focal_y": 0.5399592674712512,
+      "balance": 0.37013491353191846
+    },
+    "recommended": "ELYSIUM",
+    "ranking": [
+      {
+        "theme": "ELYSIUM",
+        "score": 0.803998847618762,
+        "factors": [
+          [
+            "regiones despejadas",
+            1.0,
+            0.32
+          ],
+          [
+            "bordes escasos",
+            0.8854639670922592,
+            0.28
+          ],
+          [
+            "bordes no axiales",
+            0.4981343283582089,
+            0.23
+          ],
+          [
+            "simetría",
+            0.7146943606502429,
+            0.17
+          ]
+        ],
+        "contributions": {
+          "regiones despejadas": 0.32,
+          "bordes escasos": 0.2479299107858326,
+          "bordes no axiales": 0.11457089552238806,
+          "simetría": 0.12149804131054132
+        }
+      },
+      {
+        "theme": "ATLAS",
+        "score": 0.75822665942403,
+        "factors": [
+          [
+            "amplitud horizontal",
+            0.4230769230769231,
+            0.32
+          ],
+          [
+            "complejidad media",
+            0.9999381503048946,
+            0.28
+          ],
+          [
+            "reparto lateral",
+            0.7402698270638369,
+            0.22
+          ],
+          [
+            "regiones despejadas",
+            1.0,
+            0.18
+          ]
+        ],
+        "contributions": {
+          "amplitud horizontal": 0.13538461538461538,
+          "complejidad media": 0.2799826820853705,
+          "reparto lateral": 0.16285936195404413,
+          "regiones despejadas": 0.18
+        }
+      },
+      {
+        "theme": "NOCTURNE",
+        "score": 0.6903979184689483,
+        "factors": [
+          [
+            "oscuridad",
+            0.6069586894586896,
+            0.36
+          ],
+          [
+            "simetría",
+            0.7146943606502429,
+            0.21
+          ],
+          [
+            "contraste",
+            0.8605001978859459,
+            0.26
+          ],
+          [
+            "verticalidad",
+            0.5769230769230769,
+            0.17
+          ]
+        ],
+        "contributions": {
+          "oscuridad": 0.21850512820512824,
+          "simetría": 0.15008581573655103,
+          "contraste": 0.22373005145034594,
+          "verticalidad": 0.09807692307692308
+        }
+      },
+      {
+        "theme": "ORBIT",
+        "score": 0.6588498098136752,
+        "factors": [
+          [
+            "bordes axiales",
+            0.5018656716417911,
+            0.41
+          ],
+          [
+            "simetría",
+            0.7146943606502429,
+            0.27
+          ],
+          [
+            "estructura dispersa",
+            0.8854639670922592,
+            0.16
+          ],
+          [
+            "reparto lateral",
+            0.7402698270638369,
+            0.16
+          ]
+        ],
+        "contributions": {
+          "bordes axiales": 0.20576492537313432,
+          "simetría": 0.1929674773755656,
+          "estructura dispersa": 0.14167423473476146,
+          "reparto lateral": 0.11844317233021391
+        }
+      },
+      {
+        "theme": "SYNAPSE",
+        "score": 0.2741434240985016,
+        "factors": [
+          [
+            "densidad de bordes",
+            0.1145360329077408,
+            0.38
+          ],
+          [
+            "complejidad",
+            0.4600618496951054,
+            0.22
+          ],
+          [
+            "asimetría",
+            0.28530563934975706,
+            0.17
+          ],
+          [
+            "bordes axiales",
+            0.5018656716417911,
+            0.13
+          ],
+          [
+            "foco descentrado",
+            0.15661628657745397,
+            0.1
+          ]
+        ],
+        "contributions": {
+          "densidad de bordes": 0.0435236925049415,
+          "complejidad": 0.10121360693292318,
+          "asimetría": 0.0485019586894587,
+          "bordes axiales": 0.06524253731343284,
+          "foco descentrado": 0.015661628657745397
+        }
+      }
+    ],
+    "alternatives": [
+      "ATLAS",
+      "NOCTURNE",
+      "ORBIT",
+      "SYNAPSE"
+    ],
+    "warnings": [
+      "HEURISTIC_AFFINITIES"
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 # Generación guiada por referencias
 
+Desde 10E.4.2, Composition puede elegir layouts seguros específicos de tema a partir de 35 %. Style conserva la distribución, incorpora regularidad en los ajustes de densidad y espaciado y usa el fondo canónico corregido. Las fórmulas y reglas de abajo documentan 10E.3. [Contrato vigente](ADAPTIVE_COMPOSITION_ENGINE.md).
+
 ## Uso local
 
 `context_from_catalogue(repo, id, settings)` consulta una obra CC0 real y su paleta. Analiza la geometría de la imagen cacheada si está disponible. `context_from_reference(analyze_reference(data), settings, author=...)` usa el análisis de 10E.1. Su identificador es el hash y el campo CMA queda vacío. Los dos contextos copian los datos necesarios a estructuras inmutables y conservan las 38 características en el orden de inferencia. Con una referencia particular el contexto advierte que el contenido puede estar fuera del dominio de entrenamiento.

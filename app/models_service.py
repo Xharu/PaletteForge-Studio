@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Sequence
+from typing import Any, Mapping, Sequence
 
 import joblib
 import numpy as np
@@ -83,8 +83,11 @@ class ModelsService:
         shares: Sequence[float],
     ) -> dict[str, Any]:
         """Canonicalize payload, compute 38 features, and return year & department predictions."""
-        feat_dict = features_from_hex_payload(colors, shares)
-        row = [[feat_dict[name] for name in self.feature_names]]
+        return self.predict_features(features_from_hex_payload(colors, shares))
+
+    def predict_features(self, features: Mapping[str, float]) -> dict[str, Any]:
+        """Run the same models on a feature vector already derived on the server."""
+        row = [[features[name] for name in self.feature_names]]
         x_df = pd.DataFrame(row, columns=self.feature_names)
 
         predicted_year = round(float(self.regressor.predict(x_df)[0]), 2)

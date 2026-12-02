@@ -13,6 +13,12 @@ El núcleo es un monolito modular con un pipeline offline de datos y ML y un ser
 
 Vercel compila desde `web/` con `npm ci` y `npm run build`. La exhibición curada se compila y funciona con sus recursos locales. La configuración y la validación pública están en [web/README.md](web/README.md).
 
+## Integración local de Reference Studio · 10E.4
+
+El navegador entrega una imagen a su sesión Streamlit. Cada acción explícita reenvía la imagen por multipart al FastAPI configurado por el operador. Un parser en memoria aplica los límites antes de la decodificación. FastAPI vuelve a construir la paleta, el contraste y el perfil visual, verifica el hash esperado cuando se indica y ejecuta el motor o los modelos ya cargados. Un cupo por proceso limita las solicitudes privadas y el trabajo intensivo corre en un hilo.
+
+La sesión identifica la fuente activa y sincroniza el modo y la dirección entre paneles. Una vista previa reducida y las descargas privadas se entregan inline por la sesión. Las rutas de referencia se validan en loopback en la rama de desarrollo. El inventario publicado anterior describe la versión estable. [Arquitectura de Reference Studio](docs/REFERENCE_STUDIO_ARCHITECTURE.md) · [Controles de seguridad](docs/REFERENCE_STUDIO_SECURITY.md).
+
 ## Mapa
 ```text
 CMA API --> scripts/collect.py --> data/artworks.csv + creditos_obras.csv + cache/
@@ -30,15 +36,17 @@ web/ (Next.js / Vercel) --> portada y recursos curados
 |---|---|
 | app/config.py | raíz por pathlib, rutas, semilla, límites, URL base local |
 | app/palette.py | extracción K-means, canonización, RGB/HSV, roles y features compartidas |
-| app/reference_analysis.py | análisis local de referencias en memoria y preparación del perfil cromático y visual |
+| app/reference_analysis.py, app/reference_images.py | admisión y análisis de referencias en memoria, perfil cromático y visual |
+| app/reference_api.py, app/reference_upload.py | rutas privadas por multipart, verificación del contexto, respuestas y cupo de proceso |
 | app/generation_context.py, app/guidance.py | procedencia inmutable, afinidades explicadas y parámetros de generación acotados |
 | app/reference_generation.py, app/guided_print.py | generación guiada local de PNG y ZIP, consentimiento y trazabilidad |
+| app/composition.py, app/adaptive_screens.py | selección por perfil visual, validación de regiones, Title y HUD adaptativos |
 | app/contrast.py | luminancia, razón WCAG, elección de parejas, informe de pares |
 | app/schemas.py | Pydantic v2; solicitudes, respuestas, errores |
 | app/models_service.py | carga de artefactos confiables locales, orden de features, predicción y clases |
 | app/repository.py | índices de obras y paletas en memoria, filtrado y paginación |
 | app/render.py | poster, title y HUD; primitivas, fuentes, medición, ajuste, PNG |
-| app/art_directions.py | registro interno de cinco direcciones, separado de las paletas y de la enumeración pública |
+| app/art_directions.py | registro de cinco direcciones y compatibilidad con la enumeración histórica |
 | app/direction_render.py, app/direction_print.py | composiciones procedurales y editoriales de SYNAPSE y ELYSIUM |
 | app/assets.py | cartas, loading, componentes transparentes, manifiesto, ZIP; impresión |
 | app/main.py | lifespan, rutas, manejadores, docs; sin ML ni I/O remoto en request |
@@ -52,6 +60,7 @@ web/ (Next.js / Vercel) --> portada y recursos curados
 | notebooks/02_paletas.ipynb | B: visualización, shares, roles y limitación |
 | notebooks/03_modelos.ipynb | C: tabla, CV, gráficos, casos de error |
 | studio/app.py | explorador, inspector, vistas PNG, exportación por HTTP |
+| studio/reference.py, studio/client.py | ciclo de vida de referencia en la sesión, paneles privados y transporte HTTP |
 | web/ | sitio oficial Next.js, exhibición curada, descargas locales y metadatos |
 | tests/ | pruebas unitarias y contractuales, fixtures pequeñas sintéticas etiquetadas |
 

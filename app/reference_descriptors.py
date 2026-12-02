@@ -11,6 +11,7 @@ from PIL import Image
 MIN_VISIBLE_ALPHA = 128
 EDGE_THRESHOLD = 0.12
 GRID_SIZE = 3
+ORIENTATIONS = ("horizontal", "descending", "vertical", "ascending")
 
 
 def visible_pixels(sample: Image.Image) -> NDArray[np.bool_]:
@@ -79,6 +80,105 @@ def _spatial_cells(
     return cells
 
 
+def _periodicity(profile: NDArray[np.float64]) -> tuple[float, int | None]:
+    """Find a repeated spacing in a bounded one-dimensional edge profile."""
+    if profile.size < 16 or profile.max() < .02:
+        return 0.0, None
+    peaks = (profile[1:-1] > profile[:-2]) & (profile[1:-1] >= profile[2:])
+    if np.count_nonzero(peaks & (profile[1:-1] >= .3 * profile.max())) < 3:
+        return 0.0, None
+    signal = profile - profile.mean()
+    energy = float(signal @ signal)
+    if energy <= 1e-8:
+        return 0.0, None
+    acf = np.correlate(signal, signal, "full")[len(signal)-1:] / energy
+    candidates = [lag for lag in range(4, len(signal)//3 + 1)
+                  if acf[lag] >= .28 and acf[lag] > acf[lag-1] and acf[lag] >= acf[lag+1]
+                  and acf[2*lag] >= .12]
+    if not candidates:
+        return 0.0, None
+    period = max(candidates, key=lambda lag: acf[lag])
+    return float(acf[period]), period
+
+
+def structural_profile(luma: NDArray[np.float64], visible: NDArray[np.bool_]) -> dict[str, Any]:
+    """Estimate structure on the descriptor sample without segmenting objects."""
+    h, w = luma.shape
+    if min(h, w) < 3:
+        return {"available": False}
+    tl, tc, tr = luma[:-2, :-2], luma[:-2, 1:-1], luma[:-2, 2:]
+    ml, mr = luma[1:-1, :-2], luma[1:-1, 2:]
+    bl, bc, br = luma[2:, :-2], luma[2:, 1:-1], luma[2:, 2:]
+    valid = np.ones((h-2, w-2), dtype=bool)
+    for row in range(3):
+        for col in range(3):
+            valid &= visible[row:row+h-2, col:col+w-2]
+    if not valid.any():
+        return {"available": False}
+    gx = (tr + 2*mr + br - tl - 2*ml - bl) / 4
+    gy = (bl + 2*bc + br - tl - 2*tc - tr) / 4
+    magnitude = np.hypot(gx, gy) * valid
+    edges = magnitude >= EDGE_THRESHOLD
+    count = int(edges.sum())
+    histogram = np.zeros(4)
+    if count:
+        # Sobel gives the gradient normal. Rotate 90 degrees to describe its
+        # undirected tangent; in image space a positive slope descends.
+        angle = (np.degrees(np.arctan2(gy[edges], gx[edges])) + 90) % 180
+        bins = ((angle + 22.5) // 45).astype(int) % 4
+        histogram = np.bincount(bins, weights=magnitude[edges], minlength=4)
+        histogram /= histogram.sum()
+    best = int(histogram.argmax())
+    dominant = (None if count < 12 else ORIENTATIONS[best] if histogram[best] >= .55 else "mixed")
+    center = luma[1:-1, 1:-1]
+    energy = magnitude + .55 * np.abs(center - np.median(center[valid])) * valid
+    total = float(energy.sum())
+    x = (np.arange(w-2) + 1.5) / w
+    y = (np.arange(h-2) + 1.5) / h
+    if total:
+        cx = float(energy.sum(axis=0) @ x / total)
+        cy = float(energy.sum(axis=1) @ y / total)
+    else:
+        cx = cy = .5
+    regions = []
+    for row in range(3):
+        for col in range(3):
+            section = np.ix_((y >= row/3) & (y < (row+1)/3), (x >= col/3) & (x < (col+1)/3))
+            area = valid[section]
+            if area.size and area.mean() >= .5:
+                density = float(edges[section].sum() / area.sum())
+                share = float(energy[section].sum() / total) if total else 0.0
+                regions.append({"row": row, "column": col, "activity_share": share,
+                                "edge_density": density, "clear": density <= .08 and share < .10})
+    repeat_x, period_x = _periodicity(np.mean(np.abs(gx) * valid, axis=0))
+    repeat_y, period_y = _periodicity(np.mean(np.abs(gy) * valid, axis=1))
+    modularity = (repeat_x * repeat_y) ** .5
+    openness = sum(region["clear"] for region in regions) / len(regions) if regions else 0.0
+    asymmetry = min(1.0, 2 * max(abs(cx-.5), abs(cy-.5)))
+    edge_density = count / int(valid.sum())
+    axial = float(histogram[0] + histogram[2])
+    diagonal = float(histogram[1] + histogram[3])
+    evidence = min(1.0, count / 12)
+    tendencies = {
+        "central": 1 - asymmetry, "horizontal": float(histogram[0]), "vertical": float(histogram[2]),
+        "asymmetric": asymmetry, "diagonal": diagonal,
+        "modular": modularity, "organic": evidence * (1 - histogram.max()) * (1 - modularity),
+        "contemplative": openness * (1 - min(1.0, 4*edge_density)),
+    }
+    return {
+        "available": True, "orientation": dominant, "orientation_histogram": dict(zip(ORIENTATIONS, histogram.tolist())),
+        "edge_samples": count, "edge_density": edge_density, "axial_fraction": axial,
+        "mass_center": {"x": cx, "y": cy} if total else None,
+        "left_activity": float(energy[:, x < .5].sum() / total) if total else None,
+        "top_activity": float(energy[y < .5].sum() / total) if total else None,
+        "focal_region": max(regions, key=lambda region: region["activity_share"]) if total and regions else None,
+        "regions": regions, "openness": openness, "repeat_x": repeat_x, "repeat_y": repeat_y,
+        "period_x_px": period_x, "period_y_px": period_y, "modularity": modularity,
+        "density_range": (max(r["edge_density"] for r in regions) - min(r["edge_density"] for r in regions))
+        if regions else 0.0, "tendencies": tendencies,
+    }
+
+
 def describe_reference(
     sample: Image.Image, palette: list[dict[str, Any]], diversity: float
 ) -> dict[str, Any]:
@@ -133,4 +233,5 @@ def describe_reference(
         "axis_aligned_edge_fraction": axial_fraction,
         "focal_point": focal_point,
         "spatial_cells": cells,
+        "structure": structural_profile(luma, visible),
     }

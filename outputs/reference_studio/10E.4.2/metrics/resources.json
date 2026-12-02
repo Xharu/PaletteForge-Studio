@@ -1,0 +1,138 @@
+{
+  "method": "Windows loopback Uvicorn, worker 1. Three HTTP samples on Grid; one per 12 MP operation. Print max with original consent. Direct Sobel and engine measured independently.",
+  "descriptor_direct": {
+    "samples_ms": [
+      2.655,
+      2.4,
+      2.371,
+      2.376,
+      2.431,
+      2.253,
+      2.234,
+      2.227,
+      2.219,
+      2.216
+    ],
+    "median_ms": 2.3120000000000003
+  },
+  "analysis_direct": {
+    "samples_ms": [
+      46.104,
+      40.905,
+      37.847,
+      35.203,
+      39.448
+    ],
+    "median_ms": 39.448
+  },
+  "title_direct": {
+    "samples_ms": [
+      114.725,
+      46.319,
+      46.615,
+      46.384,
+      45.578
+    ],
+    "median_ms": 46.384
+  },
+  "http": {
+    "analyze": {
+      "samples_ms": [
+        48.175,
+        49.358,
+        47.587
+      ],
+      "median_ms": 48.175,
+      "bytes": 8962,
+      "status": 200,
+      "backend_analysis_ms_last": 44.023
+    },
+    "title": {
+      "samples_ms": [
+        168.137,
+        119.982,
+        103.613
+      ],
+      "median_ms": 119.982,
+      "bytes": 28499,
+      "status": 200
+    },
+    "hud": {
+      "samples_ms": [
+        108.547,
+        99.753,
+        87.953
+      ],
+      "median_ms": 99.753,
+      "bytes": 16531,
+      "status": 200
+    },
+    "kit": {
+      "samples_ms": [
+        175.972,
+        198.092,
+        184.998
+      ],
+      "median_ms": 184.998,
+      "bytes": 30274,
+      "status": 200
+    },
+    "print": {
+      "samples_ms": [
+        227.507,
+        204.173,
+        233.705
+      ],
+      "median_ms": 227.507,
+      "bytes": 49254,
+      "status": 200
+    },
+    "predictions": {
+      "samples_ms": [
+        117.179,
+        94.306,
+        98.629
+      ],
+      "median_ms": 98.629,
+      "bytes": 535,
+      "status": 200
+    },
+    "large_analyze": {
+      "samples_ms": [
+        163.211
+      ],
+      "median_ms": 163.211,
+      "bytes": 9150,
+      "input_bytes": 46857
+    },
+    "large_print": {
+      "samples_ms": [
+        588.151
+      ],
+      "median_ms": 588.151,
+      "bytes": 52482,
+      "input_bytes": 46857
+    }
+  },
+  "api_before": {
+    "rss_mib": 203.38,
+    "peak_working_set_mib": 206.91,
+    "cpu_s": 3.297
+  },
+  "api_after": {
+    "rss_mib": 211.61,
+    "peak_working_set_mib": 409.57,
+    "cpu_s": 20.203
+  },
+  "app_test_before": {
+    "rss_mib": 193.35,
+    "peak_working_set_mib": 234.94,
+    "cpu_s": 5.672
+  },
+  "app_test_after": {
+    "rss_mib": 210.86,
+    "peak_working_set_mib": 234.94,
+    "cpu_s": 7.688
+  },
+  "app_test_scope": "The process also contains the direct benchmark and its historical peak is not the footprint of a dedicated Streamlit server."
+}

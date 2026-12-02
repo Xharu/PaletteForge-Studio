@@ -1,0 +1,1190 @@
+{
+  "center": {
+    "available": true,
+    "orientation": "mixed",
+    "orientation_histogram": {
+      "horizontal": 0.4960052762132904,
+      "descending": 0.006329536299653962,
+      "vertical": 0.4902834046621795,
+      "ascending": 0.007381782824876209
+    },
+    "edge_samples": 1954,
+    "edge_density": 0.07827271270629707,
+    "axial_fraction": 0.9862886808754698,
+    "mass_center": {
+      "x": 0.4997652743685942,
+      "y": 0.5002951293038438
+    },
+    "left_activity": 0.5005740323384609,
+    "top_activity": 0.5005990475927417,
+    "focal_region": {
+      "row": 1,
+      "column": 1,
+      "activity_share": 0.2881190828644536,
+      "edge_density": 0.12208504801097393,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.0853105695551706,
+        "edge_density": 0.06878698224852071,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.09171807948690394,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.0853105695551706,
+        "edge_density": 0.06878698224852071,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.09216465218388281,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.2881190828644536,
+        "edge_density": 0.12208504801097393,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.09216465218388281,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.0870938983026692,
+        "edge_density": 0.0673076923076923,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.0918392515084746,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.08627924435939185,
+        "edge_density": 0.06656804733727811,
+        "clear": true
+      }
+    ],
+    "openness": 0.8888888888888888,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.05551700067369582,
+    "tendencies": {
+      "central": 0.9994097413923124,
+      "horizontal": 0.4960052762132904,
+      "vertical": 0.4902834046621795,
+      "asymmetric": 0.0005902586076875771,
+      "diagonal": 0.01371131912453017,
+      "modular": 0.0,
+      "organic": 0.5039947237867096,
+      "contemplative": 0.6105859103776103
+    }
+  },
+  "left": {
+    "available": true,
+    "orientation": "horizontal",
+    "orientation_histogram": {
+      "horizontal": 0.5900061422647833,
+      "descending": 0.006711677854762543,
+      "vertical": 0.3966571345131057,
+      "ascending": 0.006625045367348385
+    },
+    "edge_samples": 1532,
+    "edge_density": 0.061368370453452975,
+    "axial_fraction": 0.986663276777889,
+    "mass_center": {
+      "x": 0.45910382311355175,
+      "y": 0.5002803888286604
+    },
+    "left_activity": 0.6034910965208234,
+    "top_activity": 0.5012314461777623,
+    "focal_region": {
+      "row": 1,
+      "column": 0,
+      "activity_share": 0.23785978497771634,
+      "edge_density": 0.07763532763532764,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.08210183416994386,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.07741504278819243,
+        "edge_density": 0.09757834757834757,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.09574359820351316,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.23785978497771634,
+        "edge_density": 0.07763532763532764,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.14955741336554088,
+        "edge_density": 0.12139917695473251,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.09942604428826368,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.08303433406994444,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.07911834993337191,
+        "edge_density": 0.09615384615384616,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.09574359820351316,
+        "edge_density": 0.0,
+        "clear": true
+      }
+    ],
+    "openness": 0.5555555555555556,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.12139917695473251,
+    "tendencies": {
+      "central": 0.9182076462271035,
+      "horizontal": 0.5900061422647833,
+      "vertical": 0.3966571345131057,
+      "asymmetric": 0.08179235377289651,
+      "diagonal": 0.013336723222110929,
+      "modular": 0.0,
+      "organic": 0.4099938577352167,
+      "contemplative": 0.41918139899232676
+    }
+  },
+  "right": {
+    "available": true,
+    "orientation": "horizontal",
+    "orientation_histogram": {
+      "horizontal": 0.5901418245766523,
+      "descending": 0.008561148947600324,
+      "vertical": 0.39650857933495115,
+      "ascending": 0.004788447140796107
+    },
+    "edge_samples": 1535,
+    "edge_density": 0.06148854350264381,
+    "axial_fraction": 0.9866504039116035,
+    "mass_center": {
+      "x": 0.540485967583094,
+      "y": 0.500202903488017
+    },
+    "left_activity": 0.39694260240516144,
+    "top_activity": 0.501370468645158,
+    "focal_region": {
+      "row": 1,
+      "column": 2,
+      "activity_share": 0.23779348598202305,
+      "edge_density": 0.07763532763532764,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.0957169114544036,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.07858066605632362,
+        "edge_density": 0.09864672364672365,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.08117047995641587,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.09939833112572682,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.14951572701530075,
+        "edge_density": 0.12139917695473251,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.23779348598202305,
+        "edge_density": 0.07763532763532764,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.0957169114544036,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.07919077547024482,
+        "edge_density": 0.09615384615384616,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.08291671148515778,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      }
+    ],
+    "openness": 0.5555555555555556,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.12139917695473251,
+    "tendencies": {
+      "central": 0.919028064833812,
+      "horizontal": 0.5901418245766523,
+      "vertical": 0.39650857933495115,
+      "asymmetric": 0.08097193516618795,
+      "diagonal": 0.01334959608839643,
+      "modular": 0.0,
+      "organic": 0.4098581754233477,
+      "contemplative": 0.4189143477719026
+    }
+  },
+  "dense": {
+    "available": true,
+    "orientation": "horizontal",
+    "orientation_histogram": {
+      "horizontal": 0.6511520261496726,
+      "descending": 0.08777657892217515,
+      "vertical": 0.20193391199244556,
+      "ascending": 0.059137482935706705
+    },
+    "edge_samples": 14320,
+    "edge_density": 0.5736260214709181,
+    "axial_fraction": 0.8530859381421182,
+    "mass_center": {
+      "x": 0.4994869894723016,
+      "y": 0.459076418837419
+    },
+    "left_activity": 0.5006166269554165,
+    "top_activity": 0.5601875827458785,
+    "focal_region": {
+      "row": 1,
+      "column": 1,
+      "activity_share": 0.12792041786185623,
+      "edge_density": 0.5706447187928669,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.12235995607755154,
+        "edge_density": 0.6039201183431953,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.1259071841755932,
+        "edge_density": 0.5990028490028491,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.12225574529940417,
+        "edge_density": 0.6039201183431953,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.12309322561881991,
+        "edge_density": 0.5701566951566952,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.12792041786185623,
+        "edge_density": 0.5706447187928669,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.1231047794217643,
+        "edge_density": 0.5722934472934473,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.08455213502540718,
+        "edge_density": 0.5499260355029586,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.08616721049086938,
+        "edge_density": 0.5434472934472935,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.08463934602873406,
+        "edge_density": 0.5499260355029586,
+        "clear": false
+      }
+    ],
+    "openness": 0.0,
+    "repeat_x": 0.9710869698703082,
+    "repeat_y": 0.974863132182035,
+    "period_x_px": 4,
+    "period_y_px": 4,
+    "modularity": 0.9729732190913222,
+    "density_range": 0.06047282489590178,
+    "tendencies": {
+      "central": 0.918152837674838,
+      "horizontal": 0.6511520261496726,
+      "vertical": 0.20193391199244556,
+      "asymmetric": 0.08184716232516198,
+      "diagonal": 0.14691406185788186,
+      "modular": 0.9729732190913222,
+      "organic": 0.00942823775968897,
+      "contemplative": 0.0
+    }
+  },
+  "sparse": {
+    "available": true,
+    "orientation": "mixed",
+    "orientation_histogram": {
+      "horizontal": 0.4996418131207694,
+      "descending": 0.006375942242221063,
+      "vertical": 0.4865463411667027,
+      "ascending": 0.007435903470306861
+    },
+    "edge_samples": 1938,
+    "edge_density": 0.07763178977727928,
+    "axial_fraction": 0.9861881542874721,
+    "mass_center": {
+      "x": 0.4997653172394802,
+      "y": 0.5556773836578044
+    },
+    "left_activity": 0.5005739274957361,
+    "top_activity": 0.3871669356583041,
+    "focal_region": {
+      "row": 2,
+      "column": 1,
+      "activity_share": 0.2402820727446235,
+      "edge_density": 0.08048433048433049,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.08816493503914753,
+        "edge_density": 0.04659763313609468,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.08717248539750855,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.08740280532072946,
+        "edge_density": 0.04585798816568047,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.08756056149350233,
+        "edge_density": 0.08618233618233619,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.1438698014876665,
+        "edge_density": 0.11865569272976681,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.08756056149350233,
+        "edge_density": 0.08618233618233619,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.08901957622885656,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.2402820727446235,
+        "edge_density": 0.08048433048433049,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.08896720079446306,
+        "edge_density": 0.07692307692307693,
+        "clear": true
+      }
+    ],
+    "openness": 0.5555555555555556,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.07279770456408634,
+    "tendencies": {
+      "central": 0.8886452326843912,
+      "horizontal": 0.4996418131207694,
+      "vertical": 0.4865463411667027,
+      "asymmetric": 0.11135476731560878,
+      "diagonal": 0.013811845712527925,
+      "modular": 0.0,
+      "organic": 0.5003581868792306,
+      "contemplative": 0.3830404671616016
+    }
+  },
+  "horizontal": {
+    "available": true,
+    "orientation": "horizontal",
+    "orientation_histogram": {
+      "horizontal": 0.9967231203574911,
+      "descending": 0.0,
+      "vertical": 0.0,
+      "ascending": 0.003276879642508861
+    },
+    "edge_samples": 948,
+    "edge_density": 0.0379746835443038,
+    "axial_fraction": 0.9967231203574911,
+    "mass_center": {
+      "x": 0.5008681291958336,
+      "y": 0.6916970075627733
+    },
+    "left_activity": 0.49891469896672075,
+    "top_activity": 0.24453777432026358,
+    "focal_region": {
+      "row": 2,
+      "column": 1,
+      "activity_share": 0.22795300556791076,
+      "edge_density": 0.07692307692307693,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.05064357521397779,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.052591405029900014,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.05064357521397779,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.05967442254234449,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.06196959264012697,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.05967442254234449,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.2173396995914295,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.22795300556791076,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.21951030165798815,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      }
+    ],
+    "openness": 0.6666666666666666,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.07692307692307693,
+    "tendencies": {
+      "central": 0.6166059848744534,
+      "horizontal": 0.9967231203574911,
+      "vertical": 0.0,
+      "asymmetric": 0.3833940151255466,
+      "diagonal": 0.003276879642508861,
+      "modular": 0.0,
+      "organic": 0.0032768796425088897,
+      "contemplative": 0.5654008438818565
+    }
+  },
+  "vertical": {
+    "available": true,
+    "orientation": "vertical",
+    "orientation_histogram": {
+      "horizontal": 0.0,
+      "descending": 0.0,
+      "vertical": 0.9967231203574912,
+      "ascending": 0.0032768796425088073
+    },
+    "edge_samples": 948,
+    "edge_density": 0.0379746835443038,
+    "axial_fraction": 0.9967231203574912,
+    "mass_center": {
+      "x": 0.6916970075627736,
+      "y": 0.5008681291958333
+    },
+    "left_activity": 0.24453777432026352,
+    "top_activity": 0.49891469896672064,
+    "focal_region": {
+      "row": 1,
+      "column": 2,
+      "activity_share": 0.22795300556791073,
+      "edge_density": 0.07692307692307693,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.05064357521397778,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.05967442254234447,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.21733969959142949,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.05259140502990001,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.061969592640126955,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.22795300556791073,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.05064357521397778,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.05967442254234447,
+        "edge_density": 0.037037037037037035,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.21951030165798813,
+        "edge_density": 0.07692307692307693,
+        "clear": false
+      }
+    ],
+    "openness": 0.6666666666666666,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.07692307692307693,
+    "tendencies": {
+      "central": 0.6166059848744527,
+      "horizontal": 0.0,
+      "vertical": 0.9967231203574912,
+      "asymmetric": 0.38339401512554727,
+      "diagonal": 0.0032768796425088073,
+      "modular": 0.0,
+      "organic": 0.0032768796425087787,
+      "contemplative": 0.5654008438818565
+    }
+  },
+  "diagonal": {
+    "available": true,
+    "orientation": "descending",
+    "orientation_histogram": {
+      "horizontal": 0.0,
+      "descending": 0.992814140259359,
+      "vertical": 0.007185859740640984,
+      "ascending": 0.0
+    },
+    "edge_samples": 686,
+    "edge_density": 0.02747957058163756,
+    "axial_fraction": 0.007185859740640984,
+    "mass_center": {
+      "x": 0.6363010438340857,
+      "y": 0.36525113983801166
+    },
+    "left_activity": 0.2956227447619925,
+    "top_activity": 0.7023323613910132,
+    "focal_region": {
+      "row": 0,
+      "column": 2,
+      "activity_share": 0.3107539669180716,
+      "edge_density": 0.03143491124260355,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.06869774484177098,
+        "edge_density": 0.04955621301775148,
+        "clear": true
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.1586238416909627,
+        "edge_density": 0.03311965811965812,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.3107539669180716,
+        "edge_density": 0.03143491124260355,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.052743395670832104,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.07498911294227521,
+        "edge_density": 0.04972565157750343,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.1610369573013633,
+        "edge_density": 0.03276353276353276,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.050766692935009544,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.052839946162582405,
+        "edge_density": 0.00035612535612535614,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.06954834153713206,
+        "edge_density": 0.05029585798816568,
+        "clear": true
+      }
+    ],
+    "openness": 0.6666666666666666,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.05029585798816568,
+    "tendencies": {
+      "central": 0.7273979123318286,
+      "horizontal": 0.0,
+      "vertical": 0.007185859740640984,
+      "asymmetric": 0.2726020876681714,
+      "diagonal": 0.992814140259359,
+      "modular": 0.0,
+      "organic": 0.00718585974064101,
+      "contemplative": 0.5933878117822998
+    }
+  },
+  "diagonal-flipped": {
+    "available": true,
+    "orientation": "ascending",
+    "orientation_histogram": {
+      "horizontal": 0.0,
+      "descending": 0.0,
+      "vertical": 0.007185859740640983,
+      "ascending": 0.992814140259359
+    },
+    "edge_samples": 686,
+    "edge_density": 0.02747957058163756,
+    "axial_fraction": 0.007185859740640983,
+    "mass_center": {
+      "x": 0.36369895616591463,
+      "y": 0.36525113983801166
+    },
+    "left_activity": 0.7043772552380076,
+    "top_activity": 0.7023323613910132,
+    "focal_region": {
+      "row": 0,
+      "column": 0,
+      "activity_share": 0.31075396691807167,
+      "edge_density": 0.03143491124260355,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.31075396691807167,
+        "edge_density": 0.03143491124260355,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.15862384169096272,
+        "edge_density": 0.03311965811965812,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.06869774484177099,
+        "edge_density": 0.04955621301775148,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.16103695730136328,
+        "edge_density": 0.03276353276353276,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.07498911294227523,
+        "edge_density": 0.04972565157750343,
+        "clear": true
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.05274339567083212,
+        "edge_density": 0.0,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.06954834153713207,
+        "edge_density": 0.05029585798816568,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.05283994616258241,
+        "edge_density": 0.00035612535612535614,
+        "clear": true
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.05076669293500955,
+        "edge_density": 0.0,
+        "clear": true
+      }
+    ],
+    "openness": 0.6666666666666666,
+    "repeat_x": 0.0,
+    "repeat_y": 0.0,
+    "period_x_px": null,
+    "period_y_px": null,
+    "modularity": 0.0,
+    "density_range": 0.05029585798816568,
+    "tendencies": {
+      "central": 0.7273979123318293,
+      "horizontal": 0.0,
+      "vertical": 0.007185859740640983,
+      "asymmetric": 0.27260208766817073,
+      "diagonal": 0.992814140259359,
+      "modular": 0.0,
+      "organic": 0.00718585974064101,
+      "contemplative": 0.5933878117822998
+    }
+  },
+  "regular": {
+    "available": true,
+    "orientation": "vertical",
+    "orientation_histogram": {
+      "horizontal": 0.23782407840285097,
+      "descending": 0.11636272562262844,
+      "vertical": 0.6458131959745206,
+      "ascending": 0.0
+    },
+    "edge_samples": 12439,
+    "edge_density": 0.4982775196282647,
+    "axial_fraction": 0.8836372743773715,
+    "mass_center": {
+      "x": 0.49980873606520376,
+      "y": 0.500495634387048
+    },
+    "left_activity": 0.4999411887186787,
+    "top_activity": 0.5000665382706981,
+    "focal_region": {
+      "row": 1,
+      "column": 0,
+      "activity_share": 0.11628061203480192,
+      "edge_density": 0.5131766381766382,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.10806311700611483,
+        "edge_density": 0.4988905325443787,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.11225982968663727,
+        "edge_density": 0.48753561253561256,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.10597270518646586,
+        "edge_density": 0.4948224852071006,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.11628061203480192,
+        "edge_density": 0.5131766381766382,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.11510501064820315,
+        "edge_density": 0.49588477366255146,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.11471891114411666,
+        "edge_density": 0.5131766381766382,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.10689877218511457,
+        "edge_density": 0.4944526627218935,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.11069339349691021,
+        "edge_density": 0.48753561253561256,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.11000764861163546,
+        "edge_density": 0.4988905325443787,
+        "clear": false
+      }
+    ],
+    "openness": 0.0,
+    "repeat_x": 0.9747261935307202,
+    "repeat_y": 0.9481409906811126,
+    "period_x_px": 4,
+    "period_y_px": 8,
+    "modularity": 0.9613416972008688,
+    "density_range": 0.025641025641025605,
+    "tendencies": {
+      "central": 0.999008731225904,
+      "horizontal": 0.23782407840285097,
+      "vertical": 0.6458131959745206,
+      "asymmetric": 0.0009912687740960546,
+      "diagonal": 0.11636272562262844,
+      "modular": 0.9613416972008688,
+      "organic": 0.01369226071747352,
+      "contemplative": 0.0
+    }
+  },
+  "irregular": {
+    "available": true,
+    "orientation": "mixed",
+    "orientation_histogram": {
+      "horizontal": 0.543127323415188,
+      "descending": 0.22015339841176734,
+      "vertical": 0.06938747004557404,
+      "ascending": 0.1673318081274706
+    },
+    "edge_samples": 20656,
+    "edge_density": 0.8274315013619612,
+    "axial_fraction": 0.612514793460762,
+    "mass_center": {
+      "x": 0.5009352938751453,
+      "y": 0.502670353155501
+    },
+    "left_activity": 0.5000071917181643,
+    "top_activity": 0.4993791550545933,
+    "focal_region": {
+      "row": 1,
+      "column": 1,
+      "activity_share": 0.11696637910392722,
+      "edge_density": 0.8405349794238683,
+      "clear": false
+    },
+    "regions": [
+      {
+        "row": 0,
+        "column": 0,
+        "activity_share": 0.1078370611323817,
+        "edge_density": 0.8210059171597633,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 1,
+        "activity_share": 0.11275660849138011,
+        "edge_density": 0.8254985754985755,
+        "clear": false
+      },
+      {
+        "row": 0,
+        "column": 2,
+        "activity_share": 0.10804514543370264,
+        "edge_density": 0.8217455621301775,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 0,
+        "activity_share": 0.11241444579399627,
+        "edge_density": 0.8408119658119658,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 1,
+        "activity_share": 0.11696637910392722,
+        "edge_density": 0.8405349794238683,
+        "clear": false
+      },
+      {
+        "row": 1,
+        "column": 2,
+        "activity_share": 0.11297695131992998,
+        "edge_density": 0.8422364672364673,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 0,
+        "activity_share": 0.10694179945198254,
+        "edge_density": 0.8121301775147929,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 1,
+        "activity_share": 0.1130149717280508,
+        "edge_density": 0.8208689458689459,
+        "clear": false
+      },
+      {
+        "row": 2,
+        "column": 2,
+        "activity_share": 0.10904663754464876,
+        "edge_density": 0.8202662721893491,
+        "clear": false
+      }
+    ],
+    "openness": 0.0,
+    "repeat_x": 0.8817097435995305,
+    "repeat_y": 0.3866388159384762,
+    "period_x_px": 4,
+    "period_y_px": 51,
+    "modularity": 0.5838691730745338,
+    "density_range": 0.030106289721674395,
+    "tendencies": {
+      "central": 0.994659293688998,
+      "horizontal": 0.543127323415188,
+      "vertical": 0.06938747004557404,
+      "asymmetric": 0.00534070631100203,
+      "diagonal": 0.3874852065392379,
+      "modular": 0.5838691730745338,
+      "organic": 0.1901188047068889,
+      "contemplative": 0.0
+    }
+  }
+}

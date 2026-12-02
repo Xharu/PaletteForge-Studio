@@ -10,10 +10,17 @@ import sys
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+if str(PROJECT_ROOT) in sys.path:
+    sys.path.remove(str(PROJECT_ROOT))
+sys.path.insert(0, str(PROJECT_ROOT))
 
 from studio.client import DEFAULT_API_URL, ApiClientError, PaletteForgeClient
+from studio.palette_view import show_palette_swatches
+from studio.reference import (
+    THEMES, active_reference, api_changed, enable_flexible, init_reference_state,
+    render_reference_studio, show_private_palette, show_private_prediction,
+    show_reference_resources, synced_widget, use_catalogue,
+)
 from studio.presentation import (
     ACCESSIBILITY_FILTER_OPTIONS,
     ASSET_SPECS,
@@ -40,6 +47,7 @@ from studio.styles import (
 
 MODULES: tuple[str, ...] = (
     "Art Gallery",
+    "Reference Studio",
     "Palette Inspector",
     "Game Themes",
     "Game Asset Kit",
@@ -50,14 +58,14 @@ MODULES: tuple[str, ...] = (
 
 
 def _enable_flexible_mode() -> None:
-    st.session_state["generation_mode"] = "flexible"
-    st.session_state["sidebar_mode_select"] = "flexible"
+    enable_flexible()
 
 
 def _init_session_state() -> None:
     defaults: dict[str, Any] = {
         "api_url": DEFAULT_API_URL,
         "selected_artwork_id": 112626,
+        "selected_artwork_title": SHOWCASE_ARTWORKS[0]["title"],
         "selected_variant": "NOCTURNE",
         "generation_mode": "strict",
         "active_module": "Art Gallery",
@@ -73,6 +81,11 @@ def _init_session_state() -> None:
     for key, value in defaults.items():
         if key not in st.session_state:
             st.session_state[key] = value
+    init_reference_state()
+
+
+def _pick_catalogue_variant(label: str, key: str) -> str:
+    return synced_widget(st.selectbox, label, "selected_variant", key, options=STYLE_VARIANTS)
 
 
 def _get_client() -> PaletteForgeClient:
@@ -183,24 +196,26 @@ def _render_sidebar() -> str:
         st.session_state["active_module"] = selected_module
 
         st.divider()
-        st.markdown("**Obra y dirección activa**")
-        st.caption(f"ID seleccionado: CMA {st.session_state['selected_artwork_id']}")
-        variant = st.selectbox(
-            "Variante artística",
-            STYLE_VARIANTS,
-            index=STYLE_VARIANTS.index(st.session_state["selected_variant"]),
-            key="sidebar_variant_select",
-        )
-        st.session_state["selected_variant"] = variant
+        st.markdown("**Fuente creativa activa**")
+        reference = active_reference()
+        if reference:
+            st.caption("Referencia personalizada · análisis disponible")
+            variant = synced_widget(st.selectbox, "Variante artística", "reference_theme",
+                                    "sidebar_reference_variant", options=THEMES)
+            if variant == "AUTO":
+                variant = reference.analysis["recommendation"]["recommended"]
+                st.caption(f"AUTO recomienda {variant}")
+            st.button("Volver al catálogo", on_click=use_catalogue, key="sidebar_catalogue")
+        else:
+            st.caption(f"ID seleccionado: CMA {st.session_state['selected_artwork_id']}")
+            variant = _pick_catalogue_variant("Variante artística", "sidebar_variant_select")
+            artwork = st.session_state.get("selected_artwork_title")
+            if artwork:
+                st.caption(artwork)
         st.caption(VARIANT_DESCRIPTIONS[variant])
 
-        mode = st.selectbox(
-            "Modo de generación",
-            GENERATION_MODES,
-            format_func=lambda m: MODE_LABELS[m],
-            key="sidebar_mode_select",
-        )
-        st.session_state["generation_mode"] = mode
+        mode = synced_widget(st.selectbox, "Modo de generación", "generation_mode",
+                             "sidebar_mode_select", options=GENERATION_MODES, format_func=MODE_LABELS.__getitem__)
         if mode == "strict":
             st.caption("Strict: exige 5 colores exactos de la obra (>= 4.5:1).")
         else:
@@ -210,7 +225,9 @@ def _render_sidebar() -> str:
         for item in SHOWCASE_ARTWORKS:
             label = f"CMA {item['id']} · {item['variant']}"
             if st.button(label, key=f"preset_{item['id']}", use_container_width=True):
+                use_catalogue()
                 st.session_state["selected_artwork_id"] = item["id"]
+                st.session_state["selected_artwork_title"] = item["title"]
                 st.session_state["selected_variant"] = item["variant"]
                 st.rerun()
 
@@ -225,7 +242,9 @@ def _render_sidebar() -> str:
         if cleaned_url != st.session_state["api_url"]:
             st.session_state["api_url"] = cleaned_url
             st.session_state["render_cache"] = {}
+            api_changed()
             st.cache_data.clear()
+            st.rerun()
 
         try:
             health = _fetch_connection_status(st.session_state["api_url"])
@@ -378,7 +397,7 @@ def _render_art_gallery() -> None:
         cols = st.columns(cols_per_row)
         for col_idx, item in enumerate(page_items[row_start : row_start + cols_per_row]):
             art_id = int(item["id"])
-            is_selected = art_id == int(st.session_state["selected_artwork_id"])
+            is_selected = active_reference() is None and art_id == int(st.session_state["selected_artwork_id"])
             with cols[col_idx]:
                 with st.container(border=True):
                     thumb = get_thumbnail_path(art_id)
@@ -421,7 +440,9 @@ def _render_art_gallery() -> None:
                         disabled=is_selected,
                         use_container_width=True,
                     ):
+                        use_catalogue()
                         st.session_state["selected_artwork_id"] = art_id
+                        st.session_state["selected_artwork_title"] = item["title"]
                         st.rerun()
 
 
@@ -435,6 +456,10 @@ def _render_palette_inspector() -> None:
         unsafe_allow_html=True,
     )
 
+    reference = active_reference()
+    if reference:
+        show_private_palette(reference)
+        return
     palette_data, contrast_data = _load_active_artwork_bundle()
     if not palette_data or not contrast_data:
         return
@@ -468,24 +493,7 @@ def _render_palette_inspector() -> None:
         r3.metric("Rol Accent", roles["accent"])
 
     palette = palette_data["palette"]
-    st.markdown("**Tira proporcional y muestras exactas**")
-    st.markdown(render_swatch_strip(palette), unsafe_allow_html=True)
-
-    swatch_cols = st.columns(5)
-    for idx, swatch in enumerate(palette):
-        hex_code = swatch["hex"]
-        rgb = swatch["rgb"]
-        pct = float(swatch["share"]) * 100.0
-        with swatch_cols[idx]:
-            with st.container(border=True):
-                st.markdown(
-                    f'<div style="height:56px;background:{hex_code};border-radius:4px;'
-                    f'border:1px solid {TOKENS["border"]};margin-bottom:8px;"></div>',
-                    unsafe_allow_html=True,
-                )
-                st.markdown(f"**`{hex_code}`**")
-                st.caption(f"RGB ({rgb[0]}, {rgb[1]}, {rgb[2]})")
-                st.caption(f"Proporción: {pct:.2f}%")
+    show_palette_swatches(palette)
 
     st.divider()
     st.markdown("**Compatibilidad WCAG 2.1 (umbral mínimo 4.5:1)**")
@@ -544,6 +552,10 @@ def _render_game_themes() -> None:
         unsafe_allow_html=True,
     )
 
+    reference = active_reference()
+    if reference:
+        show_reference_resources(_get_client(), reference, ("title", "hud"), "ref_themes")
+        return
     palette_data, contrast_data = _load_active_artwork_bundle()
     if not palette_data or not contrast_data:
         return
@@ -559,13 +571,7 @@ def _render_game_themes() -> None:
         st.write(f"**Obra activa:** {format_artwork_label(palette_data)} · **{MODE_LABELS[mode]}**")
         st.markdown(render_swatch_strip(palette_data["palette"]), unsafe_allow_html=True)
     with col_var:
-        variant = st.selectbox(
-            "Dirección artística",
-            STYLE_VARIANTS,
-            index=STYLE_VARIANTS.index(st.session_state["selected_variant"]),
-            key="themes_variant_select",
-        )
-        st.session_state["selected_variant"] = variant
+        variant = _pick_catalogue_variant("Dirección artística", "themes_variant_select")
 
     if not accessible and mode == "strict":
         st.info(
@@ -641,6 +647,10 @@ def _render_game_asset_kit() -> None:
         unsafe_allow_html=True,
     )
 
+    reference = active_reference()
+    if reference:
+        show_reference_resources(_get_client(), reference, ("card", "loading", "components", "kit"), "ref_kit")
+        return
     palette_data, contrast_data = _load_active_artwork_bundle()
     if not palette_data or not contrast_data:
         return
@@ -659,13 +669,7 @@ def _render_game_asset_kit() -> None:
             f"Estado: {'Apto para generación estricta' if accessible else 'Requiere modo flexible (< 4.5:1)'}"
         )
     with col_var:
-        variant = st.selectbox(
-            "Variante del kit",
-            STYLE_VARIANTS,
-            index=STYLE_VARIANTS.index(st.session_state["selected_variant"]),
-            key="kit_variant_select",
-        )
-        st.session_state["selected_variant"] = variant
+        variant = _pick_catalogue_variant("Variante del kit", "kit_variant_select")
 
     if not accessible and mode == "strict":
         st.info(
@@ -750,6 +754,10 @@ def _render_prediction_lab() -> None:
         unsafe_allow_html=True,
     )
 
+    reference = active_reference()
+    if reference:
+        show_private_prediction(_get_client(), reference)
+        return
     st.warning(
         "Advertencia metodológica: los modelos (RandomForestRegressor y LogisticRegression) son experimentales. "
         "El color por sí solo es una señal débil para estimar año de creación o departamento museográfico; "
@@ -850,6 +858,10 @@ def _render_print_studio() -> None:
         unsafe_allow_html=True,
     )
 
+    reference = active_reference()
+    if reference:
+        show_reference_resources(_get_client(), reference, ("poster", "print"), "ref_print")
+        return
     palette_data, _ = _load_active_artwork_bundle()
     if not palette_data:
         return
@@ -863,13 +875,7 @@ def _render_print_studio() -> None:
             "no incrementan el detalle nativo de la imagen fuente."
         )
     with col_var:
-        variant = st.selectbox(
-            "Dirección editorial A4",
-            STYLE_VARIANTS,
-            index=STYLE_VARIANTS.index(st.session_state["selected_variant"]),
-            key="print_variant_select",
-        )
-        st.session_state["selected_variant"] = variant
+        variant = _pick_catalogue_variant("Dirección editorial A4", "print_variant_select")
 
     client = _get_client()
     col_a4, col_basic = st.columns(2)
@@ -988,6 +994,8 @@ def main() -> None:
 
     if active_module == "Art Gallery":
         _render_art_gallery()
+    elif active_module == "Reference Studio":
+        render_reference_studio(_get_client())
     elif active_module == "Palette Inspector":
         _render_palette_inspector()
     elif active_module == "Game Themes":

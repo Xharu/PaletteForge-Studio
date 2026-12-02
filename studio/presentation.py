@@ -7,11 +7,13 @@ import re
 from pathlib import Path
 from typing import Any
 
+from app.art_directions import ART_DIRECTIONS
+
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 DEFAULT_CACHE_DIR: Path = REPO_ROOT / "cache"
 HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
 
-STYLE_VARIANTS: tuple[str, ...] = ("NOCTURNE", "ATLAS", "ORBIT")
+STYLE_VARIANTS: tuple[str, ...] = tuple(ART_DIRECTIONS)
 GENERATION_MODES: tuple[str, ...] = ("strict", "flexible")
 
 MODE_LABELS: dict[str, str] = {
@@ -29,6 +31,8 @@ VARIANT_DESCRIPTIONS: dict[str, str] = {
     "NOCTURNE": "Fantasía oscura, arquitectura gótica y reliquias (VESPERA: NOCTURNE).",
     "ATLAS": "Exploración, naturaleza y cartografía topográfica (HORIZON ATLAS).",
     "ORBIT": "Ciencia ficción, telemetría y geometría orbital (ORBIT // VECTOR 09).",
+    "SYNAPSE": "Distopía urbana, circuitos y bloques asimétricos (SYNAPSE // NEURAL DISTRICT).",
+    "ELYSIUM": "Fantasía contemplativa, arcos lunares y brotes (ELYSIUM — BEYOND THE VEIL).",
 }
 
 SHOWCASE_ARTWORKS: list[dict[str, Any]] = [
