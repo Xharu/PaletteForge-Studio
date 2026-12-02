@@ -1,0 +1,14 @@
+{
+  "disabled": {
+    "status": 200,
+    "href": null,
+    "hint": false,
+    "server": "next start"
+  },
+  "enabled": {
+    "status": 200,
+    "href": "https://paletteforge-studio.streamlit.app/",
+    "hint": true,
+    "server": "next dev"
+  }
+}

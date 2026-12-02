@@ -1,4 +1,5 @@
 import { Container } from "@/components/ui/Container";
+import { CURATED_ARTWORKS } from "@/data/curated-artworks";
 
 const PRODUCT_METRICS = [
   {
@@ -12,9 +13,9 @@ const PRODUCT_METRICS = [
     detail: "Extracción determinista K-means (k=5, semilla 42)",
   },
   {
-    value: "3",
+    value: String(CURATED_ARTWORKS.length),
     label: "Direcciones artísticas",
-    detail: "NOCTURNE, ATLAS y ORBIT con identidad diferenciada",
+    detail: "De la fantasía oscura al surrealismo etéreo",
   },
   {
     value: "2",

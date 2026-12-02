@@ -6,6 +6,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 import { InteractiveShowcaseSection } from "@/components/sections/InteractiveShowcaseSection";
 import { MetricsStrip } from "@/components/sections/MetricsStrip";
 import { PrintCollectionSection } from "@/components/sections/PrintCollectionSection";
+import { ReferenceStudioSection } from "@/components/sections/ReferenceStudioSection";
 import { TechnologySection } from "@/components/sections/TechnologySection";
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
       <CreativeCollectionsSection />
       <InteractiveShowcaseSection />
       <PrintCollectionSection />
+      <ReferenceStudioSection />
       <TechnologySection />
       <CreativeAccessibilitySection />
       <FinalCtaSection />

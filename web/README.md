@@ -118,6 +118,33 @@ Para probar los metadatos absolutos en local, asigna un origen HTTPS de prueba a
 
 En tres navegaciones locales por tamaño, con caché HTTP del navegador desactivada, la carga inicial de fuentes pasó de 1 039 209 a 648 320 bytes, con seis precargas antes y dos después. JavaScript comprimido pasó de 149 835 a 150 447 bytes en siete archivos. El LCP del build final correspondió a la pintura del Hero en las seis navegaciones y se observó entre 116 y 368 ms a 1440 px y entre 148 y 176 ms a 390 px. El CLS máximo observado fue 0,00633. Estas observaciones corresponden a Chrome en loopback sin limitación de CPU o red.
 
+## Fase 10E.5 — Exhibición de Reference Studio
+
+La portada de desarrollo añade SYNAPSE, de `Church Street El` (CMA 149112), y ELYSIUM, de `Early Morning After a Storm at Sea` (CMA 106088). Creative Collections, Chromatic Lab, Contrast Playground, Game Experience Viewer y Print Collection consumen el mismo registro de cinco colecciones. Las paletas y los roles se verifican contra `data/palettes.json` y las atribuciones se cotejan con el catálogo local. Cada colección ofrece su póster cromático, pantallas, carta, pantalla de carga, atlas, ZIP y A4.
+
+Las dos pinturas proceden de la caché local CC0 y los 16 PNG y ZIP de descarga de `outputs/reference_studio/10E.2/`. Los ZIP contienen manifiesto y créditos. Las cartas y atlas mantienen RGBA y alfa. Los A4 conservan 2480 × 3508 px y 299,9994 DPI. El sitio sirve los originales de descarga desde `public/images/`. Las pinturas y A4 se previsualizan con imágenes responsive de Next.js. [Inventario, dimensiones y SHA-256](../outputs/reference_studio/10E.5/validation/asset-integrity.json).
+
+**Tu referencia. Tu propio universo.** describe el recorrido de Reference Studio. Su comparador permite alternar Grid y Curves y los tres niveles A/B/C con imágenes individuales del motor 10E.4.2. Usa las fuentes sintéticas de 10E.3 y solicita el original y la salida seleccionados cuando corresponde. Los ocho archivos de la demostración ocupan 164 561 bytes en total. Next.js sirve una demostración precomputada y Creative Studio conserva la generación y la carga de imágenes.
+
+### Disponibilidad de Reference Studio
+
+Con `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED` ausente o distinto de `true`, la sección muestra **Próximamente en Creative Studio**. En 10E.7, una vez publicados y comprobados FastAPI y Streamlit actualizados, configura `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED=true` y recompila la portada. El botón **Launch Reference Studio** usa el origen HTTPS de `NEXT_PUBLIC_STUDIO_URL` y pide seleccionar Reference Studio en la barra lateral. Streamlit mantiene la selección en la sesión. La portada conserva los enlaces generales a Creative Studio.
+
+### Probar la portada en local
+
+```powershell
+cd web
+npm.cmd ci
+npm.cmd test
+npm.cmd run lint
+npm.cmd run typecheck
+$env:NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED = 'false'
+npm.cmd run build
+npm.cmd run start -- --hostname 127.0.0.1 --port 3000
+```
+
+Abre `http://127.0.0.1:3000/`. Repite el build con la variable en `true` para comprobar el CTA. Establece `NEXT_PUBLIC_SITE_URL` con un origen público HTTPS de prueba antes del build para verificar canónica, sitemap y metadatos sociales. [Registro de validación](../docs/REFERENCE_STUDIO_VALIDATION.md#10e5--exhibición-web).
+
 ## Auditoría Lighthouse pendiente
 
 Las comprobaciones automatizadas usaron Chrome headless, Resource Timing, Performance Observer y axe-core. Lighthouse CLI estaba ausente del entorno y la auditoría quedó pendiente en DevTools.

@@ -1,0 +1,199 @@
+{
+  "checks": [
+    "Hero y reflujo sin desplazamiento horizontal en seis anchos. El arranque no solicitó las imágenes de demostración.",
+    "Cinco capítulos, cinco pósteres, canónica, Open Graph, favicon, robots y sitemap.",
+    "Comparador de Grid y Curves, A/B/C por teclado, estado anunciado, foco visible y CTA en espera.",
+    "Chromatic Lab de los cinco temas, copias HEX/paleta/CSS, JSON preciso y Flexible con auxiliares.",
+    "Viewer sincronizado, diálogo por teclado con Escape y foco restaurado, descargas PNG RGBA, ZIP, póster y A4 byte a byte.",
+    "Navegación móvil, Escape, foco y desplazamiento con movimiento reducido."
+  ],
+  "viewports": [
+    {
+      "width": 320,
+      "clientWidth": 305,
+      "docWidth": 305
+    },
+    {
+      "width": 390,
+      "clientWidth": 375,
+      "docWidth": 375
+    },
+    {
+      "width": 768,
+      "clientWidth": 753,
+      "docWidth": 753
+    },
+    {
+      "width": 1024,
+      "clientWidth": 1009,
+      "docWidth": 1009
+    },
+    {
+      "width": 1440,
+      "clientWidth": 1425,
+      "docWidth": 1425
+    },
+    {
+      "width": 1920,
+      "clientWidth": 1905,
+      "docWidth": 1905
+    }
+  ],
+  "initialLoads": [
+    {
+      "viewport": 390,
+      "clientWidth": 375,
+      "docWidth": 375,
+      "lcp": 160,
+      "cls": 0.0004482979240133869,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 10696,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    },
+    {
+      "viewport": 390,
+      "clientWidth": 375,
+      "docWidth": 375,
+      "lcp": 116,
+      "cls": 0.0004482979240133869,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 10696,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    },
+    {
+      "viewport": 390,
+      "clientWidth": 375,
+      "docWidth": 375,
+      "lcp": 220,
+      "cls": 0.006329006079995957,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 10696,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    },
+    {
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "docWidth": 1425,
+      "lcp": 204,
+      "cls": 0.00010334969288209082,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 40867,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    },
+    {
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "docWidth": 1425,
+      "lcp": 212,
+      "cls": 0.00010334969288209082,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 40867,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    },
+    {
+      "viewport": 1440,
+      "clientWidth": 1425,
+      "docWidth": 1425,
+      "lcp": 224,
+      "cls": 0.0009748006995463487,
+      "lcpElement": "IMG",
+      "scripts": 7,
+      "scriptBytes": 152604,
+      "fonts": 4,
+      "fontBytes": 648320,
+      "imageBytes": 40867,
+      "demo": [],
+      "hero": "Del arte nacen nuevos mundos.",
+      "dialogCount": 7
+    }
+  ],
+  "downloads": {
+    "palette-149112-synapse.json": {
+      "bytes": 997
+    },
+    "kit-106088-card.png": {
+      "bytes": 10938,
+      "sha256": "7519d82f222a0f6a9f8d3ace45546ffe9b12fabddbf89d7915a880908fc3d3cd",
+      "matchesPublicOriginal": true
+    },
+    "paletteforge_106088_elysium_kit.zip": {
+      "bytes": 38619,
+      "sha256": "9d74419815fd951a361e202ed6876b4377c33e21bb2dd38b896147907f5410a3",
+      "matchesPublicOriginal": true
+    },
+    "print-106088-elysium.png": {
+      "bytes": 2437033,
+      "sha256": "79cb6450ee4cc7c107cd63306bac50f353712dd7618637504b4eefca4ad98a8d",
+      "matchesPublicOriginal": true
+    },
+    "poster-149112.png": {
+      "bytes": 561865,
+      "sha256": "8a71fec630ebfd43355589ad0a7ecd36e47b46b51eae9354862aba95cdef39f2",
+      "matchesPublicOriginal": true
+    }
+  },
+  "screenshots": [
+    "hero-desktop.png",
+    "synapse-desktop.png",
+    "elysium-desktop.png",
+    "reference-curves-desktop.png",
+    "chromatic-synapse-desktop.png",
+    "game-elysium-desktop.png",
+    "print-desktop.png",
+    "reference-mobile.png"
+  ],
+  "chrome": "Chrome/158.0.8127.91",
+  "referenceControl": {
+    "focus": true,
+    "width": "2px",
+    "fg": "rgb(16, 18, 20)",
+    "bg": "rgb(229, 183, 124)",
+    "minHeight": "44px"
+  },
+  "axe": {
+    "desktop": {
+      "version": "4.14.1",
+      "passes": 21,
+      "violations": [],
+      "incomplete": []
+    },
+    "mobile": {
+      "version": "4.14.1",
+      "passes": 21,
+      "violations": [],
+      "incomplete": []
+    }
+  },
+  "reducedMotion": "auto",
+  "exitCode": 0
+}

@@ -1,10 +1,10 @@
 # Estado de desarrollo
 - Estado: Fases 00–08 completadas y verificadas. Frontend oficial publicado desde `main`. Reference Studio se desarrolla en `feature/reference-guided-studio`.
-- Última fase trabajada: `10E.4.2`, motor de composición adaptativa verificado localmente. Aprobación visual del propietario pendiente.
-- Último resultado verificado: 206 pruebas aprobadas, 40 huellas de render y 26 respuestas históricas coincidentes. Paridad exacta del render entre motor, FastAPI local y Streamlit vía AppTest.
+- Última fase trabajada: `10E.5`, integración web verificada localmente. La publicación de Reference Studio sigue pendiente.
+- Último resultado verificado: 14 pruebas web aprobadas, 26 archivos cotejados y Chrome validado a seis anchos. Las 206 pruebas Python y la paridad del motor se registraron en 10E.4.2.
 - Infraestructura: Next.js en Vercel, FastAPI en Render y Creative Studio en Streamlit Cloud. Opcionales 6, 8 y 10. El catálogo contiene 400 obras CC0 (240 compatibles estrictas y 160 requieren modo flexible).
 - Evaluación complementaria pendiente: Lighthouse y revisión con lector de pantalla. Mantenimiento futuro: advertencia de deprecación de ESLint.
-- El propietario aprobó las láminas comparativas de `10E.2` y confirmó el funcionamiento básico de 10E.4. El próximo paso es revisar las láminas de 10E.4.2. `10E.5` y la fase 09 quedan pendientes.
+- El propietario aprobó las láminas de 10E.2 y 10E.4.2, incluidas Grid, Curves, quince estrategias, HUD y ORBIT corregido. Próximo prompt reservado a 10E.6. La fase 09 queda pendiente.
 
 ## Registro de fases
 - `00_bootstrap`–`07_studio`: completadas (`57 passed, 1 warning in 13.30s`).
@@ -33,6 +33,7 @@
 - `10E.4` (2026-12-01): siete rutas multipart, cinco direcciones públicas en el catálogo y Reference Studio con fuente global de sesión. Chrome verificó el recorrido local hasta volver a CMA 141168. `pytest` registró 184 aprobadas, cero fallos, una advertencia heredada y 82,88 s. FastAPI alcanzó 407,80 MiB de pico de memoria local. Servidores de prueba detenidos. La capacidad y la protección de abuso en Linux/Render requieren validación antes de publicar. [Evidencias y comandos](docs/REFERENCE_STUDIO_VALIDATION.md#10e4--fastapi-y-streamlit).
 - `10E.4.1` (2026-12-01): 72 pantallas y 74 comparaciones, con Grid AUTO ORBIT y Curves AUTO ELYSIUM. Style es perceptible en Grid. Composition produce principalmente ajustes locales y el fondo ORBIT presenta recorte al reducir su capa. Regresión de 184 pruebas en 51,89 s, salida 0. [Diagnóstico y propuesta](docs/REFERENCE_ADAPTATION_AUDIT.md).
 - `10E.4.2` (2026-12-01): corrección de recorte y horizonte, perfil Sobel y espacial, 15 estrategias Title/HUD, selección desde influencia 35 y 195 renders de evidencia. 206 pruebas en 61,45 s, una advertencia de Starlette, salida 0. Pico FastAPI de 409,57 MiB en Windows. Uvicorn de prueba detenido. Validación Linux y aprobación visual pendientes. [Motor y evidencias](docs/ADAPTIVE_COMPOSITION_ENGINE.md).
+- `10E.5` (2026-12-01): cinco colecciones, comparador Grid/Curves A/B/C y CTA sujeto a configuración. `npm.cmd test` 14/14, lint, typecheck y build salieron con código 0. Chrome verificó seis anchos, interacciones y descargas. Servidores de prueba detenidos. [Evidencias y límites](docs/REFERENCE_STUDIO_VALIDATION.md#10e5--exhibición-web).
 
 ## Pendientes de la fase 09
 

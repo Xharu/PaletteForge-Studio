@@ -1,0 +1,316 @@
+[
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/title.png",
+    "file": "web/public/images/theme-149112-title.png",
+    "bytes": 24411,
+    "sha256": "4de5c160ffdb447693d64b9df63003ad2e8624112c0f354f3c5467a650fdc8b7",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/hud.png",
+    "file": "web/public/images/theme-149112-hud.png",
+    "bytes": 16541,
+    "sha256": "7f0bae146d6ceb557071317da75a6dcaf9c86e9640cb19b8ed36a8c3ff874a48",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/card.png",
+    "file": "web/public/images/kit-149112-card.png",
+    "bytes": 10630,
+    "sha256": "257f27dca63fd8daf1f52a9e108a5011ed3fb493d46f9015c7b12f82161da893",
+    "size": [
+      512,
+      768
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/loading.png",
+    "file": "web/public/images/kit-149112-loading.png",
+    "bytes": 22509,
+    "sha256": "b7f3f95b85f60e4b4b4c4987b7c6444ad2d43fd43d91d11da03dc3f05eb6fd4c",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/components.png",
+    "file": "web/public/images/kit-149112-components.png",
+    "bytes": 15649,
+    "sha256": "8dcce27fb98eb86a8b6be5ea8db7ca696aa5c2c99392afab37b1d63e8b5c1f17",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/poster.png",
+    "file": "web/public/images/poster-149112.png",
+    "bytes": 561865,
+    "sha256": "8a71fec630ebfd43355589ad0a7ecd36e47b46b51eae9354862aba95cdef39f2",
+    "size": [
+      1240,
+      1754
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/print-a4.png",
+    "file": "web/public/images/print-149112-synapse.png",
+    "bytes": 1367462,
+    "sha256": "2d87a19e17dd30074e3cd0a37067e1eefc85b43cf3907e237c5155976d915121",
+    "size": [
+      2480,
+      3508
+    ],
+    "mode": "RGB",
+    "dpi": [
+      299.9994,
+      299.9994
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/synapse/kit.zip",
+    "file": "web/public/images/paletteforge_149112_synapse_kit.zip",
+    "bytes": 40643,
+    "sha256": "87572705146d146a99c962dd2adf560703a9fcd75da2aeecd742b1503662940e",
+    "entries": [
+      "card.png",
+      "loading.png",
+      "components.png",
+      "manifest.json",
+      "credits.json"
+    ]
+  },
+  {
+    "source": "cache/149112.jpg",
+    "file": "web/public/images/artwork-149112.jpg",
+    "bytes": 69044,
+    "sha256": "4e30020312feff4c81fa777e5aabdbfdeb9eb91c27b50a7f96b8152a905f747a",
+    "size": [
+      750,
+      626
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/title.png",
+    "file": "web/public/images/theme-106088-title.png",
+    "bytes": 20308,
+    "sha256": "d5c89f021b05298443763d3a89cd8fe984d4f1502a97bc841245684d71660ce6",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/hud.png",
+    "file": "web/public/images/theme-106088-hud.png",
+    "bytes": 17951,
+    "sha256": "44fe66ed6a94ccf065bb97dae92f128d07c0e71f010c7ad304b1077b9a407684",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/card.png",
+    "file": "web/public/images/kit-106088-card.png",
+    "bytes": 10938,
+    "sha256": "7519d82f222a0f6a9f8d3ace45546ffe9b12fabddbf89d7915a880908fc3d3cd",
+    "size": [
+      512,
+      768
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/loading.png",
+    "file": "web/public/images/kit-106088-loading.png",
+    "bytes": 18268,
+    "sha256": "9cd95553f80d3a0314080a1dcb4125b1a62c24f733da6cc07f23bff0abe116f1",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/components.png",
+    "file": "web/public/images/kit-106088-components.png",
+    "bytes": 17002,
+    "sha256": "16bb745c0d4500c40befa325825ce7e401274fb335b6b6b353449f77a22b183f",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/poster.png",
+    "file": "web/public/images/poster-106088.png",
+    "bytes": 703644,
+    "sha256": "0abba124dcebc4631b626a0f959068339bad63de1750968451e8643221cf00fc",
+    "size": [
+      1240,
+      1754
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/print-a4.png",
+    "file": "web/public/images/print-106088-elysium.png",
+    "bytes": 2437033,
+    "sha256": "79cb6450ee4cc7c107cd63306bac50f353712dd7618637504b4eefca4ad98a8d",
+    "size": [
+      2480,
+      3508
+    ],
+    "mode": "RGB",
+    "dpi": [
+      299.9994,
+      299.9994
+    ]
+  },
+  {
+    "source": "outputs/reference_studio/10E.2/elysium/kit.zip",
+    "file": "web/public/images/paletteforge_106088_elysium_kit.zip",
+    "bytes": 38619,
+    "sha256": "9d74419815fd951a361e202ed6876b4377c33e21bb2dd38b896147907f5410a3",
+    "entries": [
+      "card.png",
+      "loading.png",
+      "components.png",
+      "manifest.json",
+      "credits.json"
+    ]
+  },
+  {
+    "source": "cache/106088.jpg",
+    "file": "web/public/images/artwork-106088.jpg",
+    "bytes": 227560,
+    "sha256": "6d6f3f9abaef7aea840b2b6d16c28189d163a7b9db76363364a0bc488d59a4b8",
+    "size": [
+      1263,
+      762
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.3/references/grid.png",
+    "file": "web/public/images/reference-demo/grid-reference.png",
+    "bytes": 3157,
+    "sha256": "02623b66e024549a1ec6bcb21789d77386dc27b4f0d8de89f9742e5699b671b2",
+    "size": [
+      480,
+      300
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/grid/A-title.png",
+    "file": "web/public/images/reference-demo/grid-a-title.png",
+    "bytes": 34031,
+    "sha256": "37e36c60ed1ae9e55762b5dfe2af4418fad90622c5b3394bdca6390ca859228d",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/grid/B-title.png",
+    "file": "web/public/images/reference-demo/grid-b-title.png",
+    "bytes": 32318,
+    "sha256": "c3d4887069a76f0e2c8cd2ea3b880b5fa796ac065fde2c5adb783c6e823eb0bb",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/grid/C-title.png",
+    "file": "web/public/images/reference-demo/grid-c-title.png",
+    "bytes": 30110,
+    "sha256": "c74475146564db4320ccbb52f18c06e9311b2c5da4291b8d25dabce186d9021c",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.3/references/curves.png",
+    "file": "web/public/images/reference-demo/curves-reference.png",
+    "bytes": 3451,
+    "sha256": "c5c70308c2725350ff78930039bc45b6a8b6c3176fafce6209d369cdc508b2aa",
+    "size": [
+      330,
+      450
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/curves/A-title.png",
+    "file": "web/public/images/reference-demo/curves-a-title.png",
+    "bytes": 20555,
+    "sha256": "b460765d999c1a6b3e948b3351caaf3e15c8709a68db528e2b19f04853dd6066",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/curves/B-title.png",
+    "file": "web/public/images/reference-demo/curves-b-title.png",
+    "bytes": 20125,
+    "sha256": "284d9254e3693c88d9771a2ddbe4924333ba78b02c1ba62f67613792b078272e",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "source": "outputs/reference_studio/10E.4.2/curves/C-title.png",
+    "file": "web/public/images/reference-demo/curves-c-title.png",
+    "bytes": 20814,
+    "sha256": "d76ceb8495d152a44730b81c067181d3e71bafa2ca267537591377d221aa613f",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  }
+]

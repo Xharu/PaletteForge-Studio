@@ -19,6 +19,10 @@ El navegador entrega una imagen a su sesión Streamlit. Cada acción explícita 
 
 La sesión identifica la fuente activa y sincroniza el modo y la dirección entre paneles. Una vista previa reducida y las descargas privadas se entregan inline por la sesión. Las rutas de referencia se validan en loopback en la rama de desarrollo. El inventario publicado anterior describe la versión estable. [Arquitectura de Reference Studio](docs/REFERENCE_STUDIO_ARCHITECTURE.md) · [Controles de seguridad](docs/REFERENCE_STUDIO_SECURITY.md).
 
+## Exhibición web de Reference Studio · 10E.5
+
+Next.js prerenderiza la portada a partir del registro local de cinco obras y recursos curados. Chromatic Lab, Contrast Playground, Viewer y Print Collection usan ese registro. El componente interactivo de Grid y Curves selecciona un resultado precomputado y usa solo archivos locales. La compilación y la demostración funcionan independientemente de FastAPI. La carga y el procesamiento de referencias corresponden a Streamlit y FastAPI. `NEXT_PUBLIC_REFERENCE_STUDIO_ENABLED` habilita el enlace al origen público de Creative Studio al compilar, una vez publicados ambos servicios actualizados. [Configuración y verificación](web/README.md#fase-10e5--exhibición-de-reference-studio).
+
 ## Mapa
 ```text
 CMA API --> scripts/collect.py --> data/artworks.csv + creditos_obras.csv + cache/

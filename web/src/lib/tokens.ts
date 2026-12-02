@@ -41,6 +41,7 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
   { label: "Colecciones", href: "#creative-collections" },
   { label: "Chromatic Lab", href: "#chromatic-lab" },
   { label: "Print", href: "#print-collection" },
+  { label: "Reference Studio", href: "#reference-studio" },
   { label: "Tecnología", href: "#technology" },
   { label: "API Docs", href: EXTERNAL_URLS.swaggerDocs, external: true },
 ] as const;

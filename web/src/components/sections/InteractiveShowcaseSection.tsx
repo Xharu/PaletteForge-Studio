@@ -16,12 +16,12 @@ export function InteractiveShowcaseSection() {
           <ChromaticLab />
         </Container>
       </section>
-      <section className="border-b border-[var(--pf-border)] bg-background py-16 sm:py-24">
+      <section id="game-experience" tabIndex={-1} className="border-b border-[var(--pf-border)] bg-background py-16 sm:py-24">
         <Container>
           <SectionHeading
             kicker="RECURSOS DE VIDEOJUEGO"
             title="Game Experience Viewer"
-            subtitle="Explora pantallas temáticas y assets PNG de las tres colecciones. Descarga los archivos originales para incorporarlos a tu proyecto."
+            subtitle="Explora pantallas y assets de las cinco colecciones. Descarga los PNG y kits ZIP originales."
           />
           <GameExperienceViewer />
         </Container>

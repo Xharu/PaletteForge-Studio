@@ -52,7 +52,7 @@ const ibmPlexMono = localFont({
 
 const brand = "Palette Forge Studio";
 const title = `${brand} — Paletas de museo para videojuegos`;
-const description = "Explora paletas de pinturas CC0 del Cleveland Museum of Art y descarga pantallas temáticas, kits de assets y pósteres editoriales.";
+const description = "Explora cinco direcciones artísticas inspiradas en pinturas CC0, descarga recursos originales y compara cómo Reference Studio adapta color y composición.";
 const socialImage = siteUrl ? {
   url: new URL("/palette-forge-social.jpg", siteUrl),
   width: 1200,

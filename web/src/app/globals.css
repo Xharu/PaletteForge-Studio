@@ -82,6 +82,23 @@ html {
   cursor: not-allowed;
 }
 
+.reference-level {
+  width: 100%;
+  justify-content: start;
+  text-align: left;
+}
+
+input:checked + .reference-level {
+  border-color: var(--pf-primary);
+  background: var(--pf-primary);
+  color: var(--pf-primary-text);
+}
+
+input:focus-visible + .reference-level {
+  outline: 2px solid var(--pf-primary);
+  outline-offset: 3px;
+}
+
 .showcase-field {
   display: grid;
   min-width: 0;

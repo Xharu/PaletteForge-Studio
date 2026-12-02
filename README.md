@@ -12,7 +12,7 @@
 
 El frontend oficial presenta las colecciones curadas. Creative Studio usa la API REST para explorar el catálogo y generar recursos. La configuración de Vercel está en [web/README.md](web/README.md).
 
-Reference Studio 10E.4 está integrado en la rama `feature/reference-guided-studio` para validación local. Permite analizar imágenes propias, elegir entre cinco direcciones y generar recursos desde Streamlit con la API local. [Guía de uso](docs/REFERENCE_STUDIO_USER_GUIDE.md) · [API multipart](docs/REFERENCE_API.md).
+La rama `feature/reference-guided-studio` incorpora cinco colecciones y una demostración web de Reference Studio con Grid y Curves. Creative Studio permite analizar imágenes propias, elegir un tema y generar recursos cuando se ejecuta con la API actualizada. El acceso a Reference Studio desde la portada queda marcado como próximamente hasta su publicación. [Exhibición web 10E.5](web/README.md#fase-10e5--exhibición-de-reference-studio) · [Guía de Studio](docs/REFERENCE_STUDIO_USER_GUIDE.md).
 
 ## Requisitos del entorno
 

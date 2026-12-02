@@ -1,4 +1,4 @@
-export type ArtDirectionVariant = "NOCTURNE" | "ATLAS" | "ORBIT";
+export type ArtDirectionVariant = "NOCTURNE" | "ATLAS" | "ORBIT" | "SYNAPSE" | "ELYSIUM";
 
 export interface PaletteSwatch {
   readonly hex: string;
@@ -16,6 +16,7 @@ export interface CuratedArtwork {
   readonly id: number;
   readonly variant: ArtDirectionVariant;
   readonly universe: string;
+  readonly genre: string;
   readonly directionSummary: string;
   readonly accessionNumber: string;
   readonly title: string;
@@ -40,6 +41,7 @@ export const CURATED_ARTWORKS: readonly CuratedArtwork[] = [
     id: 112626,
     variant: "NOCTURNE",
     universe: "VESPERA: NOCTURNE",
+    genre: "Dark Fantasy",
     directionSummary:
       "Fantasía oscura, arquitectura gótica y claroscuro barroco sobre tonos tierra profundos.",
     accessionNumber: "1931.245",
@@ -73,6 +75,7 @@ export const CURATED_ARTWORKS: readonly CuratedArtwork[] = [
     id: 141168,
     variant: "ATLAS",
     universe: "HORIZON ATLAS",
+    genre: "Adventure & Exploration",
     directionSummary:
       "Exploración alpina, naturaleza y cartografía topográfica sobre verdes minerales y bruma.",
     accessionNumber: "1964.420",
@@ -106,6 +109,7 @@ export const CURATED_ARTWORKS: readonly CuratedArtwork[] = [
     id: 135420,
     variant: "ORBIT",
     universe: "ORBIT // VECTOR 09",
+    genre: "Science Fiction",
     directionSummary:
       "Ciencia ficción minimalista, telemetría y geometría orbital en alto contraste acromático.",
     accessionNumber: "1958.42",
@@ -133,6 +137,66 @@ export const CURATED_ARTWORKS: readonly CuratedArtwork[] = [
       hudScreen: "/images/theme-135420-hud.png",
       poster: "/images/poster-135420.png",
       printPoster: "/images/print-135420-orbit.png",
+    },
+  },
+  {
+    id: 149112,
+    variant: "SYNAPSE",
+    universe: "SYNAPSE // NEURAL DISTRICT",
+    genre: "Cyberpunk & Digital Dystopia",
+    directionSummary:
+      "Un distrito de viaductos y circuitos. Sus bloques asimétricos y rutas de señal reinterpretan la geometría urbana de Church Street El.",
+    accessionNumber: "1977.43",
+    title: "Church Street El",
+    artist: "Charles Sheeler (American, 1883–1965)",
+    year: 1920,
+    department: "American Painting and Sculpture",
+    culture: "United States",
+    license: "CC0",
+    roles: { dark: "#211C1D", light: "#DDC5AB", accent: "#503830" },
+    palette: [
+      { hex: "#211C1D", rgb: [33, 28, 29], share: 0.29602273 },
+      { hex: "#503830", rgb: [80, 56, 48], share: 0.20473485 },
+      { hex: "#CD9A7F", rgb: [205, 154, 127], share: 0.19450758 },
+      { hex: "#816559", rgb: [129, 101, 89], share: 0.15795455 },
+      { hex: "#DDC5AB", rgb: [221, 197, 171], share: 0.1467803 },
+    ],
+    images: {
+      painting: "/images/artwork-149112.jpg",
+      titleScreen: "/images/theme-149112-title.png",
+      hudScreen: "/images/theme-149112-hud.png",
+      poster: "/images/poster-149112.png",
+      printPoster: "/images/print-149112-synapse.png",
+    },
+  },
+  {
+    id: 106088,
+    variant: "ELYSIUM",
+    universe: "ELYSIUM — BEYOND THE VEIL",
+    genre: "Ethereal Fantasy & Surrealism",
+    directionSummary:
+      "Un mundo contemplativo de arcos lunares, brotes y espacios despejados, construido con los grises del mar de Winslow Homer.",
+    accessionNumber: "1924.195",
+    title: "Early Morning After a Storm at Sea",
+    artist: "Winslow Homer (American, 1836–1910)",
+    year: 1900,
+    department: "American Painting and Sculpture",
+    culture: "United States",
+    license: "CC0",
+    roles: { dark: "#212120", light: "#B1AEAA", accent: "#858381" },
+    palette: [
+      { hex: "#858381", rgb: [133, 131, 129], share: 0.31848958 },
+      { hex: "#6A6C6A", rgb: [106, 108, 106], share: 0.22057292 },
+      { hex: "#B1AEAA", rgb: [177, 174, 170], share: 0.20182292 },
+      { hex: "#212120", rgb: [33, 33, 32], share: 0.15208333 },
+      { hex: "#454745", rgb: [69, 71, 69], share: 0.10703125 },
+    ],
+    images: {
+      painting: "/images/artwork-106088.jpg",
+      titleScreen: "/images/theme-106088-title.png",
+      hudScreen: "/images/theme-106088-hud.png",
+      poster: "/images/poster-106088.png",
+      printPoster: "/images/print-106088-elysium.png",
     },
   },
 ] as const;

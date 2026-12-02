@@ -18,18 +18,18 @@ export function PrintCollectionSection() {
           subtitle="Láminas editoriales A4 verticales (2480×3508 px, metadatos de 300 DPI) con composiciones diferenciadas para cada dirección artística."
         />
 
-        <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {CURATED_ARTWORKS.map((artwork) => (
+        <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-6">
+          {CURATED_ARTWORKS.map((artwork, index) => (
             <figure
               key={artwork.id}
-              className="flex flex-col border border-[#353B43] bg-[#101214] p-4"
+              className={`flex min-w-0 flex-col border border-[#353B43] bg-[#101214] p-4 lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}
             >
               <div className="relative aspect-[2480/3508] w-full overflow-hidden border border-[#353B43] bg-[#191C20]">
                 <Image
                   src={artwork.images.printPoster}
                   alt={`Poster editorial A4 ${artwork.variant} para ${artwork.title}`}
                   fill
-                  sizes="(min-width: 1280px) 348px, (min-width: 768px) calc(33.33vw - 78px), (min-width: 640px) calc(100vw - 100px), calc(100vw - 76px)"
+                  sizes="(min-width: 1280px) 348px, (min-width: 1024px) calc(33.33vw - 78px), (min-width: 640px) calc(50vw - 64px), calc(100vw - 76px)"
                   className="object-contain transition-transform duration-300 hover:scale-[1.015] motion-reduce:transition-none motion-reduce:hover:scale-100"
                 />
               </div>

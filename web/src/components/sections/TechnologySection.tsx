@@ -20,7 +20,7 @@ const TECH_PILLARS = [
     code: "03 · MACHINE LEARNING",
     title: "Predicción experimental año y departamento",
     description:
-      "Evaluación de seis modelos con validación cruzada de 5 folds sobre 38 características cromáticas. Señal exploratoria, no atribución histórica.",
+      "Seis modelos evaluados mediante validación cruzada de cinco particiones sobre 38 características cromáticas. Las predicciones son exploratorias. AUTO recomienda direcciones mediante reglas visuales independientes.",
   },
   {
     code: "04 · ACCESIBILIDAD",
@@ -32,7 +32,7 @@ const TECH_PILLARS = [
     code: "05 · MOTOR GRÁFICO",
     title: "Generación procedural determinista",
     description:
-      "Pantallas, cartas, atlas y posters dibujados mediante primitivas vectoriales y tipografías locales en Pillow, sin IA generativa de imágenes.",
+      "Pillow dibuja pantallas, cartas, atlas y pósteres con primitivas y tipografías locales. Los descriptores de una referencia pueden guiar el estilo y la composición.",
   },
   {
     code: "06 · BACKEND REST",

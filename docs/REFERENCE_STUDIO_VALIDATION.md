@@ -163,3 +163,22 @@ Medición Windows en un worker Uvicorn con modelos cargados. Las medianas usan t
 Las exportaciones cambiaron de contenido, estrategia y metadatos. Los números comparan muestras locales de rutas equivalentes y no aíslan la latencia de una única modificación. El descriptor directo tomó 2,31 ms, el análisis directo 39,45 ms y el Title directo 46,38 ms. El Title ocupó 28 499 bytes, el HUD 16 531, el ZIP 30 274 y el A4 49 254. FastAPI acumuló 16,906 s de CPU de usuario y sistema durante el tramo HTTP y terminó con 211,61 MiB de RSS. La ejecución AppTest compartió el proceso con el benchmark directo y alcanzó 234,94 MiB de pico acumulado. La comparación directa de memoria con un servidor Streamlit independiente queda pendiente. La capacidad del proveedor debe medirse en Linux con configuración y límites de instancia conocidos. [Muestras, pesos de exportación y memoria](../outputs/reference_studio/10E.4.2/metrics/resources.json).
 
 Regresión final con un `--basetemp` único y `-p no:cacheprovider`. 206 aprobadas, 0 fallos, 1 advertencia heredada de Starlette, 61,45 s, salida 0. El servidor Uvicorn de prueba se detuvo y el puerto local quedó libre. [Registro de Pytest](../outputs/reference_studio/10E.4.2/regression/pytest.txt).
+
+## 10E.5 — Exhibición web
+
+El propietario aprobó las láminas de Grid, Curves, las quince estrategias, HUD y la corrección de ORBIT de 10E.4.2 antes de la integración web. El build local de 10E.5 prerenderizó la portada con Next.js 16.4.6 y Turbopack, con FastAPI y Streamlit fuera de ejecución.
+
+| Comando desde `web/` | Resultado |
+| --- | --- |
+| `npm.cmd test` | 14 aprobadas, incluidas las nueve existentes. Salida 0. Node mantuvo su aviso heredado sobre el tipo de módulo. |
+| `npm.cmd run lint` | Salida 0. |
+| `npm.cmd run typecheck` | Salida 0. |
+| `npm.cmd run build` | Salida 0. Portada, icono, robots y sitemap estáticos. |
+
+Se cotejaron 18 archivos de las dos colecciones nuevas y ocho del comparador. Los 26 coinciden byte a byte con sus fuentes. Los A4 conservan 2480 × 3508 px y 299,9994 DPI y las cartas y atlas conservan RGBA con alfa de 0 a 255. Los dos ZIP mantienen sus miembros, manifiesto, créditos y CRC válidos. Chrome descargó un PNG RGBA, ZIP, A4 y póster cromático y los cotejó con sus originales servidos. Se comprobó la descarga de JSON de SYNAPSE con la proporción exacta. [Inventario y huellas](../outputs/reference_studio/10E.5/validation/asset-integrity.json)
+
+Chrome headless 158.0.8127.91 verificó el Hero y el reflujo a 320, 390, 768, 1024, 1440 y 1920 px. Se seleccionaron los cinco capítulos en Chromatic Lab y Viewer, los cinco productos de SYNAPSE y ELYSIUM y los niveles A/B/C por teclado en Grid y Curves. Se comprobó copia de HEX, paleta y CSS, regreso de Flexible a Strict, restauración de foco tras Escape, navegación móvil y movimiento reducido. El radio seleccionado mostró foco de 2 px y altura de 44 px. Se comprobó la región viva del comparador. Axe-core 4.14.1 pasó las 21 reglas aplicables a la nueva sección en escritorio y móvil, con cero infracciones. La revisión con lector de pantalla queda pendiente. [Registro de Chrome](../outputs/reference_studio/10E.5/validation/chrome.json) · [Captura de Curves](../outputs/reference_studio/10E.5/validation/reference-curves-desktop.png) · [Captura móvil](../outputs/reference_studio/10E.5/validation/reference-mobile.png)
+
+El build local con origen HTTPS sirvió canónica, Open Graph, favicon, robots y sitemap. Los enlaces externos comprobados carecían de destinos loopback. Con la opción de disponibilidad en falso, Next start sirvió el aviso de próxima disponibilidad. En Next dev con la opción en verdadero, el CTA apuntó al origen público de Creative Studio y mostró la indicación de navegación lateral. Se detuvieron los servidores locales. [Verificación del CTA](../outputs/reference_studio/10E.5/validation/cta.json)
+
+En tres navegaciones por tamaño, sin caché HTTP del navegador, JavaScript comprimido sumó 152 604 bytes en siete archivos, frente a 150 447 en 10D.4. Las fuentes sumaron 648 320 bytes en ambas fases. LCP local de 204–224 ms a 1440 px y 116–220 ms a 390 px, con CLS máximo de 0,00633. Cada carga inicial transfirió 40 867 bytes de imágenes a 1440 px y 10 696 a 390 px. Ninguna solicitó las imágenes de la demostración. Las mediciones son de loopback, sin limitación de red ni CPU. Lighthouse y la medición de producción quedan pendientes. [Métricas y capturas](../outputs/reference_studio/10E.5/validation/)

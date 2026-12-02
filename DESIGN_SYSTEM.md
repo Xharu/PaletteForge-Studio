@@ -33,6 +33,10 @@ SO2 muestra selección de obra, datos/PNG consumidos de API y una interacción r
 
 Reference Studio aparece después de Art Gallery. Reutiliza el encabezado editorial, las muestras y las superficies oscuras con acento ámbar. La zona de trabajo ordena referencia, paleta, afinidades, configuración y resultado. La barra lateral identifica la fuente y sincroniza la dirección y el modo. El bloqueo de Strict informa el contraste y ofrece activar Flexible mediante un botón. Las cifras de afinidad describen propiedades visuales heurísticas. La referencia incorporada con consentimiento en un póster guiado se cuantiza a los cinco colores.
 
+### Exhibición web · 10E.5
+
+Creative Collections conserva capítulos editoriales con pintura, datos, franja cromática y renders. Las composiciones alternan el orden de las imágenes y los textos. ELYSIUM dispone sus dos pantallas en un díptico cuando hay espacio. El comparador reúne referencia y paleta junto a un único render. Su selector y grupo de radios nativos permiten recorrer A/B/C con teclado, muestran el nivel seleccionado con acento dorado y anuncian el cambio de tema y estrategia. En móvil se apilan el original y el render. [Guía web](web/README.md#fase-10e5--exhibición-de-reference-studio).
+
 ## Quality gate visual
 
 Para Composition, revisar título, motivo y navegación como regiones independientes. El HUD usa la periferia y reserva el área central para el juego. La paleta y el contraste se comprueban después de dibujar y reubicar. Verificar la continuidad de las siluetas ancladas al borde del lienzo. [Criterios del motor adaptativo](docs/ADAPTIVE_COMPOSITION_ENGINE.md).

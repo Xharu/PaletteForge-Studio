@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ActionIcon } from "@/components/ui/ActionIcon";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -7,46 +8,52 @@ import { formatShare } from "@/lib/palette-export";
 import { EXTERNAL_URLS } from "@/lib/tokens";
 
 interface ChapterTheme {
-  readonly number: string;
-  readonly genre: string;
   readonly surfaceHex: string;
   readonly borderHex: string;
   readonly textHex: string;
   readonly mutedHex: string;
   readonly accentHex: string;
-  readonly layout: "ceremonial" | "cartographic" | "modular";
+  readonly layout?: "reversed" | "panoramic";
 }
 
 const CHAPTER_THEMES: Record<CuratedArtwork["variant"], ChapterTheme> = {
   NOCTURNE: {
-    number: "COLECCIÓN 01",
-    genre: "Dark Fantasy",
     surfaceHex: "#2C2621",
     borderHex: "#635044",
     textHex: "#F1EEE8",
     mutedHex: "#BFB19C",
     accentHex: "#BFB19C",
-    layout: "ceremonial",
   },
   ATLAS: {
-    number: "COLECCIÓN 02",
-    genre: "Exploration",
     surfaceHex: "#313935",
     borderHex: "#677362",
     textHex: "#F1EEE8",
     mutedHex: "#D1DACF",
     accentHex: "#A5C1C1",
-    layout: "cartographic",
+    layout: "reversed",
   },
   ORBIT: {
-    number: "COLECCIÓN 03",
-    genre: "Science Fiction",
     surfaceHex: "#1F1F20",
     borderHex: "#5D636B",
     textHex: "#F1EEE8",
     mutedHex: "#D6D9D6",
     accentHex: "#D6D9D6",
-    layout: "modular",
+  },
+  SYNAPSE: {
+    surfaceHex: "#211C1D",
+    borderHex: "#816559",
+    textHex: "#F1EEE8",
+    mutedHex: "#DDC5AB",
+    accentHex: "#CD9A7F",
+    layout: "reversed",
+  },
+  ELYSIUM: {
+    surfaceHex: "#212120",
+    borderHex: "#6A6C6A",
+    textHex: "#F1EEE8",
+    mutedHex: "#B1AEAA",
+    accentHex: "#B1AEAA",
+    layout: "panoramic",
   },
 };
 
@@ -61,23 +68,32 @@ export function CreativeCollectionsSection() {
         <SectionHeading
           kicker="02 · DIRECCIONES ARTÍSTICAS"
           title="Creative Collections"
-          subtitle="Tres capítulos curados que adoptan la atmósfera cromática de su pintura original para dar vida a géneros de videojuego diferenciados."
+          subtitle="Cinco capítulos curados. Cada uno convierte la paleta de una pintura en un universo de videojuego."
         />
+
+        <nav aria-label="Índice de colecciones" className="mt-6 flex flex-wrap gap-2">
+          {CURATED_ARTWORKS.map(({ variant }) => (
+            <a key={variant} className="showcase-control" href={`#coleccion-${variant.toLowerCase()}`}>{variant}</a>
+          ))}
+        </nav>
 
         <div className="mt-12 flex flex-col gap-14">
           {CURATED_ARTWORKS.map((artwork) => {
             const theme = CHAPTER_THEMES[artwork.variant];
-            const isCartographic = theme.layout === "cartographic";
+            const isReversed = theme.layout === "reversed";
+            const isPanoramic = theme.layout === "panoramic";
 
             return (
               <article
                 key={artwork.id}
+                id={`coleccion-${artwork.variant.toLowerCase()}`}
+                tabIndex={-1}
                 style={{
                   backgroundColor: theme.surfaceHex,
                   borderColor: theme.borderHex,
                   color: theme.textHex,
                 }}
-                className="border p-6 sm:p-8 lg:p-10"
+                className="min-w-0 scroll-mt-2 border p-6 sm:p-8 lg:p-10"
               >
                 {/* Chapter Header */}
                 <div
@@ -89,7 +105,7 @@ export function CreativeCollectionsSection() {
                       style={{ color: theme.accentHex }}
                       className="font-mono text-xs uppercase tracking-[0.18em]"
                     >
-                      {theme.number} · {artwork.variant} — {theme.genre}
+                      {artwork.variant} — {artwork.genre}
                     </p>
                     <h3 className="mt-2 font-display text-3xl font-semibold sm:text-4xl">
                       {artwork.universe}
@@ -122,9 +138,9 @@ export function CreativeCollectionsSection() {
                 <div className="mt-8 grid gap-8 lg:grid-cols-12">
                   {/* Original painting + narrative + palette */}
                   <div
-                    className={`flex flex-col justify-between gap-6 lg:col-span-5 ${
-                      isCartographic ? "lg:order-2" : "lg:order-1"
-                    }`}
+                    className={isPanoramic
+                      ? "grid items-center gap-6 sm:grid-cols-2 lg:col-span-12 lg:[grid-template-columns:minmax(0,5fr)_minmax(0,7fr)]"
+                      : `flex min-w-0 flex-col justify-between gap-6 lg:col-span-5 ${isReversed ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div
                       style={{ borderColor: theme.borderHex }}
@@ -141,7 +157,7 @@ export function CreativeCollectionsSection() {
                       </div>
                     </div>
 
-                    <div>
+                    <div className="min-w-0">
                       <p
                         style={{ color: theme.mutedHex }}
                         className="font-heading text-sm leading-relaxed"
@@ -174,25 +190,26 @@ export function CreativeCollectionsSection() {
                           </span>
                         ))}
                       </div>
-                    </div>
-
-                    <div>
-                      <Button
-                        href={EXTERNAL_URLS.studio}
-                        external
-                        variant="primary"
-                        size="sm"
-                      >
-                        Abrir {artwork.variant} en Studio
-                      </Button>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        <a
+                          className="showcase-control"
+                          href={artwork.images.poster}
+                          download
+                          aria-label={`Descargar póster cromático de ${artwork.variant}`}
+                        >
+                          <ActionIcon name="download" />
+                          Descargar póster cromático
+                        </a>
+                        <Button href={EXTERNAL_URLS.studio} variant="ghost" external size="sm">Abrir Creative Studio</Button>
+                      </div>
                     </div>
                   </div>
 
                   {/* Game outputs: Title Screen + HUD */}
                   <div
-                    className={`grid gap-5 lg:col-span-7 ${
-                      isCartographic ? "lg:order-1" : "lg:order-2"
-                    }`}
+                    className={isPanoramic
+                      ? "grid min-w-0 gap-5 sm:grid-cols-2 lg:col-span-12"
+                      : `grid min-w-0 gap-5 lg:col-span-7 ${isReversed ? "lg:order-1" : "lg:order-2"}`}
                   >
                     <div
                       style={{ borderColor: theme.borderHex }}
